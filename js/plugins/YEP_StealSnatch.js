@@ -12,7 +12,8 @@ Yanfly.Steal.version = 1.10;
 
 //=============================================================================
  /*:
- * @plugindesc v1.10 允许你的角色能够从敌人那里偷窃和抢夺物品。
+ * @plugindesc v1.10 Allows your actors to be able to steal and snatch
+ * items from enemies.
  * @author Yanfly Engine Plugins
  *
  * @param ---General---
@@ -20,7 +21,7 @@ Yanfly.Steal.version = 1.10;
  *
  * @param Bonus Formula
  * @parent ---General---
- * @desc 用于确定偷窃奖励率的自定义公式。
+ * @desc The custom formula used to determine stealing bonus rates.
  * @default (user.luk / (512 + user.luk)) / 3
  *
  * @param ---Auto Setup---
@@ -31,7 +32,7 @@ Yanfly.Steal.version = 1.10;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 这段英文的意思是：是否自动将敌人的金币掉落包括在可偷窃的物品中？
+ * @desc Automatically include enemy gold drop into stealable items?
  * NO - false     YES - true
  * @default true
  *
@@ -40,7 +41,7 @@ Yanfly.Steal.version = 1.10;
  * @type number
  * @decimals 2
  * @min 0
- * @desc 如果自动包括金币掉落，偷窃的成功率是多少？
+ * @desc If automatically include gold drop, what is the steal rate?
  * 0.00 - 0%     1.00 - 100%
  * @default 0.50
  *
@@ -49,8 +50,8 @@ Yanfly.Steal.version = 1.10;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 如果使用自动金币，是否在敌人被击败时移除敌人的金币奖励？
- * NO - false   YES - true
+ * @desc If using automatic gold, remove the rewards from the
+ * enemy gold when defeated? NO - false   YES - true
  * @default true
  *
  * @param Drop Items
@@ -58,7 +59,7 @@ Yanfly.Steal.version = 1.10;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 是否自动将掉落的物品包括在可偷窃的物品中？
+ * @desc Automatically include drop items into stealable items?
  * NO - false     YES - true
  * @default true
  *
@@ -67,7 +68,7 @@ Yanfly.Steal.version = 1.10;
  * @type number
  * @decimals 2
  * @min 0
- * @desc 如果掉落物品被包括在内，调整偷窃率为这个数值。
+ * @desc If drop items are included, adjust the rate by this much.
  * 0.00 - 0%     1.00 - 100%
  * @default 0.80
  *
@@ -76,8 +77,8 @@ Yanfly.Steal.version = 1.10;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 如果使用自动掉落，是否在敌人被击败时移除敌人的掉落奖励？
- *  NO - false   YES - true
+ * @desc If using automatic drops, remove the rewards from the
+ * enemy drops when defeated? NO - false   YES - true
  * @default true
  *
  * @param Automatic Debuff
@@ -85,8 +86,8 @@ Yanfly.Steal.version = 1.10;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 如果一件武器或盔甲被偷走，是否自动通过装备的属性降低敌人的能力？
- *  NO - false   YES - true
+ * @desc If a weapon or armor gets stolen, automatically debuff the
+ * enemy by the equipment's stats? NO - false   YES - true
  * @default true
  *
  * @param ---Battle Log---
@@ -97,31 +98,31 @@ Yanfly.Steal.version = 1.10;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 如果你使用的是 Battle Engine Core，是否将文本居中显示？
+ * @desc If you're using Battle Engine Core, center text?
  * NO - false     YES - true
  * @default true
  *
  * @param Fail Text
  * @parent ---Battle Log---
- * @desc 如果偷窃物品失败时显示的文本。
+ * @desc Text shown if failed to steal an item.
  * %1 - Actor     %2 - Target
  * @default %1 couldn't steal from %2.
  *
  * @param Success Text
  * @parent ---Battle Log---
- * @desc 如果成功偷窃物品时显示的文本。
+ * @desc Text shown if successfully stole an item.
  * %1 - Actor   %2 - Target   %3 - Item   %4 - Icon
  * @default %1 steals %4%3 from %2!
  *
  * @param Steal Empty
  * @parent ---Battle Log---
- * @desc 如果目标身上没有剩下可偷窃的物品时显示的文本。
+ * @desc Text shown if target has nothing left to steal.
  * %1 - Target
  * @default %1 has nothing left to steal.
  *
  * @param Gold Format
  * @parent ---Battle Log---
- * @desc 当金币被偷窃时，它的格式将是什么样的。
+ * @desc How the gold format will look when it's stolen.
  * %1 - Amount     %2 - Gold
  * @default %1 %2
  *
@@ -129,7 +130,8 @@ Yanfly.Steal.version = 1.10;
  * @parent ---Battle Log---
  * @type number
  * @min 0
- * @desc 如果使用 Battle Engine Core，这是消息等待的帧数
+ * @desc If using the Battle Engine Core, this is how many frames
+ * the message will wait.
  * @default 60
  *
  * @param ---Snatch Window---
@@ -137,7 +139,7 @@ Yanfly.Steal.version = 1.10;
  *
  * @param Gold Help Text
  * @parent ---Snatch Window---
- * @desc 在帮助窗口中用于显示金币的文本。
+ * @desc Text used for gold in the Help Window.
  * %1 - Amount     %2 - Gold
  * @default There's %1 %2 for you to steal!
  *
@@ -145,7 +147,7 @@ Yanfly.Steal.version = 1.10;
  * @parent ---Snatch Window---
  * @type number
  * @min 1
- * @desc 这段英文的意思是：用于显示成功率的字体大小。
+ * @desc Font size used for the success rate.
  * Default: 28
  * @default 20
  *
@@ -153,12 +155,12 @@ Yanfly.Steal.version = 1.10;
  * @parent ---Snatch Window---
  * @type number
  * @min 0
- * @desc 显示比率时的小数位数。
+ * @desc The amount of decimal places to display for rate.
  * @default 0
  *
  * @param Already Stolen
  * @parent ---Snatch Window---
- * @desc 用于表示已经被盗取物品的文本。
+ * @desc Text used for already stolen items.
  * @default Stolen
  *
  * @param ---Sound Effects---
@@ -169,22 +171,23 @@ Yanfly.Steal.version = 1.10;
  * @type file
  * @dir audio/se/
  * @require 1
- * @desc 失败偷窃时播放的音效。如果不想播放音效，可以留空。
+ * @desc Sound effect played when failed to steal.
+ * If you don't want to play a sound effect, leave this empty.
  * @default Buzzer2
  *
  * @param Failure Volume
  * @parent ---Sound Effects---
- * @desc 此音效的音量。
+ * @desc Volume for this sound effect.
  * @default 80
  *
  * @param Failure Pitch
  * @parent ---Sound Effects---
- * @desc 此音效的音调。
+ * @desc Pitch for this sound effect.
  * @default 120
  * 
  * @param Failure Pan
  * @parent ---Sound Effects---
- * @desc 此音效的音频左右平衡。
+ * @desc Pan for this sound effect.
  * @default 0
  *
  * @param Empty Sound
@@ -192,23 +195,23 @@ Yanfly.Steal.version = 1.10;
  * @type file
  * @dir audio/se/
  * @require 1
- * @desc 当没有东西可偷时播放的音效。
-* 如果不想播放音效，可以留空
+ * @desc Sound effect played when there is nothing to steal.
+ * If you don't want to play a sound effect, leave this empty.
  * @default Evasion1
  *
  * @param Empty Volume
  * @parent ---Sound Effects---
- * @desc 此音效的音量。
+ * @desc Volume for this sound effect.
  * @default 80
  *
  * @param Empty Pitch
  * @parent ---Sound Effects---
- * @desc 此音效的音高。
+ * @desc Pitch for this sound effect.
  * @default 120
  * 
  * @param Empty Pan
  * @parent ---Sound Effects---
- * @desc 此音效的音频左右平衡。
+ * @desc Pan for this sound effect.
  * @default 0
  *
  * @param Item Sound
@@ -216,23 +219,23 @@ Yanfly.Steal.version = 1.10;
  * @type file
  * @dir audio/se/
  * @require 1
- * @desc 当偷到物品时播放的音效。
- * 如果不想播放音效，可以留空。
+ * @desc Sound effect played when stolen an item.
+ * If you don't want to play a sound effect, leave this empty.
  * @default Item1
  *
  * @param Item Volume
  * @parent ---Sound Effects---
- * @desc 此音效的音量设置。
+ * @desc Volume for this sound effect.
  * @default 80
  *
  * @param Item Pitch
  * @parent ---Sound Effects---
- * @desc 此音效的音高设置。
+ * @desc Pitch for this sound effect.
  * @default 120
  * 
  * @param Item Pan
  * @parent ---Sound Effects---
- * @desc 此音效的左右声道平衡设置。
+ * @desc Pan for this sound effect.
  * @default 0
  *
  * @param Weapon Sound
@@ -240,23 +243,23 @@ Yanfly.Steal.version = 1.10;
  * @type file
  * @dir audio/se/
  * @require 1
- * @desc 当偷到武器时播放的音效。
-* 如果不想播放音效，可以留空。
+ * @desc Sound effect played when stolen a weapon.
+ * If you don't want to play a sound effect, leave this empty.
  * @default Equip1
  *
  * @param Weapon Volume
  * @parent ---Sound Effects---
- * @desc 此音效的音量设置。
+ * @desc Volume for this sound effect.
  * @default 80
  *
  * @param Weapon Pitch
  * @parent ---Sound Effects---
- * @desc 此音效的音高设置。
+ * @desc Pitch for this sound effect.
  * @default 120
  * 
  * @param Weapon Pan
  * @parent ---Sound Effects---
- * @desc 此音效的左右声道平衡设置。
+ * @desc Pan for this sound effect.
  * @default 0
  *
  * @param Armor Sound
@@ -264,23 +267,23 @@ Yanfly.Steal.version = 1.10;
  * @type file
  * @dir audio/se/
  * @require 1
- * @desc 当偷到盔甲时播放的音效。
- * 如果不想播放音效，可以留空。
+ * @desc Sound effect played when stolen an armor.
+ * If you don't want to play a sound effect, leave this empty.
  * @default Equip2
  *
  * @param Armor Volume
  * @parent ---Sound Effects---
- * @desc 此音效的音量设置。
+ * @desc Volume for this sound effect.
  * @default 80
  *
  * @param Armor Pitch
  * @parent ---Sound Effects---
- * @desc 此音效的音高设置。
+ * @desc Pitch for this sound effect.
  * @default 150
  * 
  * @param Armor Pan
  * @parent ---Sound Effects---
- * @desc 此音效的左右声道平衡设置。
+ * @desc Pan for this sound effect.
  * @default 0
  *
  * @param Gold Sound
@@ -288,23 +291,23 @@ Yanfly.Steal.version = 1.10;
  * @type file
  * @dir audio/se/
  * @require 1
- * @desc 当偷到金币时播放的音效。
-* 如果不想播放音效，可以留空。
+ * @desc Sound effect played when stolen gold.
+ * If you don't want to play a sound effect, leave this empty.
  * @default Shop2
  *
  * @param Gold Volume
  * @parent ---Sound Effects---
- * @desc 此音效的音量设置。
+ * @desc Volume for this sound effect.
  * @default 80
  *
  * @param Gold Pitch
  * @parent ---Sound Effects---
- * @desc 此音效的音高设置。
+ * @desc Pitch for this sound effect.
  * @default 120
  * 
  * @param Gold Pan
  * @parent ---Sound Effects---
- * @desc 此音效的左右声道平衡设置。
+ * @desc Pan for this sound effect.
  * @default 0
  *
  * @help
@@ -312,149 +315,210 @@ Yanfly.Steal.version = 1.10;
  * Introduction
  * ============================================================================
  *
- * 偷窃是许多传统角色扮演游戏中常见的机制。
-* 这个插件使您能够复制这个机制，并在此基础上增加更多的深度。
-* *
- * 敌人除了默认掉落物品外，还可以有多个可偷取的物品。
-* 当角色尝试从敌人那里偷东西时，角色有一定的概率使偷窃尝试成功。
-* 如果成功，角色将从可偷取物品池中随机获得一个物品，且队伍会获得该物品。
-* *
- * 除了偷窃之外，还有一个新机制叫做“抢夺”。
-* 虽然偷窃允许你的角色从敌人那里随机获得物品，但抢夺则让你的角色可以锁定想要偷的物品，并只专注于偷取该物品。
-* *
- * 这个插件的另一个功能是，偷取装备现在可以对敌人造成“ debuff”。
-* 如果一个角色偷取了给予10点攻击力的剑，敌人将失去10点攻击力。这个功能是可以关闭的。
-* 另一个新的（也是可选的）功能是能够偷取敌人的掉落物品。敌人在被击败后不一定总是掉落物品，但直接从敌人那里偷取会让玩家获得这些物品。一旦物品被偷取，它将不会在战斗结束时再次掉落。
-* *
+ * Stealing is a commonly used mechanic found in many traditional RPG's. This
+ * plugin enables you to replicate that mechanic and add more depth upon it.
+ *
+ * Enemies can have multiple items to steal in addition to their default drops.
+ * When an actor goes to steal from an enemy, the actor has a percent change
+ * for the steal attempt to be successful. If successful, the actor grabs a
+ * random item from the stealable items pool and the party gains the said item.
+ *
+ * In addition to stealing, there is a new mechanic called 'Snatch'. While
+ * stealing allows your actors to grab random items from the enemy, snatching
+ * lets your actors target the item they want to steal and focus only on that
+ * item alone.
+ *
+ * Another feature for this plugin is that stealing a piece of equipment can
+ * now 'debuff' the enemy. If an actor steals a sword that gives 10 ATK, the
+ * enemy will lose 10 ATK. This feature can be turned off. Also new (and
+ * optional) is the ability to steal the enemy's drop items. Enemies won't
+ * always necessarily drop their items after being defeated, but stealing from
+ * them directly will allow your players to secure those items. Once an item is
+ * stolen, it will not drop again at the end of battle.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 使用以下标记来设置你的偷窃效果。
+ * Use the following notetags to set up your steal effects.
  *
  * Enemy Notetags:
  *   <Steal Item x: y%>
  *   <Steal Weapon x: y%>
  *   <Steal Armor x: y%>
  *   <Steal Gold x: y%>
- *   给敌人指定一个可以被偷取的物品。x 是物品的ID，y% 是该物品被偷取的概率。
- *    *
+ *   Gives the enemy the respect item to be stolen. x is the item's ID while
+ *   y% is the rate at which the item can be stolen from.
+ *
  *   <Steal Potion: y%>
  *   <Steal Short Sword: y%>
  *   <Steal Round Shield: y%>
- *   如果你决定使用物品名称而不是物品ID，可以使用上述标记格式。如果有多个物品具有相同的名称，系统将根据物品、武器和防具的顺序，优先选择ID最高的物品。
- *    *
+ *   If you decide to use names instead of item ID's, you can use the above
+ *   notetag format. If you have multiple items with the same name, priority
+ *   will be given to the item with the highest item ID in the order of items,
+ *   weapons, and then armors.
+ *
  *   <Steal Resist: +x%>
  *   <Steal Resist: -x%>
- *   这是敌人对偷窃的固有抵抗力。
+ *   This is the enemy's inherent resistance against stealing.
  *
  * Skill and Item Notetags:
  *   <Steal>
  *   <Steal: +x%>
  *   <Steal: -x%>
- *   这使得技能/物品具有偷窃属性。具有偷窃属性的行动将有机会偷取物品。这个标记适用于所有物品类型。如果使用带有 +x% 或 -x% 的标记，偷窃率将增加/减少 x%。
- *    *
+ *   This enables the skill/item to have steal properties. Actions with steal
+ *   properties will have a chance of stealing an item. This notetag applies to
+ *   all item types. If you use the notetag versions with +x% or -x%, the steal
+ *   rate is increased/decreased by x%.
+ *
  *   <Steal Item>
  *   <Steal Item: +x%>
  *   <Steal Item: -x%>
- *   这使得技能/物品具有偷窃属性。具有偷窃属性的行动将有机会偷取物品。这个标记将物品类型添加到可偷取物品池中。如果使用带有 +x% 或 -x% 的标记，物品类型的偷窃率将增加/减少 x%。
- *    *
+ *   This enables the skill/item to have steal properties. Actions with steal
+ *   properties will have a chance of stealing an item. This notetag adds item
+ *   types to the stealable item pool. If you use the notetag versions with +x%
+ *   or -x%, the steal rate is increased/decreased for item types by x%.
+ *
  *   <Steal Weapon>
  *   <Steal Weapon: +x%>
  *   <Steal Weapon: -x%>
- *   这使得技能/物品具有偷窃属性。具有偷窃属性的行动将有机会偷取物品。这个标记将武器类型添加到可偷取物品池中。如果使用带有 +x% 或 -x% 的标记，武器物品类型的偷窃率将增加/减少 x%。
- *    *
+ *   This enables the skill/item to have steal properties. Actions with steal
+ *   properties will have a chance of stealing an item. This notetag adds
+ *   weapon types to the stealable item pool. If you use the notetag versions
+ *   with +x% or -x%, the steal rate is increased/decreased weapon item types
+ *   by x%.
+ *
  *   <Steal Armor>
  *   <Steal Armor: +x%>
  *   <Steal Armor: -x%>
- *   这使得技能/物品具有偷窃属性。具有偷窃属性的行动将有机会偷取物品。这个标记将盔甲类型添加到可偷取物品池中。如果使用带有 +x% 或 -x% 的标记，盔甲物品类型的偷窃率将增加/减少 x%。
- *    *
+ *   This enables the skill/item to have steal properties. Actions with steal
+ *   properties will have a chance of stealing an item. This notetag adds armor
+ *   types to the stealable item pool. If you use the notetag versions with +x%
+ *   or -x%, the steal rate is increased/decreased for armor types by x%.
+ *
  *   <Steal Gold>
  *   <Steal Gold: +x%>
  *   <Steal Gold: -x%>
- *   这使得技能/物品具有偷窃属性。具有偷窃属性的行动将有机会偷取物品。这个标记将金币类型添加到可偷取物品池中。如果使用带有 +x% 或 -x% 的标记，金币的偷窃率将增加/减少 x%。
- *    *
+ *   This enables the skill/item to have steal properties. Actions with steal
+ *   properties will have a chance of stealing an item. This notetag adds gold
+ *   types to the stealable item pool. If you use the notetag versions with +x%
+ *   or -x%, the steal rate is increased/decreased for gold by x%.
+ *
  *   <Snatch>
  *   <Snatch: +x%>
  *   <Snatch: -x%>
- *   这使得技能/物品具有抢夺属性。具有抢夺属性的行动能够选择他们希望偷取的具体物品。这个标记适用于所有物品类型。如果使用带有 +x% 或 -x% 的标记，抢夺率将增加/减少 x%。
- *   * Note: 抢夺仅适用于有目标的技能/物品。
+ *   This enables the skill/item to have snatch properties. Actions with snatch
+ *   properties are able to select the exact item they wish to steal. This
+ *   notetag applies to all item types. If you use the notetag versions with
+ *   +x% or -x%, the snatch rate is increased/decreased by x%.
+ *   * Note: Snatching only works on skills/items that target.
  *
  *   <Snatch Item>
  *   <Snatch Item: +x%>
  *   <Snatch Item: -x%>
- *   这使得技能/物品具有抢夺属性。具有抢夺属性的行动能够选择他们希望偷取的具体物品。这个标记将物品添加到物品池中。如果使用带有 +x% 或 -x% 的标记，物品的抢夺率将增加/减少 x%。
- * Note: 抢夺仅适用于有目标的技能/物品。
-  *
+ *   This enables the skill/item to have snatch properties. Actions with snatch
+ *   properties are able to select the exact item they wish to steal. This
+ *   notetag adds items to the pool. If you use the notetag versions with +x%
+ *   or -x%, the snatch rate is increased/decreased by x% for items.
+ *   * Note: Snatching only works on skills/items that target.
+ *
  *   <Snatch Weapon>
  *   <Snatch Weapon: +x%>
  *   <Snatch Weapon: -x%>
- *   这使得技能/物品具有抢夺属性。具有抢夺属性的行动能够选择他们希望偷取的具体物品。这个标记将武器添加到物品池中。如果使用带有 +x% 或 -x% 的标记，武器的抢夺率将增加/减少 x%。
- *   * Note: 抢夺仅适用于有目标的技能/物品。
+ *   This enables the skill/item to have snatch properties. Actions with snatch
+ *   properties are able to select the exact item they wish to steal. This
+ *   notetag adds weapons to the pool. If you use the notetag versions with +x%
+ *   or -x%, the snatch rate is increased/decreased by x% for weapons.
+ *   * Note: Snatching only works on skills/items that target.
  *
  *   <Snatch Armor>
  *   <Snatch Armor: +x%>
  *   <Snatch Armor: -x%>
- *   这使得技能/物品具有抢夺属性。具有抢夺属性的行动能够选择他们希望偷取的具体物品。这个标记将盔甲添加到物品池中。如果使用带有 +x% 或 -x% 的标记，盔甲的抢夺率将增加/减少 x%。
- *   * Note: 抢夺仅适用于有目标的技能/物品。
+ *   This enables the skill/item to have snatch properties. Actions with snatch
+ *   properties are able to select the exact item they wish to steal. This
+ *   notetag adds armors to the pool. If you use the notetag versions with +x%
+ *   or -x%, the snatch rate is increased/decreased by x% for armors.
+ *   * Note: Snatching only works on skills/items that target.
  *
  *   <Snatch Gold>
  *   <Snatch Gold: +x%>
  *   <Snatch Gold: -x%>
- *   这使得技能/物品具有抢夺属性。具有抢夺属性的行动能够选择他们希望偷取的具体物品。这个标记将金币添加到物品池中。如果使用带有 +x% 或 -x% 的标记，金币的抢夺率将增加/减少 x%。
- *   * Note: 抢夺仅适用于有目标的技能/物品。
+ *   This enables the skill/item to have snatch properties. Actions with snatch
+ *   properties are able to select the exact item they wish to steal. This
+ *   notetag adds gold targets to the pool. If you use the notetag versions
+ *   with +x% or -x%, the snatch rate is increased/decreased by x% for gold.
+ *   * Note: Snatching only works on skills/items that target.
  *
  * Item, Weapon, and Armor Notetags:
  *   <Enable Automatic Debuff>
  *   <Disable Automatic Debuff>
- *   这让你覆盖该物品在参数中的“自动效果”设置。启用它将导致任何武器和盔甲根据偷取的装备降低敌人的参数。禁用它将不会发生这种情况。自动 debuff 只适用于武器和盔甲。
- *    *
+ *   This let's you override the 'Automatic Effect' settings in the parameters
+ *   for this individual item. Enabling it will cause any weapons and armors to
+ *   debuff the enemy's parameters relative to the piece of equipment stolen.
+ *   Disabling it will make no such thing occur. Automatic Debuffing is only
+ *   applied to weapons and armors.
+ *
  *   <Steal Sound Name: filename>
- *   如果你希望在物品被偷取时播放独特的音效，可以使用这个标记来实现。请在“文件名”中排除文件扩展名。
- *    *
+ *   If you wish to give an item a unique sound effect when stolen, use this
+ *   notetag to accomplish that. Exclude file extensions from the 'filename'.
+ *
  *   <Steal Sound Volume: x>
- *   要更改该物品在被偷取时播放的音效的音量，可以使用这个标记，并将 x 替换为你希望的音量级别。
- *    *
+ *   To change the volume for this item's sound effect when it is stolen, use
+ *   this notetag and replace x with the volume level desired.
+ *
  *   <Steal Sound Pitch: x>
- *   要更改该物品在被偷取时播放的音效的音高，可以使用这个标记，并将 x 替换为你希望的音高。
- *    *
+ *   To change the pitch for this item's sound effect when it is stolen, use
+ *   this notetag and replace x with the pitch desired.
+ *
  *   <Steal Sound Pan: x>
- *   要更改该物品在被偷取时播放的音效的平衡（声音左右位置），可以使用这个标记，并将 x 替换为你希望的平移值。
- *    *
+ *   To change the pan for this item's sound effect when it is stolen, use this
+ *   notetag and replace x with the pan desired.
+ *
  * Actor, Class, Weapon, Armor, and State Notetags:
  *   <Steal Rate: +x%>
  *   <Steal Rate: -x%>
  *   <Steal Type Rate: +x%>
  *   <Steal Type Rate: -x%>
- *   增加/减少用户的偷窃率 x%。如果你使用了 'Type' 标记，请将 'Type' 替换为 'Item'、'Weapon'、'Armor' 或 'Gold'，以便仅对这些类型应用单独的偷窃率加成。
- *    *
+ *   Increase/decrease the steal rate for the user by x%. If you use the 'Type'
+ *   notetag, replace 'Type' with 'Item', 'Weapon', 'Armor', or 'Gold' to apply
+ *   individual steal rate bonuses for just those types.
+ *
  * ============================================================================
  * Lunatic Mode - Custom Steal Effects
  * ============================================================================
  *
- * 对于有 JavaScript 经验并且希望为单个技能和/或物品创建自定义偷窃率的用户，你可以使用这个标记来实现：
- * *
+ * For those with JavaScript experience and would like to create their own
+ * custom steal rates for individual skills and/or items, you can use this
+ * notetag to accomplish that:
+ *
  * Skill and Item Notetags:
  *   <Custom Steal Rate>
  *   rate += user.hp / user.mhp;
  *   rate += user.level * 0.01;
  *   </Custom Steal Rate>
- *   'rate' 变量已经预先定义了默认的计算方式。你可以在此基础上添加或覆盖它。之后，'rate' 变量会被返回用于计算偷窃或抢夺的概率。这个公式适用于偷窃和抢夺。
- *    *
+ *   The 'rate' variable is already predefined with the default calculations.
+ *   You can either add onto it or overwrite it. The 'rate' variable is then
+ *   returned after this for rate calculation. This formula is applied for both
+ *   steal and snatching.
+ *
  *   <Custom Steal Success Effect>
  *   if (item) {
  *     user.gainHp(item.price);
  *   }
  *   </Custom Steal Success Effect>
- *   这允许在成功偷窃任何类型的物品后执行自定义效果。'item' 变量指的是被偷窃的物品。
- *    *
+ *   This allows for custom effects to occur after successfully stealing any
+ *   type of item. The 'item' variable refers to the stolen item.
+ *
  * Item, Weapon, and Armor Notetags:
  *   <After Steal Effect>
  *   target.atk -= 10;
  *   user.addBuff(3, 5);
  *   </After Steal Effect>
- *   当这个物品、武器或盔甲被偷窃时，这段代码将会执行，并影响被偷窃物品的目标敌人。'item' 将指被偷窃的物品。'target' 将指被偷窃物品的目标敌人。'user' 将指偷窃物品的角色。
- *    *
+ *   When this item, weapon, or piece of armor gets stolen, this piece of code
+ *   will run affecting the target enemy it was stolen from. 'item' will refer
+ *   to the item that was stolen. 'target' will refer to the target enemy the
+ *   actor stole from. 'user' will refer to the actor stealing the item.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -500,7 +564,7 @@ Yanfly.Steal.version = 1.10;
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -637,7 +701,7 @@ DataManager.processStealNotetags1 = function(group) {
 
     this.processAutoSetupSteal(obj);
     obj.stealResist = 0;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1i)) {
@@ -755,7 +819,7 @@ DataManager.processStealNotetags2 = function(group) {
     var evalMode = 'none';
     obj.stealRateEval = '';
     obj.stealSuccessEval = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:STEAL)>/i)) {
@@ -854,7 +918,7 @@ DataManager.processStealNotetags3 = function(group) {
     obj.autoDebuff = Yanfly.Param.StealAutoEff;
     obj.afterStealEval = '';
     var evalMode = 'none';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:STEAL SOUND NAME):[ ](.*)>/i)) {
@@ -913,7 +977,7 @@ DataManager.processStealNotetags4 = function(group) {
     var notedata = obj.note.split(/[\r\n]+/);
 
     obj.stealRateBonus = [0, 0, 0, 0, 0];
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:STEAL RATE):[ ]([\+\-]\d+)([%％])>/i)) {

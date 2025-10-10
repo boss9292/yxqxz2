@@ -2,110 +2,6 @@
 // MOG_TimeSystem.js
 //=============================================================================
 
-//=============================================================================
-// 调试模式控制系统
-//=============================================================================
-
-// 全局调试模式控制
-if (typeof window.MOG_TimeSystem_Debug === 'undefined') {
-    window.MOG_TimeSystem_Debug = {
-        enabled: false,
-        logCount: 0,
-        maxLogs: 100,
-        logInterval: 1000, // 1秒
-        lastLogTime: 0,
-        
-        // 启用调试模式
-        enable: function() {
-            this.enabled = true;
-            console.log('🔧 MOG_TimeSystem 调试模式已启用');
-        },
-        
-        // 禁用调试模式
-        disable: function() {
-            this.enabled = false;
-            console.log('🔧 MOG_TimeSystem 调试模式已禁用');
-        },
-        
-        // 切换调试模式
-        toggle: function() {
-            this.enabled = !this.enabled;
-            console.log('🔧 MOG_TimeSystem 调试模式:', this.enabled ? '已启用' : '已禁用');
-            return this.enabled;
-        },
-        
-        // 检查是否应该输出日志
-        shouldLog: function() {
-            if (!this.enabled) return false;
-            
-            var now = Date.now();
-            if (now - this.lastLogTime > this.logInterval) {
-                this.logCount = 0;
-                this.lastLogTime = now;
-            }
-            
-            if (this.logCount >= this.maxLogs) return false;
-            
-            this.logCount++;
-            return true;
-        },
-        
-        // 获取状态
-        getStatus: function() {
-            return {
-                enabled: this.enabled,
-                logCount: this.logCount,
-                maxLogs: this.maxLogs,
-                logInterval: this.logInterval
-            };
-        }
-    };
-}
-
-// 调试日志函数
-function MOG_TimeSystem_Log() {
-    if (window.MOG_TimeSystem_Debug.shouldLog()) {
-        console.log.apply(console, arguments);
-    }
-}
-
-function MOG_TimeSystem_Warn() {
-    if (window.MOG_TimeSystem_Debug.shouldLog()) {
-        console.warn.apply(console, arguments);
-    }
-}
-
-function MOG_TimeSystem_Error() {
-    if (window.MOG_TimeSystem_Debug.shouldLog()) {
-        console.error.apply(console, arguments);
-    }
-}
-
-// 全局调试控制命令
-window.MOG_TimeSystem_Debug_Enable = function() {
-    window.MOG_TimeSystem_Debug.enable();
-};
-
-window.MOG_TimeSystem_Debug_Disable = function() {
-    window.MOG_TimeSystem_Debug.disable();
-};
-
-window.MOG_TimeSystem_Debug_Toggle = function() {
-    return window.MOG_TimeSystem_Debug.toggle();
-};
-
-window.MOG_TimeSystem_Debug_Status = function() {
-    var status = window.MOG_TimeSystem_Debug.getStatus();
-    console.log('🔧 MOG_TimeSystem 调试状态:', status);
-    return status;
-};
-
-// 快捷别名
-window.MOG_Debug_On = window.MOG_TimeSystem_Debug_Enable;
-window.MOG_Debug_Off = window.MOG_TimeSystem_Debug_Disable;
-window.MOG_Debug_Toggle = window.MOG_TimeSystem_Debug_Toggle;
-window.MOG_Debug_Status = window.MOG_TimeSystem_Debug_Status;
-
 /*:
  * @plugindesc (v1.5)[v1.0]  画面 - 时间系统
  * @author Moghunter （拾贝猫、Drill_up翻译）
@@ -1239,11 +1135,11 @@ Game_Interpreter.prototype.pluginCommand = function(command, args) {
 	// 点击隐藏功能控制指令
 	if (command === "enable_click_hide") {
 		Moghunter.timeWindow_clickToHide = 'true';
-		MOG_TimeSystem_Log("启用时间窗口点击隐藏功能");
+		console.log("启用时间窗口点击隐藏功能");
 	};
 	if (command === "disable_click_hide") {
 		Moghunter.timeWindow_clickToHide = 'false';
-		MOG_TimeSystem_Log("禁用时间窗口点击隐藏功能");
+		console.log("禁用时间窗口点击隐藏功能");
 	};
 
 	// 星期调试和修复指令
@@ -1273,17 +1169,17 @@ Game_Interpreter.prototype.pluginCommand = function(command, args) {
 	// 夜晚照明控制指令
 	if (command === "enable_night_light") {
 		Moghunter.nightLighting_enabled = 'true';
-		MOG_TimeSystem_Log("启用夜晚照明");
+		console.log("启用夜晚照明");
 	};
 	if (command === "disable_night_light") {
 		Moghunter.nightLighting_enabled = 'false';
-		MOG_TimeSystem_Log("禁用夜晚照明");
+		console.log("禁用夜晚照明");
 	};
 	if (command === "refresh_night_light") {
 		if (SceneManager._scene && SceneManager._scene._spriteset) {
 			SceneManager._scene._spriteset.refreshNightLightSettings();
 		}
-		MOG_TimeSystem_Log("刷新夜晚照明设置");
+		console.log("刷新夜晚照明设置");
 	};
 	if (command === "debug_night_light") {
 		$gameSystem.debugNightLightSystem();
@@ -1294,7 +1190,7 @@ Game_Interpreter.prototype.pluginCommand = function(command, args) {
 		if (SceneManager._scene && SceneManager._scene._spriteset) {
 			SceneManager._scene._spriteset.refreshNightLightSettings();
 		}
-		MOG_TimeSystem_Log("设置照明定位模式为:", mode);
+		console.log("设置照明定位模式为:", mode);
 	};
 
 	// 时间比例控制指令
@@ -1481,28 +1377,28 @@ Game_Variables.prototype.is_time_variable = function(variableId) {
 // * Safe Auto Apply Time Settings
 //==============================
 Game_System.prototype.safeAutoApplyTimeSettings = function() {
-	MOG_TimeSystem_Log("=== 安全自动应用时间设置 ===");
+	console.log("=== 安全自动应用时间设置 ===");
 
 	// 检查系统是否完全初始化
 	if (!this._time_data) {
-		MOG_TimeSystem_Log("时间数据未初始化，跳过自动应用");
+		console.log("时间数据未初始化，跳过自动应用");
 		return false;
 	}
 
 	if (!Game_System.TIME_RATIO_PRESETS) {
-		MOG_TimeSystem_Log("时间比例预设未定义，跳过自动应用");
+		console.log("时间比例预设未定义，跳过自动应用");
 		return false;
 	}
 
 	if (!this.autoApplyTimeSettings || typeof this.autoApplyTimeSettings !== 'function') {
-		MOG_TimeSystem_Log("自动应用函数未定义，跳过自动应用");
+		console.log("自动应用函数未定义，跳过自动应用");
 		return false;
 	}
 
 	try {
 		return this.autoApplyTimeSettings();
 	} catch (error) {
-		MOG_TimeSystem_Error("安全自动应用时间设置失败:", error);
+		console.error("安全自动应用时间设置失败:", error);
 		return false;
 	}
 };
@@ -1915,7 +1811,7 @@ Game_System.prototype.second = function() {
 
     // 严格验证秒值范围
     if (value >= 60) {
-        MOG_TimeSystem_Warn("⚠️ 检测到异常秒值:", value, "原始值:", rawValue);
+        console.warn("⚠️ 检测到异常秒值:", value, "原始值:", rawValue);
         // 自动修正：将超出的秒转换为分钟
         var extraMinutes = Math.floor(value / 60);
         var correctedSeconds = value % 60;
@@ -1926,7 +1822,7 @@ Game_System.prototype.second = function() {
         // 增加相应的分钟数
         if (extraMinutes > 0) {
             $gameVariables._data[this._min_variableId] += extraMinutes;
-            MOG_TimeSystem_Log("自动增加分钟数:", extraMinutes);
+            console.log("自动增加分钟数:", extraMinutes);
         }
 
         return correctedSeconds;
@@ -1934,7 +1830,7 @@ Game_System.prototype.second = function() {
 
     // 确保值不为负数
     if (value < 0) {
-        MOG_TimeSystem_Warn("⚠️ 检测到负数秒值:", value, "自动修正为: 0");
+        console.warn("⚠️ 检测到负数秒值:", value, "自动修正为: 0");
         $gameVariables._data[this._sec_variableId] = 0;
         return 0;
     }
@@ -2117,7 +2013,7 @@ Game_System.prototype.refresh_season = function() {
 	// 安全检查：确保开关数组存在
 	if (!this._season_switches || !Array.isArray(this._season_switches) ||
 		!this._month_switches || !Array.isArray(this._month_switches)) {
-		MOG_TimeSystem_Log("运行时检测：季节/月份开关数据缺失，正在修复...");
+		console.log("运行时检测：季节/月份开关数据缺失，正在修复...");
 		this.emergency_fix_switch_data();
 	}
 
@@ -2178,9 +2074,9 @@ Game_System.prototype.total_days = function() {
 
 	// 调试信息
 	if (this._debug_total_days) {
-		MOG_TimeSystem_Log("总天数计算 - 年:", current_year, "月:", current_month, "日:", current_day);
-		MOG_TimeSystem_Log("配置 - 每月天数:", days_per_month, "每年月数:", months_per_year);
-		MOG_TimeSystem_Log("计算结果 - 总天数:", total_days);
+		console.log("总天数计算 - 年:", current_year, "月:", current_month, "日:", current_day);
+		console.log("配置 - 每月天数:", days_per_month, "每年月数:", months_per_year);
+		console.log("计算结果 - 总天数:", total_days);
 	}
 
     return this._total_days_week;
@@ -2209,11 +2105,11 @@ Game_System.prototype.set_day_week = function() {
 	// 更新星期变量
 	$gameVariables._data[this._day_week_variableId] = current_week;
 
-	MOG_TimeSystem_Log("星期计算 - 总天数:", this._total_days_week, "星期周期:", week_cycle, "当前星期:", current_week);
+	console.log("星期计算 - 总天数:", this._total_days_week, "星期周期:", week_cycle, "当前星期:", current_week);
 
 	// 安全检查：确保开关数组存在
 	if (!this._day_week_switches || !Array.isArray(this._day_week_switches)) {
-		MOG_TimeSystem_Log("运行时检测：星期开关数据缺失，正在修复...");
+		console.log("运行时检测：星期开关数据缺失，正在修复...");
 		this.emergency_fix_switch_data();
 	}
 
@@ -2237,19 +2133,19 @@ Game_System.prototype.set_day_week = function() {
 Game_System.prototype.day_week = function() {
 	// 安全检查：确保变量ID存在且有效
 	if (this._day_week_variableId === undefined || !$gameVariables || !$gameVariables._data) {
-		MOG_TimeSystem_Log("运行时检测：星期变量数据缺失，返回默认值");
-		MOG_TimeSystem_Log("调试信息 - 变量ID:", this._day_week_variableId, "游戏变量系统:", !!$gameVariables);
+		console.log("运行时检测：星期变量数据缺失，返回默认值");
+		console.log("调试信息 - 变量ID:", this._day_week_variableId, "游戏变量系统:", !!$gameVariables);
 		return 1; // 默认返回星期一
 	}
 
 	var week_value = $gameVariables._data[this._day_week_variableId];
 	if (week_value === undefined || isNaN(week_value)) {
-		MOG_TimeSystem_Log("运行时检测：星期变量值无效，返回默认值");
-		MOG_TimeSystem_Log("调试信息 - 变量ID:", this._day_week_variableId, "变量值:", week_value);
+		console.log("运行时检测：星期变量值无效，返回默认值");
+		console.log("调试信息 - 变量ID:", this._day_week_variableId, "变量值:", week_value);
 
 		// 尝试修复：设置为默认值
 		$gameVariables._data[this._day_week_variableId] = 0; // 0 = 周日
-		MOG_TimeSystem_Log("已修复星期变量为默认值 0 (周日)");
+		console.log("已修复星期变量为默认值 0 (周日)");
 		return 1; // 返回1表示周一（0+1）
 	}
 
@@ -2262,7 +2158,7 @@ Game_System.prototype.day_week = function() {
 Game_System.prototype.day_week_name = function() {
 	// 安全检查：确保星期名称数组存在
 	if (!this._day_week_names || !Array.isArray(this._day_week_names)) {
-		MOG_TimeSystem_Log("运行时检测：星期名称数据缺失，正在修复...");
+		console.log("运行时检测：星期名称数据缺失，正在修复...");
 		this.emergency_fix_name_data();
 	}
 
@@ -2272,7 +2168,7 @@ Game_System.prototype.day_week_name = function() {
 	if (week_index >= 0 && week_index < this._day_week_names.length && this._day_week_names[week_index]) {
 		return String(this._day_week_names[week_index]);
 	} else {
-		MOG_TimeSystem_Log("运行时检测：星期索引无效，使用默认名称");
+		console.log("运行时检测：星期索引无效，使用默认名称");
 		return "Day Week " + String(this.day_week());
 	}
 };
@@ -2451,7 +2347,7 @@ Game_System.prototype.set_tint_phase = function() {
 	try {
 		// 确保基础数据存在
 		if (!this._day_phase_tone || !this._day_phase_tone[this.day_phase()]) {
-			MOG_TimeSystem_Warn("基础色调数据缺失，使用默认值");
+			console.warn("基础色调数据缺失，使用默认值");
 			return [0, 0, 0, 0];
 		}
 
@@ -2486,7 +2382,7 @@ Game_System.prototype.set_tint_phase = function() {
 		return [base_r, base_g, base_b, base_a];
 
 	} catch (error) {
-		MOG_TimeSystem_Error("色调计算出错:", error);
+		console.error("色调计算出错:", error);
 		return [0, 0, 0, 0];
 	}
 };
@@ -2497,20 +2393,20 @@ Game_System.prototype.set_tint_phase = function() {
 Game_System.prototype.get_safe_seasonal_tone_data = function() {
 	// 第一层检查：数据是否存在
 	if (!this._season_tone_modifier) {
-		MOG_TimeSystem_Log("运行时检测：季节色调数据缺失，正在修复...");
+		console.log("运行时检测：季节色调数据缺失，正在修复...");
 		this.emergency_fix_seasonal_tone();
 	}
 
 	// 第二层检查：数据结构是否正确
 	if (!Array.isArray(this._season_tone_modifier) || this._season_tone_modifier.length !== 4) {
-		MOG_TimeSystem_Log("运行时检测：季节色调数据结构异常，正在重建...");
+		console.log("运行时检测：季节色调数据结构异常，正在重建...");
 		this.emergency_fix_seasonal_tone();
 	}
 
 	// 第三层检查：子数组是否存在
 	for (var i = 0; i < 4; i++) {
 		if (!Array.isArray(this._season_tone_modifier[i])) {
-			MOG_TimeSystem_Log("运行时检测：季节色调子数据异常，正在修复...");
+			console.log("运行时检测：季节色调子数据异常，正在修复...");
 			this.emergency_fix_seasonal_tone();
 			break;
 		}
@@ -2523,13 +2419,13 @@ Game_System.prototype.get_safe_seasonal_tone_data = function() {
 // * Emergency Fix Seasonal Tone
 //==============================
 Game_System.prototype.emergency_fix_seasonal_tone = function() {
-	MOG_TimeSystem_Log("执行紧急修复：重新初始化季节色调数据");
+	console.log("执行紧急修复：重新初始化季节色调数据");
 
 	try {
 		this.setup_seasonal_tone();
-		MOG_TimeSystem_Log("✅ 紧急修复完成");
+		console.log("✅ 紧急修复完成");
 	} catch (error) {
-		MOG_TimeSystem_Error("❌ 紧急修复失败:", error);
+		console.error("❌ 紧急修复失败:", error);
 		// 使用最基础的默认值
 		this._season_tone_enabled = true;
 		this._season_tone_intensity = 0.7;
@@ -2546,14 +2442,14 @@ Game_System.prototype.emergency_fix_seasonal_tone = function() {
 // * Emergency Fix Switch Data
 //==============================
 Game_System.prototype.emergency_fix_switch_data = function() {
-	MOG_TimeSystem_Log("执行紧急修复：重新初始化开关数据");
+	console.log("执行紧急修复：重新初始化开关数据");
 
 	try {
 		// 重新初始化开关数组
 		this.setup_switch_tm();
-		MOG_TimeSystem_Log("✅ 开关数据紧急修复完成");
+		console.log("✅ 开关数据紧急修复完成");
 	} catch (error) {
-		MOG_TimeSystem_Error("❌ 开关数据紧急修复失败:", error);
+		console.error("❌ 开关数据紧急修复失败:", error);
 		// 使用最基础的默认值
 		this._day_week_switches = ["1317","1311","1312","1313","1314","1315","1316"];
 		this._month_switches = ["1319","1320","1321","1322","1323","1324","1325","1326","1327","1328","1329","1330"];
@@ -2566,14 +2462,14 @@ Game_System.prototype.emergency_fix_switch_data = function() {
 // * Emergency Fix Name Data
 //==============================
 Game_System.prototype.emergency_fix_name_data = function() {
-	MOG_TimeSystem_Log("执行紧急修复：重新初始化名称数据");
+	console.log("执行紧急修复：重新初始化名称数据");
 
 	try {
 		// 重新初始化名称数组
 		this.setup_name_tm();
-		MOG_TimeSystem_Log("✅ 名称数据紧急修复完成");
+		console.log("✅ 名称数据紧急修复完成");
 	} catch (error) {
-		MOG_TimeSystem_Error("❌ 名称数据紧急修复失败:", error);
+		console.error("❌ 名称数据紧急修复失败:", error);
 		// 使用最基础的默认值
 		this._day_week_names = ["周日","周一","周二","周三","周四","周五","周六"];
 		this._season_names = ["春","夏","秋","冬"];
@@ -2641,12 +2537,12 @@ Game_System.prototype.get_current_seasonal_tone = function() {
 // * Debug Seasonal Tone
 //==============================
 Game_System.prototype.debug_seasonal_tone = function() {
-	MOG_TimeSystem_Log("=== 季节色调调试信息 ===");
-	MOG_TimeSystem_Log("当前季节:", this.season_name());
-	MOG_TimeSystem_Log("季节色调启用:", this._season_tone_enabled);
-	MOG_TimeSystem_Log("色调强度:", this._season_tone_intensity);
-	MOG_TimeSystem_Log("当前季节修正:", this.get_current_seasonal_tone());
-	MOG_TimeSystem_Log("基础时间段色调:", this._day_phase_tone[this.day_phase()]);
+	console.log("=== 季节色调调试信息 ===");
+	console.log("当前季节:", this.season_name());
+	console.log("季节色调启用:", this._season_tone_enabled);
+	console.log("色调强度:", this._season_tone_intensity);
+	console.log("当前季节修正:", this.get_current_seasonal_tone());
+	console.log("基础时间段色调:", this._day_phase_tone[this.day_phase()]);
 };
 
 //==============================
@@ -2712,9 +2608,9 @@ Game_System.prototype.detect_legacy_save = function() {
 // * Show Legacy Reset Notification
 //==============================
 Game_System.prototype.show_legacy_reset_notification = function(detection_result) {
-	MOG_TimeSystem_Log("=== 时间系统升级通知 ===");
-	MOG_TimeSystem_Log("检测结果:", detection_result);
-	MOG_TimeSystem_Log("正在执行完整重置...");
+	console.log("=== 时间系统升级通知 ===");
+	console.log("检测结果:", detection_result);
+	console.log("正在执行完整重置...");
 
 	// 游戏内消息（如果启用）
 	if (Moghunter.show_upgrade_message === 'true' && typeof $gameMessage !== 'undefined') {
@@ -2740,7 +2636,7 @@ Game_System.prototype.queue_upgrade_messages = function() {
 // * Clear Legacy Time Data
 //==============================
 Game_System.prototype.clear_legacy_time_data = function() {
-	MOG_TimeSystem_Log("清除旧时间数据...");
+	console.log("清除旧时间数据...");
 
 	// 清除核心时间数据
 	delete this._time_data;
@@ -2776,7 +2672,7 @@ Game_System.prototype.clear_legacy_time_data = function() {
 	delete this._season_variableId;
 	delete this._day_week_variableId;
 
-	MOG_TimeSystem_Log("✅ 旧数据清除完成");
+	console.log("✅ 旧数据清除完成");
 };
 
 //==============================
@@ -2828,7 +2724,7 @@ Game_System.prototype.read_plugin_initialization_config = function() {
 		}
 	};
 
-	MOG_TimeSystem_Log("插件初始化配置:", config);
+	console.log("插件初始化配置:", config);
 	return config;
 };
 
@@ -2836,7 +2732,7 @@ Game_System.prototype.read_plugin_initialization_config = function() {
 // * Initialize With Plugin Config
 //==============================
 Game_System.prototype.initialize_with_plugin_config = function(config) {
-	MOG_TimeSystem_Log("基于插件配置重新初始化时间系统...");
+	console.log("基于插件配置重新初始化时间系统...");
 
 	// 1. 基础系统初始化
 	this.initialize_basic_time_system(config);
@@ -2863,7 +2759,7 @@ Game_System.prototype.initialize_with_plugin_config = function(config) {
 	// 8. 确保窗口显示状态正确
 	this.ensure_window_visibility();
 
-	MOG_TimeSystem_Log("✅ 时间系统重新初始化完成");
+	console.log("✅ 时间系统重新初始化完成");
 };
 
 //==============================
@@ -2915,7 +2811,7 @@ Game_System.prototype.initialize_basic_time_system = function(config) {
 // * Set Initial Time
 //==============================
 Game_System.prototype.set_initial_time = function(config) {
-	MOG_TimeSystem_Log("设置初始时间:", config.initial_time);
+	console.log("设置初始时间:", config.initial_time);
 
 	// 确保变量ID已正确设置
 	if (!this._day_week_variableId) {
@@ -2934,7 +2830,7 @@ Game_System.prototype.set_initial_time = function(config) {
 	// 确保星期变量有效
 	if ($gameVariables._data[this._day_week_variableId] === undefined) {
 		$gameVariables._data[this._day_week_variableId] = config.initial_time.day_week;
-		MOG_TimeSystem_Log("修复星期变量:", this._day_week_variableId, "=", config.initial_time.day_week);
+		console.log("修复星期变量:", this._day_week_variableId, "=", config.initial_time.day_week);
 	}
 
 	// 更新内部时间数据
@@ -2957,26 +2853,26 @@ Game_System.prototype.refresh_all_time_systems = function() {
 // * Ensure Window Visibility
 //==============================
 Game_System.prototype.ensure_window_visibility = function() {
-	MOG_TimeSystem_Log("确保时间窗口可见性设置正确...");
+	console.log("确保时间窗口可见性设置正确...");
 
 	// 确保窗口可见性标志正确设置，根据插件参数决定
 	if (this._time_window_visible === undefined) {
 		this._time_window_visible = (String(Moghunter.timeWindow_mapDefaultVisible) === "true");
-		MOG_TimeSystem_Log("设置时间窗口可见性为", this._time_window_visible, "(基于插件参数)");
+		console.log("设置时间窗口可见性为", this._time_window_visible, "(基于插件参数)");
 	}
 
 	// 确保系统激活状态正确
 	if (this._time_sys_active === undefined) {
 		this._time_sys_active = true;
-		MOG_TimeSystem_Log("设置时间系统激活状态为 true");
+		console.log("设置时间系统激活状态为 true");
 	}
 
 	// 强制刷新窗口
 	this._refresh_window_time = true;
 
-	MOG_TimeSystem_Log("✅ 窗口可见性检查完成");
-	MOG_TimeSystem_Log("当前窗口可见性:", this._time_window_visible);
-	MOG_TimeSystem_Log("当前系统激活状态:", this._time_sys_active);
+	console.log("✅ 窗口可见性检查完成");
+	console.log("当前窗口可见性:", this._time_window_visible);
+	console.log("当前系统激活状态:", this._time_sys_active);
 };
 
 //==============================
@@ -3035,7 +2931,7 @@ Game_System.prototype.verify_time_system_functionality = function() {
 		verification_result.issues.push("开关功能异常: " + error.message);
 	}
 
-	MOG_TimeSystem_Log("功能验证结果:", verification_result);
+	console.log("功能验证结果:", verification_result);
 	return verification_result;
 };
 
@@ -3044,13 +2940,13 @@ Game_System.prototype.verify_time_system_functionality = function() {
 //==============================
 Game_System.prototype.show_reset_completion_notification = function(verification_result) {
 	if (verification_result.success) {
-		MOG_TimeSystem_Log("🎉 时间系统重置成功！");
-		MOG_TimeSystem_Log("✅ 通过测试:", verification_result.tests_passed);
-		MOG_TimeSystem_Log("📊 当前状态:");
-		MOG_TimeSystem_Log("  - 时间:", this.formatTime24());
-		MOG_TimeSystem_Log("  - 季节:", this.season_name());
-		MOG_TimeSystem_Log("  - 星期:", this.day_week_name());
-		MOG_TimeSystem_Log("  - 季节色调:", this._season_tone_enabled ? "启用" : "禁用");
+		console.log("🎉 时间系统重置成功！");
+		console.log("✅ 通过测试:", verification_result.tests_passed);
+		console.log("📊 当前状态:");
+		console.log("  - 时间:", this.formatTime24());
+		console.log("  - 季节:", this.season_name());
+		console.log("  - 星期:", this.day_week_name());
+		console.log("  - 季节色调:", this._season_tone_enabled ? "启用" : "禁用");
 
 		// 游戏内成功消息
 		if (typeof $gameMessage !== 'undefined' && Moghunter.show_upgrade_message === 'true') {
@@ -3058,13 +2954,13 @@ Game_System.prototype.show_reset_completion_notification = function(verification
 			$gameMessage.add("所有功能现已正常工作。");
 		}
 	} else {
-		MOG_TimeSystem_Error("❌ 时间系统重置失败！");
-		MOG_TimeSystem_Error("失败测试:", verification_result.tests_failed);
-		MOG_TimeSystem_Error("问题列表:", verification_result.issues);
+		console.error("❌ 时间系统重置失败！");
+		console.error("失败测试:", verification_result.tests_failed);
+		console.error("问题列表:", verification_result.issues);
 
 		// 提供手动修复建议
-		MOG_TimeSystem_Log("💡 建议执行手动修复:");
-		MOG_TimeSystem_Log("$gameSystem.manual_compatibility_fix()");
+		console.log("💡 建议执行手动修复:");
+		console.log("$gameSystem.manual_compatibility_fix()");
 	}
 };
 
@@ -3078,7 +2974,7 @@ Game_System.prototype.show_reset_completion_notification = function(verification
 // * Handle Save Compatibility (新的简化版本)
 //==============================
 Game_System.prototype.handle_save_compatibility = function() {
-	MOG_TimeSystem_Log("=== 存档兼容性处理开始 ===");
+	console.log("=== 存档兼容性处理开始 ===");
 
 	try {
 		// 检测是否为旧存档
@@ -3093,11 +2989,11 @@ Game_System.prototype.handle_save_compatibility = function() {
 				this.execute_legacy_save_reset();
 			}
 		} else {
-			MOG_TimeSystem_Log("✅ 存档版本匹配，无需处理");
+			console.log("✅ 存档版本匹配，无需处理");
 		}
 
 	} catch (error) {
-		MOG_TimeSystem_Error("存档兼容性处理异常:", error);
+		console.error("存档兼容性处理异常:", error);
 		// 发生异常时也执行重置，确保功能可用
 		this.execute_legacy_save_reset();
 	}
@@ -3107,36 +3003,36 @@ Game_System.prototype.handle_save_compatibility = function() {
 // * Fix Day Week Variable
 //==============================
 Game_System.prototype.fix_day_week_variable = function() {
-	MOG_TimeSystem_Log("=== 修复星期变量 ===");
+	console.log("=== 修复星期变量 ===");
 
 	// 确保变量ID正确设置
 	if (!this._day_week_variableId) {
 		this.setup_variable_tm();
-		MOG_TimeSystem_Log("重新设置变量ID:", this._day_week_variableId);
+		console.log("重新设置变量ID:", this._day_week_variableId);
 	}
 
 	// 检查变量值
 	var current_value = $gameVariables._data[this._day_week_variableId];
-	MOG_TimeSystem_Log("当前星期变量值:", current_value);
+	console.log("当前星期变量值:", current_value);
 
 	// 如果值无效，设置为默认值
 	if (current_value === undefined || isNaN(current_value)) {
 		$gameVariables._data[this._day_week_variableId] = 0; // 0 = 周日
-		MOG_TimeSystem_Log("已设置星期变量为默认值 0 (周日)");
+		console.log("已设置星期变量为默认值 0 (周日)");
 	}
 
 	// 刷新星期相关数据
 	this.set_day_week();
 
-	MOG_TimeSystem_Log("✅ 星期变量修复完成");
-	MOG_TimeSystem_Log("当前星期:", this.day_week(), "星期名称:", this.day_week_name());
+	console.log("✅ 星期变量修复完成");
+	console.log("当前星期:", this.day_week(), "星期名称:", this.day_week_name());
 };
 
 //==============================
 // * Fix Day Week On Load (存档加载后修复星期)
 //==============================
 Game_System.prototype.fix_day_week_on_load = function() {
-	MOG_TimeSystem_Log("=== 存档加载后修复星期计算 ===");
+	console.log("=== 存档加载后修复星期计算 ===");
 
 	try {
 		// 1. 确保基础数据完整
@@ -3158,10 +3054,10 @@ Game_System.prototype.fix_day_week_on_load = function() {
 		var week_value = $gameVariables._data[this._day_week_variableId];
 		var week_name = this.day_week_name();
 
-		MOG_TimeSystem_Log("✅ 星期修复完成");
-		MOG_TimeSystem_Log("当前星期值:", week_value);
-		MOG_TimeSystem_Log("当前星期名:", week_name);
-		MOG_TimeSystem_Log("总天数:", this._total_days_week);
+		console.log("✅ 星期修复完成");
+		console.log("当前星期值:", week_value);
+		console.log("当前星期名:", week_name);
+		console.log("总天数:", this._total_days_week);
 
 	} catch (error) {
 		console.error("❌ 星期修复失败:", error);
@@ -3176,14 +3072,14 @@ Game_System.prototype.fix_day_week_on_load = function() {
 // * Recalculate Total Days (重新计算总天数)
 //==============================
 Game_System.prototype.recalculate_total_days = function() {
-	MOG_TimeSystem_Log("重新计算总天数...");
+	console.log("重新计算总天数...");
 
 	// 获取当前时间变量
 	var current_year = $gameVariables._data[this._year_variableId] || 1;
 	var current_month = $gameVariables._data[this._month_variableId] || 0;
 	var current_day = $gameVariables._data[this._day_variableId] || 1;
 
-	MOG_TimeSystem_Log("当前时间 - 年:", current_year, "月:", current_month, "日:", current_day);
+	console.log("当前时间 - 年:", current_year, "月:", current_month, "日:", current_day);
 
 	// 重新计算总天数
 	var days_per_month = this.max_time(this._day_variableId);
@@ -3206,8 +3102,8 @@ Game_System.prototype.recalculate_total_days = function() {
 	// 更新内部变量
 	this._total_days_week = total_days;
 
-	MOG_TimeSystem_Log("重新计算的总天数:", total_days);
-	MOG_TimeSystem_Log("天数计算参数 - 每月天数:", days_per_month, "每年月数:", months_per_year);
+	console.log("重新计算的总天数:", total_days);
+	console.log("天数计算参数 - 每月天数:", days_per_month, "每年月数:", months_per_year);
 
 	return total_days;
 };
@@ -3216,7 +3112,7 @@ Game_System.prototype.recalculate_total_days = function() {
 // * Force Update Day Week (强制更新星期)
 //==============================
 Game_System.prototype.force_update_day_week = function() {
-	MOG_TimeSystem_Log("强制更新星期...");
+	console.log("强制更新星期...");
 
 	// 确保总天数已计算
 	if (this._total_days_week === undefined) {
@@ -3227,7 +3123,7 @@ Game_System.prototype.force_update_day_week = function() {
 	var week_cycle = this.max_time(this._day_week_variableId) || 7;
 	var week_value = this._total_days_week % week_cycle;
 
-	MOG_TimeSystem_Log("星期计算 - 总天数:", this._total_days_week, "星期周期:", week_cycle, "计算结果:", week_value);
+	console.log("星期计算 - 总天数:", this._total_days_week, "星期周期:", week_cycle, "计算结果:", week_value);
 
 	// 更新星期变量
 	$gameVariables._data[this._day_week_variableId] = week_value;
@@ -3235,7 +3131,7 @@ Game_System.prototype.force_update_day_week = function() {
 	// 更新星期开关
 	this.update_day_week_switches(week_value);
 
-	MOG_TimeSystem_Log("星期更新完成 - 星期值:", week_value, "星期名:", this.day_week_name());
+	console.log("星期更新完成 - 星期值:", week_value, "星期名:", this.day_week_name());
 };
 
 //==============================
@@ -3256,7 +3152,7 @@ Game_System.prototype.update_day_week_switches = function(week_value) {
 		// 开启当前星期对应的开关
 		if (week_value >= 0 && week_value < this._day_week_switches.length) {
 			$gameSwitches._data[Number(this._day_week_switches[week_value])] = true;
-			MOG_TimeSystem_Log("开启星期开关:", this._day_week_switches[week_value], "对应星期:", week_value);
+			console.log("开启星期开关:", this._day_week_switches[week_value], "对应星期:", week_value);
 		}
 	}
 };
@@ -4040,7 +3936,7 @@ Game_System.prototype.initializeTimeDisplaySwitch = function() {
 			var defaultVisible = (String(Moghunter.timeWindow_mapDefaultVisible) === "true");
 			$gameSwitches._data[switchId] = defaultVisible;
 			this._time_window_visible = defaultVisible;
-			MOG_TimeSystem_Log("初始化时间显示开关", switchId, "为:", $gameSwitches._data[switchId], "(基于插件参数)");
+			console.log("初始化时间显示开关", switchId, "为:", $gameSwitches._data[switchId], "(基于插件参数)");
 		} else {
 			// 如果开关已定义，同步窗口状态到开关状态
 			this._time_window_visible = $gameSwitches._data[switchId];
@@ -4069,7 +3965,7 @@ Game_System.prototype.setTimeSpeed = function(speed) {
 // * Auto Apply Time Settings
 //==============================
 Game_System.prototype.autoApplyTimeSettings = function() {
-	MOG_TimeSystem_Log("=== 自动应用时间设置 ===");
+	console.log("=== 自动应用时间设置 ===");
 
 	try {
 		// 确保 _time_data 已经初始化
@@ -4079,7 +3975,7 @@ Game_System.prototype.autoApplyTimeSettings = function() {
 		}
 
 		var preset = Moghunter.time_ratio_preset;
-		MOG_TimeSystem_Log("插件参数时间比例预设:", preset);
+		console.log("插件参数时间比例预设:", preset);
 
 		if (preset === 'CUSTOM') {
 			// 使用自定义时间流动速度
@@ -4093,16 +3989,16 @@ Game_System.prototype.autoApplyTimeSettings = function() {
 		} else if (Game_System.TIME_RATIO_PRESETS && Game_System.TIME_RATIO_PRESETS[preset]) {
 			// 使用预设的时间比例
 			var presetData = Game_System.TIME_RATIO_PRESETS[preset];
-			MOG_TimeSystem_Log("使用预设时间比例:", preset, "-", presetData.name);
-			MOG_TimeSystem_Log("目标比例:", presetData.ratio);
+			console.log("使用预设时间比例:", preset, "-", presetData.name);
+			console.log("目标比例:", presetData.ratio);
 
 			// 计算正确的时间速度
 			var calculatedSpeed = this.calculateTimeSpeedFromRatio(presetData.realSecondsPerGameMinute);
-			MOG_TimeSystem_Log("计算出的时间速度:", calculatedSpeed);
+			console.log("计算出的时间速度:", calculatedSpeed);
 
 			// 直接设置时间数据，不再乘以2
 			this._time_data[0] = calculatedSpeed;
-			MOG_TimeSystem_Log("✅ 已应用预设时间比例:", preset, "实际速度:", this._time_data[0]);
+			console.log("✅ 已应用预设时间比例:", preset, "实际速度:", this._time_data[0]);
 
 		} else {
 			// 使用默认的标准设置
@@ -4114,8 +4010,8 @@ Game_System.prototype.autoApplyTimeSettings = function() {
 		// 验证应用结果（安全检查）
 		if (this.getCurrentTimeRatioInfo && this.time_speed) {
 			var currentInfo = this.getCurrentTimeRatioInfo();
-			MOG_TimeSystem_Log("应用后的时间比例:", currentInfo.ratio);
-			MOG_TimeSystem_Log("实际时间速度:", this.time_speed());
+			console.log("应用后的时间比例:", currentInfo.ratio);
+			console.log("实际时间速度:", this.time_speed());
 		}
 
 		return true;
@@ -4295,11 +4191,11 @@ Game_System.prototype.calculateTimeSpeedFromRatio = function(realSecondsPerGameM
 	var framesNeeded = realSecondsPerGameMinute * 60;
 	var timeSpeedValue = 60 / framesNeeded;
 
-	MOG_TimeSystem_Log("时间比例计算 (修正版):");
-	MOG_TimeSystem_Log("  目标: 1游戏分钟 = " + realSecondsPerGameMinute + "现实秒");
-	MOG_TimeSystem_Log("  需要的帧数:", framesNeeded);
-	MOG_TimeSystem_Log("  每帧增加的游戏秒数:", timeSpeedValue);
-	MOG_TimeSystem_Log("  验证: " + framesNeeded + "帧 × " + timeSpeedValue + " = " + (framesNeeded * timeSpeedValue) + "游戏秒");
+	console.log("时间比例计算 (修正版):");
+	console.log("  目标: 1游戏分钟 = " + realSecondsPerGameMinute + "现实秒");
+	console.log("  需要的帧数:", framesNeeded);
+	console.log("  每帧增加的游戏秒数:", timeSpeedValue);
+	console.log("  验证: " + framesNeeded + "帧 × " + timeSpeedValue + " = " + (framesNeeded * timeSpeedValue) + "游戏秒");
 
 	// 确保返回值在合理范围内
 	var result = Math.max(0.1, Math.min(50, timeSpeedValue));
@@ -4798,7 +4694,7 @@ Game_System.prototype.applyPluginParameterTimeSettings = function() {
 
 	try {
 		var preset = Moghunter.time_ratio_preset;
-		MOG_TimeSystem_Log("插件参数时间比例预设:", preset);
+		console.log("插件参数时间比例预设:", preset);
 
 		if (preset === 'CUSTOM') {
 			// 使用自定义时间流动速度
@@ -4851,7 +4747,7 @@ Game_System.prototype.test_time_speed_accuracy = function() {
 
 			// 计算时间速度
 			var calculatedSpeed = this.calculateTimeSpeedFromRatio(presetData.realSecondsPerGameMinute);
-			MOG_TimeSystem_Log("计算出的时间速度:", calculatedSpeed);
+			console.log("计算出的时间速度:", calculatedSpeed);
 
 			// 设置时间速度
 			this.setTimeSpeed(calculatedSpeed);
@@ -4932,7 +4828,7 @@ DataManager.createGameObjects = function() {
 	setTimeout(function() {
 		try {
 			if ($gameSystem && $gameSystem.safeAutoApplyTimeSettings) {
-				MOG_TimeSystem_Log("=== 游戏开始时自动应用时间设置 ===");
+				console.log("=== 游戏开始时自动应用时间设置 ===");
 				$gameSystem.safeAutoApplyTimeSettings();
 			}
 		} catch (error) {
@@ -5877,7 +5773,7 @@ Spriteset_Map.prototype.createCharacters = function() {
 Spriteset_Map.prototype.createNightLight = function() {
     this._nightLight = new Sprite_NightLight();
     this._tilemap.addChild(this._nightLight);
-    MOG_TimeSystem_Log("夜晚照明系统已初始化");
+    console.log("夜晚照明系统已初始化");
 };
 
 //==============================
@@ -5916,7 +5812,7 @@ Spriteset_Map.prototype.refreshNightLightSettings = function() {
 //==============================
 Game_System.prototype.initialize_parameter_snapshot_manager = function() {
 	try {
-		MOG_TimeSystem_Log("🔧 初始化参数快照管理器...");
+		console.log("🔧 初始化参数快照管理器...");
 
 		// 参数快照管理器配置
 		this._parameter_snapshot_manager = {
@@ -5958,7 +5854,7 @@ Game_System.prototype.initialize_parameter_snapshot_manager = function() {
 		// 创建初始快照
 		this.create_initial_parameter_snapshot();
 
-		MOG_TimeSystem_Log("✅ 参数快照管理器初始化完成");
+		console.log("✅ 参数快照管理器初始化完成");
 
 	} catch (error) {
 		console.error("❌ 初始化参数快照管理器失败:", error);
@@ -5974,7 +5870,7 @@ Game_System.prototype.create_initial_parameter_snapshot = function() {
 		if (snapshot) {
 			this._parameter_snapshot_manager.current_snapshot = snapshot;
 			this._parameter_snapshot_manager.previous_snapshot = null;
-			MOG_TimeSystem_Log("📋 初始参数快照已创建");
+			console.log("📋 初始参数快照已创建");
 		}
 	} catch (error) {
 		console.error("❌ 创建初始参数快照失败:", error);
@@ -6413,7 +6309,7 @@ DataManager.setupNewGame = function() {
 	setTimeout(function() {
 		if ($gameSystem && $gameSystem.initialize_parameter_snapshot_manager) {
 			$gameSystem.initialize_parameter_snapshot_manager();
-			MOG_TimeSystem_Log("🎮 新游戏：参数快照管理器已初始化");
+			console.log("🎮 新游戏：参数快照管理器已初始化");
 		}
 	}, 200);
 };
@@ -6464,7 +6360,7 @@ Game_Map.prototype.setup = function(mapId) {
 //==============================
 Game_System.prototype.force_reload_plugin_parameters_on_load = function() {
 	try {
-		MOG_TimeSystem_Log("📂 存档加载：强制重新读取插件参数...");
+		console.log("📂 存档加载：强制重新读取插件参数...");
 
 		// 强制重新初始化色调系统，忽略存档中的旧数据
 		this.force_reinitialize_tone_system_from_plugin_parameters();
@@ -6480,7 +6376,7 @@ Game_System.prototype.force_reload_plugin_parameters_on_load = function() {
 		// 立即应用当前色调
 		this.apply_current_tone_immediately();
 
-		MOG_TimeSystem_Log("✅ 存档加载：强制参数重新读取完成");
+		console.log("✅ 存档加载：强制参数重新读取完成");
 
 	} catch (error) {
 		console.error("❌ 存档加载时强制重新读取插件参数失败:", error);
@@ -6492,7 +6388,7 @@ Game_System.prototype.force_reload_plugin_parameters_on_load = function() {
 //==============================
 Game_System.prototype.force_reinitialize_tone_system_from_plugin_parameters = function() {
 	try {
-		MOG_TimeSystem_Log("🔄 从插件参数强制重新初始化色调系统...");
+		console.log("🔄 从插件参数强制重新初始化色调系统...");
 
 		// 清除存档中的旧色调数据
 		this._day_phase_tone = null;
@@ -6506,7 +6402,7 @@ Game_System.prototype.force_reinitialize_tone_system_from_plugin_parameters = fu
 		// 确保基础数据结构正确初始化
 		this.ensure_tone_system_integrity();
 
-		MOG_TimeSystem_Log("✅ 色调系统从插件参数重新初始化完成");
+		console.log("✅ 色调系统从插件参数重新初始化完成");
 
 	} catch (error) {
 		console.error("❌ 从插件参数强制重新初始化色调系统失败:", error);
@@ -6530,7 +6426,7 @@ Game_System.prototype.update_parameter_snapshot_after_force_reload = function() 
 			this._parameter_snapshot_manager.statistics.updates_applied++;
 			this._parameter_snapshot_manager.statistics.last_change_time = Date.now();
 
-			MOG_TimeSystem_Log("📋 参数快照已更新");
+			console.log("📋 参数快照已更新");
 		}
 
 	} catch (error) {
@@ -7000,7 +6896,7 @@ Game_System.prototype.ensure_tone_system_integrity = function() {
 			this._season_tone_intensity = parseInt(Moghunter.parameters['季节色调强度'] || '70') / 100;
 		}
 
-		MOG_TimeSystem_Log("✅ 色调系统完整性检查完成");
+		console.log("✅ 色调系统完整性检查完成");
 
 	} catch (error) {
 		console.error("❌ 色调系统完整性检查失败:", error);
@@ -7081,12 +6977,12 @@ Game_System.prototype.check_system_integrity_command = function() {
 //==============================
 Game_System.prototype.apply_current_tone_immediately = function() {
 	try {
-		MOG_TimeSystem_Log("🎨 立即应用当前色调...");
+		console.log("🎨 立即应用当前色调...");
 
 		// 使用原有的时间系统清理函数来应用色调
 		this.time_system_clear();
 
-		MOG_TimeSystem_Log("✅ 当前色调应用完成");
+		console.log("✅ 当前色调应用完成");
 
 	} catch (error) {
 		console.error("❌ 立即应用当前色调失败:", error);
@@ -7148,10 +7044,10 @@ Game_System.prototype.setup_seasonal_tone = function() {
 			this.set_time_var(this._season_tone_modifier[i], paramValue, 1);
 		}
 
-		MOG_TimeSystem_Log("🌿 季节色调系统初始化完成");
+		console.log("🌿 季节色调系统初始化完成");
 
 	} catch (error) {
-		MOG_TimeSystem_Error("❌ 设置季节色调失败:", error);
+		console.error("❌ 设置季节色调失败:", error);
 	}
 };
 

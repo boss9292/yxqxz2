@@ -4,31 +4,31 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.7) 在战斗者上添加动画效果。
+ * @plugindesc (v1.7) Adiciona efeitos animados nos battlers.
  * @author Moghunter
  *
  * @param Shake Effect Actor
- * @desc 启用盟友的震动效果。
+ * @desc Ativar o efeito tremer no aliado.
  * @default true
-    *
+ *
  * @param Shake Effect Enemy
- * @desc 启用盟友的震动效果。
+ * @desc Ativar o efeito tremer no aliado.
  * @default true
  *
  * @param Disable Blink Damage
- * @desc 禁用战斗者在受伤时的闪烁效果。
+ * @desc Desativar o efeito de piscar o battler no dano.
  * @default false   
-    *
+ *
  * @help  
  * =============================================================================
  * +++ MOG - Battler Motion (v1.7) +++
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在战斗者上添加动画效果。
+ * Adiciona efeitos animados nos battlers.
  *
  * =============================================================================
- * 要设置动作动画，请在技能的备注框中使用下面的标签。
+ * Para definir a animação de ação use a Tag abaixo na caixa de notas da skill.
  *
  * Motion Action: X
  *
@@ -41,7 +41,7 @@
  * 7 - Efeito mover para direita.    
  *
  * =============================================================================
- * 要在待机位置启用动画效果，请使用下面的标签。
+ * Para ativar os esfeitos de animações em posição de espera use as Tags abaixo.
  *
  * Breath Effect
  * Float Effect
@@ -72,7 +72,7 @@
     Moghunter.b_motion_shake_effect_actor = String(Moghunter.parameters['Shake Effect Actor'] || "true");
     Moghunter.b_motion_shake_effect_enemy = String(Moghunter.parameters['Shake Effect Enemy'] || "true")
     Moghunter.b_motion_disable_blink_damage = String(Moghunter.parameters['Disable Blink Damage'] || "false")
-
+	
 //=============================================================================
 // ** Game System
 //=============================================================================
@@ -658,12 +658,12 @@ Sprite_Battler.prototype.update_action_jump = function() {
 		  this._battler._motion_action_xy[1] -= 6;
 	  }	
 	  else if (this._battler._motion_action_data[1] < 30) {
-	    
+        
 		  this._battler._motion_action_xy[1] += 6;
 	  }
 	  else {
 	      this._battler.clear_action_data();
-	  };
+      };
 };
 
 //==============================

@@ -12,7 +12,8 @@ Yanfly.BSC.version = 1.14;
 
 //=============================================================================
  /*:
- * @plugindesc v1.14 修改 RPG Maker 编辑器中无法调整的增益效果（buffs）和状态效果（states）的基本机制。
+ * @plugindesc v1.14 Alter the basic mechanics behind buffs and states
+ * that aren't adjustable within the RPG Maker editor.
  * @author Yanfly Engine Plugins
  *
  * @param ---Turn Indicator---
@@ -23,7 +24,7 @@ Yanfly.BSC.version = 1.14;
  * @type boolean
  * @on Show
  * @off Hide
- * @desc 显示增益效果和状态效果剩余的回合数。
+ * @desc Show turns remaining for buffs and states?
  * NO - false     YES - true
  * @default true
  *
@@ -31,7 +32,7 @@ Yanfly.BSC.version = 1.14;
  * @parent ---Turn Indicator---
  * @type number
  * @min 1
- * @desc 回合计数使用的默认字体大小。
+ * @desc The default font size used for turn count.
  * Default: 28
  * @default 16
  *
@@ -41,18 +42,18 @@ Yanfly.BSC.version = 1.14;
  * @option left
  * @option center
  * @option right
- * @desc 你希望如何对齐回合数？
+ * @desc How do you want to align the turns?
  * left     center     right
  * @default right
  *
  * @param Turn Buffer X
  * @parent ---Turn Indicator---
- * @desc 将回合的 x 位置缓冲（偏移）这么多。
+ * @desc Buffer the x position of the turn by this much.
  * @default -3
  *
  * @param Turn Buffer Y
  * @parent ---Turn Indicator---
- * @desc 将回合的 y 位置缓冲（偏移）这么多。
+ * @desc Buffer the y position of the turn by this much.
  * @default -6
  *
  * @param State Color
@@ -60,7 +61,7 @@ Yanfly.BSC.version = 1.14;
  * @type number
  * @min 0
  * @max 31
- * @desc 状态回合数使用的默认文本颜色。
+ * @desc The default text color used for state turns.
  * @default 0
  *
  * @param Buff Color
@@ -68,7 +69,7 @@ Yanfly.BSC.version = 1.14;
  * @type number
  * @min 0
  * @max 31
- * @desc 增益效果使用的默认文本颜色。
+ * @desc The default text color used for buffs.
  * @default 24
  *
  * @param Debuff Color
@@ -76,7 +77,7 @@ Yanfly.BSC.version = 1.14;
  * @type number
  * @min 0
  * @max 31
- * @desc 减益效果使用的默认文本颜色。
+ * @desc The default text color used for debuffs.
  * @default 2
  *
  * @param ---Enemy Icons---
@@ -87,7 +88,7 @@ Yanfly.BSC.version = 1.14;
  * @type boolean
  * @on Show
  * @off Hide
- * @desc 你是否希望显示敌人的状态图标？
+ * @desc Do you wish to show enemy state icons?
  * NO - false     YES - true
  * @default true
  *
@@ -96,7 +97,7 @@ Yanfly.BSC.version = 1.14;
  * @type boolean
  * @on Show
  * @off Hide
- * @desc 你是否希望显示敌人增益效果剩余回合数？
+ * @desc Do you wish to show enemy buff turns remaining?
  * NO - false     YES - true
  * @default true
  *
@@ -105,7 +106,7 @@ Yanfly.BSC.version = 1.14;
  * @type boolean
  * @on Show
  * @off Hide
- * @desc 你是否希望显示敌人状态效果剩余回合数？
+ * @desc Do you wish to show enemy state turns remaining?
  * NO - false     YES - true
  * @default true
  *
@@ -114,7 +115,7 @@ Yanfly.BSC.version = 1.14;
  * @type boolean
  * @on Show
  * @off Hide
- * @desc 你是否希望显示敌人状态计数器？
+ * @desc Do you wish to show enemy state counters?
  * NO - false     YES - true
  * @default true
  *
@@ -125,7 +126,7 @@ Yanfly.BSC.version = 1.14;
  * @parent ---Buff Settings---
  * @type number
  * @min 1
- * @desc 默认情况下，你可以堆叠增益/减益效果的次数。
+ * @desc The default number of times you can stack buff/debuff.
  * Default: 2
  * @default 4
  *
@@ -133,13 +134,13 @@ Yanfly.BSC.version = 1.14;
  * @parent ---Buff Settings---
  * @type number
  * @min 1
- * @desc 你可以堆叠增益/减益效果的最大次数。
+ * @desc The maximum number of times you can stack buff/debuff.
  * @default 8
  *
  * @param Buff Formula
  * @parent ---Buff Settings---
- * @desc 用于计算增益效果率的公式。
- * 默认值：this._buffs[paramId] \* 0.25 + 1.0
+ * @desc The formula used for buff rate calculation.
+ * Default: this._buffs[paramId] * 0.25 + 1.0
  * @default this._buffs[paramId] * 0.25 + 1.0
  *
  * @param Show Buff Rate
@@ -147,7 +148,7 @@ Yanfly.BSC.version = 1.14;
  * @type boolean
  * @on Show
  * @off Hide
- * @desc 显示增益和减益效果的比率。
+ * @desc Shows the buff/debuff rate for buffs and debuffs.
  * YES - true     NO - false
  * @default false
  *
@@ -163,7 +164,7 @@ Yanfly.BSC.version = 1.14;
  * @value 1
  * @option Add
  * @value 2
- * @desc 重新应用已存在状态时的规则：
+ * @desc The rules when reapplying an already existing state:
  * 0 - Ignore     1 - Reset     2 - Add
  * @default 1
  *
@@ -172,7 +173,7 @@ Yanfly.BSC.version = 1.14;
  * @type boolean
  * @on Show
  * @off Hide
- * @desc 如果使用 Battle Engine Core，是否在帮助窗口中显示回合数？
+ * @desc If using Battle Engine Core, show turns in help window?
  * NO - false     YES - true
  * @default true
  *
@@ -183,7 +184,7 @@ Yanfly.BSC.version = 1.14;
  * @parent ---Counter Settings---
  * @type number
  * @min 1
- * @desc 用于状态计数器的默认字体大小。
+ * @desc The default font size used for state counters.
  * Default: 28
  * @default 16
  *
@@ -193,26 +194,26 @@ Yanfly.BSC.version = 1.14;
  * @option left
  * @option center
  * @option right
- * @desc 你想如何对齐计数器？
+ * @desc How do you want to align the counter?
  * left     center     right
  * @default center
  *
  * @param Counter Buffer X
  * @parent ---Counter Settings---
- * @desc 将计数器的x位置缓冲这么多。
+ * @desc Buffer the x position of the counter by this much.
  * @default 0
  *
  * @param Counter Buffer Y
  * @parent ---Counter Settings---
- * @desc 将计数器的y位置缓冲这么多。
+ * @desc Buffer the y position of the counter by this much.
  * @default 8
-  *
+ *
  * @param Counter Color
  * @parent ---Counter Settings---
  * @type number
  * @min 0
  * @max 31
- * @desc 用于状态计数器的默认文本颜色。
+ * @desc The default text color used for state counters.
  * @default 0
  *
  * @help
@@ -220,19 +221,28 @@ Yanfly.BSC.version = 1.14;
  * Introduction
  * ============================================================================
  *
- *  如果你正在使用 YEP_BattleEngineCore.js，请将此插件放在插件列表中的 YEP_BattleEngineCore 下面，以获得最佳效果。
-  *
- * 改变 RPG Maker 编辑器中无法调整的增益效果和状态的基本机制。此类机制包括改变增益效果堆叠的最大次数、调整增益效果和状态剩余的回合数，以及重新应用状态时的规则。
-  *
- *  添加了一个回合指示器，用于显示增益效果、减益效果和状态剩余的回合数。增益效果和减益效果将根据插件参数设置进行操作，而状态则可以根据个人设置进行操作，前提是你选择为它们配置独特的设置。
-  *
- * 此外，这个插件添加了许多 Lunatic 模式选项，以便那些熟悉 JavaScript 的用户能够对状态和任何随之而来的独特效果进行最大程度的控制。
-  *
+ * If you are using YEP_BattleEngineCore.js, please this plugin under
+ * YEP_BattleEngineCore in the plugin list for the best effect.
+ *
+ * Alter the basic mechanics behind buffs and states that aren't adjustable
+ * within the RPG Maker editor. Such mechanics include altering the maximum
+ * number of times buffs can stack, changing the turns remaining on buffs and
+ * states, and the rules involved when reapplying states.
+ *
+ * A turn indicator has been added to show the amount of turns remaining on
+ * buffs, debuffs, and states. Buffs and debuffs will operate off the plugin
+ * parameter settings while states can operate on individual settings if you
+ * choose for them to have unique settings.
+ *
+ * Furthermore, a lot of Lunatic Mode options are added with this plugin to
+ * allow those with JavaScript proficiency maximum control with states and any
+ * unique effects that follow.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 以下是您可以使用的各种备注标签，用于修改状态和增益效果。
+ * The following are various notetags you can use to modify states and buffs.
  *
  * --- Buff Related ---
  *
@@ -241,153 +251,191 @@ Yanfly.BSC.version = 1.14;
  *   <Max stat Buff: -x>
  *   <Max stat Debuff: +x>
  *   <Max stat Debuff: -x>
- * 将 'stat' 替换为 'maxhp'、'maxmp'、'atk'、'def'、'mat'、'mdf'、'agi' 或 'luk'（不要加引号）。这个备注标签调整了该属性可以被增益或减益的最大次数，直到插件参数中设置的最大限制为止。
-   *
+ *   Replace 'stat' with 'maxhp', 'maxmp', 'atk', 'def', 'mat', 'mdf', 'agi',
+ *   or 'luk' without the quotes. This notetag adjusts the maximum number of
+ *   times the stat can be buffed or debuffed to the Maximum Limit cap in the
+ *   plugin parameters.
+ *
  * Skill and Item Notetags:
  *   <stat Buff Turns: +x>
  *   <stat Buff Turns: -x>
  *   <stat Debuff Turns: +x>
  *   <stat Debuff Turns: -x>
- *  修改目标上已应用的增益/减益回合数，调整值为 x。如果这个调整使增益/减益的回合数降至 0 或以下，该增益/减益效果将被移除。
-   *
+ *   Modifies already applied buff/debuff turns on target by x value. If this
+ *   brings a buff/debuff to 0 or below, the buff/debuff is removed.
+ *
  * --- State Related ---
  *
  * State Notetags:
  *   <Show Turns>
  *   <Hide Turns>
- * 显示/隐藏状态剩余的回合数。这个设置将覆盖默认设置。
-   *
+ *   Show/hide the turn count remaining for the state. This will override the
+ *   default setting.
+ *
  *   <Turn Font Size: x>
- * 将此特定状态使用的字体大小设置为 x。这个设置将覆盖默认设置。
-   *
+ *   Sets the font size used for this specific state to be x. This will
+ *   override the default setting.
+ *
  *   <Turn Alignment: Left>
  *   <Turn Alignment: Center>
  *   <Turn Alignment: Right>
- *  设置回合数指示器的文本对齐方式。这个设置将覆盖默认设置。
-   *
+ *   This sets the text alignment for the turn count indicator. This will
+ *   override the default setting.
+ *
  *   <Turn Buffer X: +x>
  *   <Turn Buffer X: -x>
  *   <Turn Buffer Y: +x>
  *   <Turn Buffer Y: -x>
- * 允许你手动调整此特定状态的回合数显示位置（x/y坐标）。这个设置将覆盖默认设置。
-   *
+ *   Allows you to adjust the x/y position manually for the turn count for this
+ *   particular state. This will override the default settings.
+ *
  *   <Turn Color: x>
- * 将回合数显示的颜色设置为文本颜色 x。这个设置将覆盖默认设置。
-   *
+ *   This will set the turn count display color to text color x. This will
+ *   override the default setting.
+ *
  *   <Reapply Ignore Turns>
  *   <Reapply Reset Turns>
  *   <Reapply Add Turns>
- * 更改此状态在重新应用到战斗单位时的规则。当设置为忽略时，回合数保持不变。当设置为重置时，回合数会恢复为默认值，并带有波动。当设置为添加时，回合数会在原有基础上增加，并带有波动。
-   *
+ *   Changes the rules when this state is reapplied on a battler. When ignored,
+ *   the turn count remains unchanged. When reset, the turn count is set back
+ *   to the default amount with variance. When added, the turn count is added
+ *   upon with variance.
+ *
  * Skill and Item Notetags:
  *   <State x Turns: +y>
  *   <State x Turns: -y>
  *   <State named Turns: +y>
  *   <State named Turns: -y>
- * 修改目标上已应用的状态 x 回合，变化值为 y。如果这样会导致回合数降到 0 或以下，该状态将被移除。如果你使用了命名状态，并且有多个同名状态，将优先选择 ID 最大的状态。
-   *
+ *   Modifies already applied state x turns on target by y value. If this
+ *   brings the state to 0 or below turns, the state is removed. If you are
+ *   using named states and have multiple states with the same name, priority
+ *   will be given to the state with the highest ID.
+ *
  * Enemy Notetags:
  *   <Show State Turns>
  *   <Hide State Turns>
- * 受到战斗引擎核心的影响。在选择敌人时，状态回合数会显示在帮助窗口中。你可以使用这个功能来让某些敌人显示状态回合数或隐藏它们。
-   *
+ *   Affected by the Battle Engine Core. When selecting enemies, the state
+ *   turns will show up in the help window. You can use this to have certain
+ *   enemies show the state turns or hide them.
+ *
  * ============================================================================
  * Lunatic Mode - Custom Turn Modifiers
  * ============================================================================
  *
- * 对于懂得 JavaScript 的用户，你可以使用这些注释标签在更改目标的增益/状态回合数时添加条件性的回合修改器。请按照以下指示操作：
-  *
+ * For those with an understanding of JavaScript, you can use these notetags to
+ * give conditional turn modifiers when altering a target's buff/state turn
+ * count. Follow the instructions below:
+ *
  * Skill and Item Notetags:
  *
  *   <Custom stat Buff Turn>
  *    turn = 10;
  *    turn += user.agi;
  *   </Custom stat Buff Turn>
- * 将 ‘stat’ 替换为 ‘maxhp’、‘maxmp’、‘atk’、‘def’、‘mat’、‘mdf’、‘agi’ 或 ‘luk’，不包括引号。‘turn’ 变量返回的值将会作为状态增益的回合数。
-   *
+ *   Replace 'stat' with 'maxhp', 'maxmp', 'atk', 'def', 'mat', 'mdf', 'agi',
+ *   or 'luk' without the quotes. Whatever the 'turn' variable returns is what
+ *   the turn count will be set to for the stat buff.
+ *
  *   <Custom stat Debuff Turn>
  *    turn = 10;
  *    turn += user.agi;
  *   </Custom stat Debuff Turn>
- * 将 ‘stat’ 替换为 ‘maxhp’、‘maxmp’、‘atk’、‘def’、‘mat’、‘mdf’、‘agi’ 或 ‘luk’，不包括引号。‘turn’ 变量返回的值将会作为状态减益的回合数。
-   *
+ *   Replace 'stat' with 'maxhp', 'maxmp', 'atk', 'def', 'mat', 'mdf', 'agi',
+ *   or 'luk' without the quotes. Whatever the 'turn' variable returns is what
+ *   the turn count will be set to for the stat debuff.
+ *
  *   <Custom State X Turn>
  *    turn = 10;
  *    turn += user.agi;
  *   </Custom State X Turn>
- * 这会改变状态 x 的回合数。‘turn’ 变量返回的值将决定状态 x 的回合数。
-   *
+ *   This alters the turn count for state x. Whatever the 'turn' variable
+ *   returns is what the turn count will be set for state x.
+ *
  *   <Custom State name Turn>
  *    turn = 10;
  *    turn += user.agi;
  *   </Custom State name Turn>
- * 这会改变状态 ‘name’ 的回合数。‘turn’ 变量返回的值将决定状态 ‘name’ 的回合数。如果你的数据库中有多个相同名称的状态，将优先考虑 ID 最大的那个状态。
-   *
+ *   This alters the turn count for state 'name'. Whatever the 'turn' variable
+ *   returns is what the turn count will be set for state 'name'. If you have
+ *   multiple states in your database with the same name, priority will be
+ *   given to the state with the highest ID.
+ *
  * ============================================================================
  * Lunatic Mode - Custom Timing Effects
  * ============================================================================
  *
- * 对于那些了解 JavaScript 的人，你可以使用这些注释标签（notetags）来在特定时刻执行代码。
-  *
- * “快速参考：
-
-  - Apply: 当一个状态被添加时。
-  - Remove: 当一个状态被移除时。
-  - Leave: 当一个状态到达 0 回合时过期。
-  - Turn Start: 当战斗者的回合开始时。
-  - Action Start: 当战斗者进行新的动作时。
-  - Action End: 当战斗者完成一个动作时。
-  - Regenerate: 当战斗者恢复 HP/MP/TP 时。
-  - Turn End: 当战斗者的回合结束时。
-  - Battle: 当战斗开始时。
-  - Victory: 当战斗胜利时。*注1
-  - Escape: 当战斗逃脱时。*注1
-  - Defeat: 当战斗失败时。*注1”
- * *
- * *注1：如果状态设置为在战斗结束时过期，那么状态过期会发生在自定义效果生效之前，这意味着除非将过期设置为关闭，否则自定义效果根本不会发生。
-  *
+ * For those with an understanding of JavaScript, you can use these notetags to
+ * cause code to run at certain times.
+ *
+ * Quick Reference:
+ *   - Apply:        When a state is added.
+ *   - Remove:       When a state is removed.
+ *   - Leave:        When a state expires by reaching 0 turns.
+ *   - Turn Start:   Whenever the battler's turn starts.
+ *   - Action Start: Whenever the battler performs a new action.
+ *   - Action End:   Whenever the battler finishes an action.
+ *   - Regenerate:   Whenever the battler would regenerate HP/MP/TP.
+ *   - Turn End:     Whenever the battler's turn ends.
+ *   - Battle:       Whenever a battle is started.
+ *   - Victory:      Whenever a battle is won. *Note1
+ *   - Escape:       Whenever a battle is escaped. *Note1
+ *   - Defeat:       Whenever a battle is lost. *Note1
+ *
+ * *Note1: If the state is set to expire on battle end, the expiration will
+ * occur before the custom effects would take place, meaning the effects will
+ * not occur at all unless the expiration is set to off.
+ *
  * State Notetags:
  *
  * --- Timing Effects ---
  *
- * 这些效果特别在某些特定的间隔或时机下发生。
+ * These effects specifically occur at certain intervals or timings.
  *
  *   <Custom Apply Effect>
  *    code
  *    code
  *   </Custom Apply Effect>
- * 在这些注释标签之间的代码将在状态被添加到战斗者身上时执行。代码会在状态实际应用后进行处理。
-   *
+ *   The code in between these notetags will run when the state is added onto
+ *   a battler. The code will process after the state is actually applied.
+ *
  *   <Custom Remove Effect>
  *    code
  *    code
  *   </Custom Remove Effect>
- * 在这些注释标签之间的代码将在状态被手动移除或因回合衰退而从战斗者身上移除时执行。代码会在状态实际移除后，但在 <Custom Leave Effect> 执行之前进行处理。
-   *
+ *   The code in between these notetags will run when the state is removed from
+ *   a battler either manually or due to turn decay. The code will process
+ *   after the state is actually removed but before <Custom Leave Effect>.
+ *
  *   <Custom Leave Effect>
  *    code
  *    code
  *   </Custom Leave Effect>
- * 在这些注释标签之间的代码将在状态因回合衰退而从战斗者身上移除时执行。代码会在状态实际移除之后，并且在 <Custom Remove Effect> 执行之后进行处理。
-   *
+ *   The code in between these notetags will run when the state is removed from
+ *   a battler due to turn decay. The code will process after the state is
+ *   actually removed and after <Custom Remove Effect>.
+ *
  *   <Custom Turn Start Effect>
  *    code
  *    code
  *   </Custom Turn Start Effect>
- * 这需要 YEP_BattleEngineCore。此效果将在每个战斗者回合开始时运行。代码会在所有其他回合开始效果执行之后进行处理。
-   *
+ *   This requires YEP_BattleEngineCore. This effect will run at the start of
+ *   each of the battler's turns. The code will process after all the other
+ *   turn start effects have taken course.
+ *
  *   <Custom Action Start Effect>
  *    code
  *    code
  *   </Custom Action Start Effect>
- * 此效果将在每个战斗者执行动作时的开始时触发。代码会在技能/物品消耗发生之前处理。
-   *
+ *   This effect will run at the start of each of the battler's actions. The
+ *   code will process before the skill/item cost takes place.
+ *
  *   <Custom Action End Effect>
  *    code
  *    code
  *   </Custom Action End Effect>
- * 此效果将在每个战斗者执行动作结束时触发。代码会在动作结束步骤发生之前处理。
-   *
+ *   This effect will run at the end of each of the battler's actions. The
+ *   code will process before the action end steps takes place.
+ *
  *   <Custom Regenerate Effect>
  *    code
  *    code
@@ -399,156 +447,193 @@ Yanfly.BSC.version = 1.14;
  *    code
  *    code
  *   </Custom Turn End Effect>
- * 此效果将在战斗者恢复 HP、MP 或 TP 时触发。代码会在所有其他恢复效果执行之后进行处理。
-   *
+ *   This effect will run at the end of each of the battler's turns. The code
+ *   will process after all the other turn end effects have taken course.
+ *
  *   <Custom Battle Effect>
  *    code
  *    code
  *   </Custom Battle Effect>
- * 如果战斗者已经拥有该状态（通常是通过被动状态应用），此效果将在战斗开始时触发。
-   *
+ *   This effect will occur at the start of battle if the battler has the state
+ *   already applied (usually through a passive state).
+ *
  *   <Custom Victory Effect>
  *    code
  *    code
  *   </Custom Victory Effect>
- * 如果队伍获胜，此效果将在战斗结束时触发。此效果仅适用于玩家的队伍。如果该状态在战斗结束时会过期，那么此效果将不会触发，因为状态的过期会在此效果触发之前发生。
-   *
+ *   This effect will occur at the end of battle if the party is victorious.
+ *   This will only apply to the player's party. If this state can expire at
+ *   the end of battle, this effect will not occur as state expiration will
+ *   occur before this effect will happen.
+ *
  *   <Custom Escape Effect>
  *    code
  *    code
  *   </Custom Escape Effect>
- * 如果队伍成功逃脱，此效果将在战斗结束时触发。此效果仅适用于玩家的队伍。如果该状态在战斗结束时会过期，那么此效果将不会触发，因为状态的过期会在此效果触发之前发生。
-   *
+ *   This effect will occur at the end of battle if the party has escaped.
+ *   This will only apply to the player's party. If this state can expire at
+ *   the end of battle, this effect will not occur as state expiration will
+ *   occur before this effect will happen.
+ *
  *   <Custom Defeat Effect>
  *    code
  *    code
  *   </Custom Defeat Effect>
- * 如果队伍被击败，此效果将在战斗结束时触发。此效果仅适用于玩家的队伍。如果该状态在战斗结束时会过期，那么此效果将不会触发，因为状态的过期会在此效果触发之前发生。
-   *
+ *   This effect will occur at the end of battle if the party is defeated.
+ *   This will only apply to the player's party. If this state can expire at
+ *   the end of battle, this effect will not occur as state expiration will
+ *   occur before this effect will happen.
+ *
  * ============================================================================
  * Lunatic Mode - Custom Action Effects
  * ============================================================================
  *
- * 对于了解JavaScript的人来说，您可以使用这些备注标签来在动作执行时运行代码。
-  *
- * 快速参考：
- *   动作开始：
- *   - Attacker: Initiate(攻击者：启动)
- *   - Defender: Select(防御者：选择)
- *   动作成功命中时（如果没有错过或闪避），接下来的步骤：
- *   - Attacker: Confirm(攻击者：确认)
- *   - Defender: React(防御者：反应)
- *   伤害应用到防御者：
- *   - Defender: Respond(防御者：回应)
- *   - Attacker: Establish（攻击者：确认）
- *   这些步骤会在动作成功命中时进行，即使未命中，仍会按顺序执行：
- *   - Defender: Deselect（防御者：取消选择）
- *   - Attacker: Conclude（攻击者：结束）
+ * For those with an understanding of JavaScript, you can use these notetags to
+ * cause code to run during actions.
+ *
+ * Quick Reference:
+ *   Action Starts
+ *   - Attacker: Initiate
+ *   - Defender: Select
+ *   Action Connects as a Success Hit, skip if Missed or Evaded
+ *   - Attacker: Confirm
+ *   - Defender: React
+ *   Damage is Applied to the Defender
+ *   - Defender: Respond
+ *   - Attacker: Establish
+ *   These occur regardless if the action is successfully hit.
+ *   - Defender: Deselect
+ *   - Attacker: Conclude
  *
  * State Notetags:
  *
  * --- On Action Effects ---
  *
- * 这些效果在战斗者成为某个动作的目标时特别发生。
+ * These effects specifically occur when the battler is a target of an action.
  *
  *   <Custom Initiate Effect>
  *    code
  *    code
  *   </Custom Initiate Effect>
- * 当战斗者选择一个目标时，这个效果会触发。它将在命中/未命中/闪避确认和伤害执行之前发生。这个效果会在其他所有步骤之前运行。
-   *
+ *   This effect will run when the battler selects a target. This will occur
+ *   before hit/miss/evade confirmation and damage execution. This effect will
+ *   run before everything else has taken course.
+ *
  *   <Custom Select Effect>
  *    code
  *    code
  *   </Custom Select Effect>
- * 当战斗者选择一个目标时，这个效果会触发。它将在命中/未命中/闪避确认和伤害执行之前发生。这个效果会在其他所有步骤之前运行。
-   *
+ *   This effect will run when the battler is selected as a target. This will
+ *   occur before hit/miss/evade confirmation and damage execution. This effect
+ *   will run after <Custom Initiate Effect> before everything else has ran.
+ *
  *   <Custom Confirm Effect>
  *    code
  *    code
  *   </Custom Confirm Effect>
- * 当战斗者成功命中时，这个效果会触发，并且在伤害执行之前发生。这个效果会在 `<Custom Initiate Effect>` 和 `<Custom Select Effect>` 之后触发，但在其他所有步骤之前执行。
-   *
+ *   This effect will run when the battler connects a hit and before damage
+ *   execution occurs. This effect will run after <Custom Initiate Effect> and
+ *   <Custom Select Effect> and before everything else.
+ *
  *   <Custom React Effect>
  *    value -= 100;
  *    value -= user.def;
  *   </Custom React Effect>
- * 当战斗者被选为目标时，这个效果会触发。只有当动作成功命中时，这个效果才会触发，并且会在伤害执行之前发生。这个效果会在伤害计算之前运行，**并且返回 'value' 变量作为伤害修正值。**在 `<Custom Confirm Effect>` 之后，这个效果会触发。
-   *
+ *   This effect will run when the battler is selected as a target. This will
+ *   occur only if the action connects and will occur before damage execution.
+ *   This effect will run before damage calculation occurs and will return the
+ *   'value' variable as a damage modifier. After <Custom Confirm Effect>, this
+ *   effect will run.
+ *
  *   <Custom Respond Effect>
  *    code
  *    code
  *   </Custom Respond Effect>
- * 当战斗者被选为目标时，这个效果会触发。只有当动作成功命中时，这个效果才会触发，并且会在伤害执行之后发生。这个效果会在伤害计算之后触发。'value' 变量等于战斗者所受到的伤害。这个效果是伤害执行后第一个运行的效果。
-   *
+ *   This effect will run when the battler is selected as a target. This will
+ *   occur only if the action connects and will occur after damage execution.
+ *   This effect will run after damage calculation occurs. The 'value' variable
+ *   is equal to the damage dealt to the battler. This is the first effect to
+ *   run after damage execution has taken place.
+ *
  *   <Custom Establish Effect>
  *    code
  *    code
  *   </Custom Establish Effect>
- * 当战斗者成功命中时，这个效果会触发，并且会在伤害执行之后发生。这个效果会在 `<Custom Respond Effect>` 发生之后触发，并且在其他所有步骤之前执行。
-   *
+ *   This effect will run when the battler connects a hit and after damage
+ *   execution occurs. This effect will run after <Custom Respond Effect> has
+ *   occurred and before everything else.
+ *
  *   <Custom Deselect Effect>
  *    code
  *    code
  *   </Custom Deselect Effect>
- * 当战斗者被选为目标时，这个效果会触发。它会在命中/未命中/闪避确认和伤害执行之后发生。这个效果会在所有其他步骤都完成之后触发。
-   *
+ *   This effect will run when the battler is selected as a target. This will
+ *   occur after hit/miss/evade confirmation and damage execution. This effect
+ *   will run after everything else has taken course.
+ *
  *   <Custom Conclude Effect>
  *    code
  *    code
  *   </Custom Conclude Effect>
- * 这是在战斗者选择目标之后运行的最后一个效果，并且会在命中/未命中/闪避确认和伤害执行之后发生。
-   *
+ *   This is the final effect to be run after the battler selects a target and
+ *   will occur after hit/miss/evade confirmation and damage execution.
+ *
  * ============================================================================
  * Lunatic Mode - State Counters
  * ============================================================================
  *
- * 状态计数器是新添加的功能，用于辅助状态。它们纯粹是用于自定义的方式，这意味着它们本身没有任何功能。状态计数器可以用来记录堆叠的数量、存储百分比、显示消息等。所有这些都完全基于 JavaScript 函数进行更新。
-  *
+ * State Counters are newly added features to suplement states. They are used
+ * purely in custom manners, which means they do not serve any function by
+ * themselves. State Counters can be used to note a number of stacks, a stored
+ * percentage, display a message, etc. All of it is purely updated based on
+ * JavaScript functions.
+ *
  * ---
  *
- * 对于状态，您可以使用几个标签（notetags）：
+ * There are a couple of notetags you can use for states:
  *
  *   <Counter Font Size>
- *   这会调整计数器的字体大小。
+ *   This adjusts the font size of the counter.
  *
  *   <Counter Alignment: left>
  *   <Counter Alignment: center>
  *   <Counter Alignment: right>
- *   这会改变计数器文本的对齐方式。
+ *   This changes the alignment of the counter text.
  *
  *   <Counter Buffer X: +x>
  *   <Counter Buffer X: -x>
- *   这会调整计数器文本的 X 缓冲区范围。
+ *   This adjusts the X buffer range for the counter text.
  *
  *   <Counter Buffer Y: +x>
  *   <Counter Buffer Y: -x>
- *   这会调整计数器文本的 Y 缓冲区范围。
+ *   This adjusts the Y buffer range for the counter text.
  *
  *   <Counter Text Color: x>
- *   这会将文本的字体颜色更改为文本颜色 x。
+ *   This changes the font color of the text to the text color x.
  *
  * ---
  *
- * 以下是您可以用来调整计数器的 JavaScript 函数：
+ * The following are JavaScript functions you may use to adjust counters:
  *
  *   battler.clearStateCounters();
- *   - 这将清除所有状态下的所有计数器值。
+ *   - This will clear all the counter values for all states.
  *
  *   battler.setStateCounter(stateId, value);
- *   - 这将把特定状态下的计数器值设置为 'value'。
+ *   - This will set the counter value for the particular state to 'value'.
  *
  *   battler.addStateCounter(stateId, value);
- * - 这将向该状态的计数器值添加值。计数器必须是数字类型才能生效。
-     *
+ *   - This will add to the counter value for the state. The counter must be
+ *   a number in order for this to work.
+ *
  *   battler.clampStateCounter(stateId, min, max);
- * - 这将为特定状态的计数器值设置最小值和最大值。计数器必须是数字类型才能生效。
-     *
+ *   - This will set a minimum and maximum value for the counter value of the
+ *   particular state. The counter must be a number in order for this to work.
+ *
  *   battler.removeStateCounter(stateId)
- *   - 这将清除该状态的计数器值。
+ *   - This will clear the counter value for the state.
  *
  *   battler.getStateCounter(stateId)
- *   - 这将返回当前状态的计数器值。
+ *   - This will return the current state counter value.
  *
  * ============================================================================
  * Changelog
@@ -617,7 +702,7 @@ Yanfly.BSC.version = 1.14;
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -710,7 +795,7 @@ DataManager.processBSCNotetags1 = function(group) {
     this.initStateCounter(obj);
     var evalMode = 'none';
     var evalType = 'none';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:SHOW TURNS)>/i)) {
@@ -841,7 +926,7 @@ DataManager.processBSCNotetags2 = function(group) {
 
     obj.maxBuff = [0, 0, 0, 0, 0, 0, 0, 0];
     obj.maxDebuff = [0, 0, 0, 0, 0, 0, 0, 0];
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:MAX)[ ](.*)[ ](?:BUFF):[ ]([\+\-]\d+)>/i)) {
@@ -906,7 +991,7 @@ DataManager.processBSCNotetags3 = function(group) {
     obj.modifyTurnStateEval = {};
     var evalMode = 'none';
     var evalLine = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(.*)[ ](?:BUFF TURNS):[ ]([\+\-]\d+)>/i)) {
@@ -1014,7 +1099,7 @@ DataManager.processBSCNotetags4 = function(group) {
     var notedata = obj.note.split(/[\r\n]+/);
 
     obj.showStateTurns = Yanfly.Param.BSCShowEnemyTurns;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:SHOW STATE TURNS)>/i)) {

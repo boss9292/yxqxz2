@@ -12,622 +12,435 @@ Yanfly.ABR.version = 1.06;
 
 //=============================================================================
  /*:
- * @plugindesc v1.06 战斗者可以被一个吸收屏障包围，该屏障可以减少对生命值造成的伤害。
-
+ * @plugindesc v1.06 Battlers can be surrounded by an absorption barrier
+ * that would mitigate damage dealt to HP.
  * @author Yanfly Engine Plugins
  *
- 
  * @param Barrier State
-
- * @desc 如果战斗者有至少1个屏障点，战斗者将受到此状态的影响。若为0，则没有该状态。
-
+ * @desc If a battler has even 1 Barrier Point, the battler will
+ * be affected by this state. Leave at 0 for no state.
  * @default 0
  *
- 
  * @param Barrier Color 1
-
- * @desc 用于屏障的文本代码颜色1。
-
+ * @desc The text code color 1 used for the barriers.
  * @default 13
  *
- 
  * @param Barrier Color 2
-
- * @desc 用于屏障的文本代码颜色2。
-
+ * @desc The text code color 2 used for the barriers.
  * @default 5
  *
- 
  * @param Barrier Animation
-
- * @desc 当屏障积分丢失时播放动画。
-  如果不需要动画，请设置为0。
-
+ * @desc Animation played when barrier points are lost.
+ * Leave at 0 for no animation.
  * @default 0
  *
- 
  * @param Break Animation
-
- * @desc 当屏障积分清空时播放动画。
-  如果不需要动画，请设置为0。
-
+ * @desc Animation played when barrier points are emptied.
+ * Leave at 0 for no animation.
  * @default 0
  *
- 
  * @param Barrier Popup
-
- * @desc 如果使用战斗引擎核心，这是显示屏障伤害的弹出颜色。
-  红色、绿色、蓝色、不透明度。
-
+ * @desc If using the Battle Engine Core, this is the popup color
+ * shown for barrier damage. Red, Green, Blue, Opacity
  * @default 255, 0, 255, 160
  *
- 
  * @param Display 0 HP Damage
-
- * @desc 如果没有对生命值造成伤害，是否显示0点生命值伤害？
-
+ * @desc Display 0 HP Damage if 0 Damage is dealt to HP?
  * NO - false     YES - true
-
  * @default false
  *
- 
  * @param Clear Per Battle
-
- * @desc 战斗开始和结束时清除防护点数？
-
+ * @desc Clear barrier points at the start and end of battle?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param Clear on Death
-
- * @desc 如果战斗者死亡，清除防护点数？
-
+ * @desc Clear barrier points if the battler dies?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param Default Penetration Rate
-
- * @desc 所有行动的默认防护穿透率。
-  例如：如果你想要50%，使用0.50。
-
+ * @desc The default Barrier Penetration Rate for all actions.
+ * Example: if you want 50%, use 0.50.
  * @default 0
  *
- 
  * @param Default Penetration Flat
-
- * @desc 所有行动的默认防护穿透固定值。
-  例如：如果你想要100的固定穿透，使用100。
-
+ * @desc The default Barrier Penetration Flat for all actions.
+ * Example: if you want 100 flat penetration, use 100.
  * @default 0
  *
- 
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
- 
- * 吸收屏障是战斗中新增的机制。屏障点是一种新的属性，为战斗者提供一层保护。任何原本会对生命值造成的直接伤害，首先会作用于战斗者的屏障点，从而减轻对战斗者的实际伤害。剩余的伤害随后会作用于战斗者的生命值。
-  *
-
- * 通过这一机制，可以利用各种不同的玩法，如永久屏障、过期屏障、屏障穿透、屏障规避等。请在下一节了解更多内容~
-  *
-
+ * The Absorption Barrier is a new mechanic added for battle. Barrier Points, a
+ * new type of stat, provide a layer of protection for battlers. Any direct 
+ * damage that would normally be done to HP would be dealt to the battler's
+ * Barrier Points first, mitigating any real damage dealt to the battler.
+ * Any remaining damage is then dealt to the battler.
+ *
+ * There are various mechanics to exploit via this mechanic such as unexpiring
+ * barriers, expiring barriers, barrier penetration, barrier bypassing, etc.
+ * Read about it more in the next section~
+ *
  * ============================================================================
-
  * Barrier Points - Explanation
-
  * ============================================================================
  *
- 
- * 屏障点是放置在战斗者生命值之上的缓冲区。任何来自技能或物品的直接伤害都会首先作用于战斗者的屏障点，然后才会作用于战斗者的生命值。让我们通过以下例子来看看这一机制是如何运作的：
-  *
-
+ * Barrier Points are a buffer placed on top of a battler's HP. Any direct form
+ * of damage from skills or items will be dealt to the battler's Barrier Points
+ * first before being dealt to the battler's HP. Let's see how the mechanics
+ * work in the following examples:
+ *
  * --- Example 1 ----
  *
- 
- * 例如，假设目标拥有100个屏障点。150点伤害将通过技能或物品作用于目标的生命值。
-  *
-
- * 150 DMG vs 100 Barrier Points: 50 DMG goes through
-
- *  150点伤害对抗100个屏障点：50点伤害突破屏障进入生命值。
-
- * *
-
- * 因此，目标的屏障点数减少到0，目标的生命值将仅受到50点伤害。
-  *
-
+ * For example, let's assume the target has 100 Barrier Points. 150 damage is
+ * to be dealt to the target's HP through a skill or item.
+ *
+ *          150 DMG vs 100 Barrier Points: 50 DMG goes through
+ *
+ * As a result, the target's Barrier Points are reduced to 0 and the target's
+ * HP will suffer only 50 DMG.
+ *
  * --- Example 2---
  *
- 
- * 目标拥有100点屏障值。50点伤害将通过技能或物品对目标的生命值造成。
-  *
-
- * 50 DMG vs 100 Barrier Points: 0 DMG goes through
-
- * 50点伤害与100点屏障值对抗：0点伤害穿透屏障。
-
- *  *
-
- * 结果是，目标的屏障值减少到50，并且没有伤害传递到用户的生命值。
-  *
-
+ * The target has 100 Barrier Points. 50 damage is to be dealt to the target's
+ * HP through a skill or item.
+ *
+ *          50 DMG vs 100 Barrier Points: 0 DMG goes through
+ *
+ * As a result, the target's Barrier Points are reduced to 50 and no damage
+ * goes through to the user's HP.
+ *
  * ============================================================================
-
  * Barrier Penetration - Explanation
-
  * ============================================================================
  *
- 
- * 一些技能和物品具有一种独特的属性，叫做屏障穿透。
-  屏障穿透允许一定百分比或固定值的伤害穿透并忽略目标的吸收屏障。一个动作的屏障穿透越高，忽略的目标屏障值就越多。
-
- * *
-
+ * Some skills and items can possess a unique trait called Barrier Penetration.
+ * Barrier Penetration allows a percentile or flat amount of the damage to go
+ * through and ignore the target's absorption barrier. The more Barrier
+ * Penetration on an action, the more of the target's Barrier Points are
+ * ignored.
+ *
  * --- Example ---
  *
- 
- * 目标有500点屏障值。通过技能或物品将对目标的生命值造成100点伤害。攻击者有75%的屏障穿透。
-  *
-
- * 100 DMG vs 500 Barrier Points: 75 DMG goes through
-   *
-
- * 结果是，75%的伤害将穿透屏障，意味着将有75点伤害直接作用于目标的生命值。然而，25%的伤害会被目标的屏障值吸收，导致屏障值减少到475点。
-  *
-
+ * The target has 500 Barrier Points. 100 damage is to be dealt to the target's
+ * HP through a skill or item. The attacker has 75% Barrier Penetration.
+ *
+ *          100 DMG vs 500 Barrier Points: 75 DMG goes through
+ *
+ * As a result, 75% of the damage will go through, meaning exactly 75 damage is
+ * dealt to the target's HP. However, 25% of it gets absorbed by the target's
+ * Barrier Points reducing the Barrier Points to 475 total.
+ *
  * ============================================================================
-
  * Unexpiring Barriers vs Timed Barriers - Explanation
-
  * ============================================================================
  *
- 
- * 有两种类型的吸收屏障：无限期屏障和定时屏障。无限期屏障在战斗过程中不会过期。它们获得的屏障值如果没有受到攻击，将保持该数值。而定时屏障会持续若干回合。当回合数归零时，在用户的再生阶段，屏障值会被剥离。
-  *
-
+ * There are two types of Absorption Barriers: Unexpiring Barriers and Timed
+ * Barriers. Unexpiring Barriers do not expire during the course of battle. The
+ * Barrier Points they acquire, if left untouched, will remain that value. On
+ * the other hand, Timed Barriers will last a certain amount of turns. When the
+ * turns reach 0 during the Regeneration Phase for the user, the Barrier Points
+ * are then stripped away.
+ *
  * --- Example ---
  *
- 
  * Turn 1 - 100 Barrier Points
-
  * Turn 2 - 200 Barrier Points
-
  * Turn 3 - 300 Barrier Points
-
  * 
-
- * 现在，用户总共有600个屏障点。在再生阶段之后，它将变成这样：
-  *
-
+ * Right now, the user has 600 Barrier Points total. After the Regeneration
+ * Phase, it will become this:
+ *
  * Turn 1 - 200 Barrier Points
-
  * Turn 2 - 300 Barrier Points
  *
- 
- * 而用户将拥有500个屏障点总数。
+ * And the user will have 500 Barrier Points total.
  *
- 
  * ---
  *
- 
- * 所以，当伤害造成时，屏障点是如何吸收伤害的？
-  伤害总是先作用于最低的回合，然后是下一个最低的，依此类推，直到作用于最高的回合。之后，伤害将被分配给未过期的屏障点。例如：
-
- * *
-
+ * So, when damage is dealt, how do the Barrier Points absorb it? Damage is
+ * always dealt to the lowest turn, then the next lowest, etc. until it reaches
+ * the highest. After the highest, damage will then be dealt to Unexpiring
+ * Barrier Points. For example:
+ *
  * --- Example ---
  *
- 
  * Turn 1 - 100 Barrier Points
-
  * Turn 2 - 200 Barrier Points
-
  * Unexpiring - 300 Barrier Points
  *
- 
- * 现在，假设将造成500点伤害。它将导致以下结果：
+ * Now, let's suppose 500 damage will be dealt. It will result in this:
  *
- 
  * Turn 1 - 0 Barrier Points
-
  * Turn 2 - 0 Barrier Points
-
  * Unexpiring - 100 Barrier Points
  *
- 
  * ============================================================================
-
  * Notetags
-
  * ============================================================================
  *
- 
- * 使用以下标签来改变屏障点的各种机制。
+ * Use the following notetags to alter the various mechanics of Barrier Points.
  *
- 
  * Skill and Item Notetags:
  *
- 
- * <User Barrier: +x>
-
- * <Target Barrier: +x>
-
- * 这个标签分别调整用户或目标的屏障点 +x。
-  通过这个标签修改的屏障点是不会过期的屏障点，
-  它们不会随着时间的推移而被移除。
-
- *  *
-
- * <User Barrier: -x>
-
- * <Target Barrier: -x>
-
- * 这将从用户或目标移除 x 个屏障点。
-  适用于不会过期的屏障点和临时屏障点。
-
- *  *
-
- * <User Barrier x Turns: +y>
-
- * <Target Barrier x Turns: +y>
-
- * 这将分别调整用户或目标的屏障点，在 x 回合内增加 y 数量。
-  这些屏障点将在 x 回合后过期。每回合会在战斗者的再生时机中进行计算。
-
- *  *
-
- * <User Barrier x Turns: -y>
-
- * <Target Barrier x Turns: -y>
-
- * 这将从用户或目标移除 y 个屏障点，最多持续 x 回合。
-   *
-
- * <Bypass Barrier>
-
- * 这使得该技能能够 bypass 屏障点，直接对目标造成伤害。
-   *
-
- * <Barrier Penetration: x%>
-
- * 使得该技能或物品的 x% 的伤害 bypass 目标的屏障点。如果目标的屏障点不足，将造成更多伤害。这是一个百分比值。
-   *
-
- * <Barrier Penetration: x>
-
- * 使得该技能或物品的 x 数值的伤害 bypass 目标的屏障点。如果目标的屏障点不足，将造成更多伤害。这是一个固定数值。
-   *
-
+ *   <User Barrier: +x>
+ *   <Target Barrier: +x>
+ *   This adjusts the Barrier Points for user or the target respectively by +x.
+ *   The Barrier Points altered for this notetag are unexpiring Barrier Points
+ *   that do not remove themselves as time passes.
+ *
+ *   <User Barrier: -x>
+ *   <Target Barrier: -x>
+ *   This will remove x barrier points from the user or the target. This is
+ *   applied to unexpiring and temporary barrier points alike.
+ *
+ *   <User Barrier x Turns: +y>
+ *   <Target Barrier x Turns: +y>
+ *   This adjusts the Barrier Points for the user or target respectively at x
+ *   turns by +y amount. These Barrier Points will expire after x turns. Each
+ *   turn goes by during the battler's regeneration timing.
+ *
+ *   <User Barrier x Turns: -y>
+ *   <Target Barrier x Turns: -y>
+ *   This will remove y barrier points from the user or target up to x turns.
+ *
+ *   <Bypass Barrier>
+ *   This causes this skill to be able to bypass Barrier Points to directly
+ *   deal damage to the target.
+ *
+ *   <Barrier Penetration: x%>
+ *   Causes x% of this skill or item's damage to bypass the action target's
+ *   Barrier Points. If the target does not have enough Barrier Points, more
+ *   damage will be dealt. This is a percentile value.
+ *
+ *   <Barrier Penetration: x>
+ *   Causes x value of this skill or item's damage to bypass action target's
+ *   Barrier Points. If the target does not have enough Barrier Points, more
+ *   damage will be dealt. This is a flat value.
+ *
  * Actor, Class, Enemy, Weapon, Armor, State Notetags:
  *
- 
- * <Barrier Penetration: +x%>
-
- * <Barrier Penetration: -x%>
-
- * 这使得攻击者的任何伤害行为都具有 +x% 或 -x% 的屏障穿透加成。这个加成是乘法型的，并且在施加固定加成之前应用。
-   *
-
- * <Barrier Penetration: +x>
-
- * <Barrier Penetration: -x>
-
- * 这使得攻击者的任何伤害行为都具有 +x 或 -x 的屏障穿透加成。这个加成是固定加成，并在乘法变动之后应用。
-   *
-
- * <Barrier Points: +x>
-
- * <Barrier Points: -x>
-
- * 在新一场战斗开始时，受影响的用户将获得一定数量的不消失的屏障点数。
-   *
-
- * <Barrier Points x Turns: +y>
-
- * <Barrier Points x Turns: -y>
-
- * 在新一场战斗开始时，受影响的用户将获得一定数量的屏障点数，这些点数将持续x回合。
-   *
-
- * <Barrier Regen: +x>
-
- * <Barrier Regen: -x>
-
- * 在再生阶段，用户将再生 +x/-x 个不消失的屏障点数。
-   *
-
- * <Barrier Regen x Turns: +y>
-
- * <Barrier Regen x Turns: -y>
-
- * 在再生阶段，用户将再生持续 x 回合的屏障点数，具有 +y/-y 的值。
-   *
-
+ *   <Barrier Penetration: +x%>
+ *   <Barrier Penetration: -x%>
+ *   This makes any damaging action by the attacker to have +x% or -x% bonus
+ *   Barrier Penetration. This is a multiplicative bonus and applied before
+ *   flat bonuses have been made.
+ *
+ *   <Barrier Penetration: +x>
+ *   <Barrier Penetration: -x>
+ *   This makes any damaging action by the attacker to have +x or -x bonus
+ *   Barrier Penetration. This is a flat bonus and applied after multiplicative
+ *   changes have been made.
+ *
+ *   <Barrier Points: +x>
+ *   <Barrier Points: -x>
+ *   The amount of unexpiring Barrier Points are gained at the start of a new
+ *   battle for the affected user.
+ *
+ *   <Barrier Points x Turns: +y>
+ *   <Barrier Points x Turns: -y>
+ *   The amount of Barrier Points are gained at the start of a new battle for
+ *   the affected user that will last x turns.
+ *
+ *   <Barrier Regen: +x>
+ *   <Barrier Regen: -x>
+ *   During the regeneration phase, the user will regenerate +x/-x unexpiring
+ *   Barrier Points.
+ *
+ *   <Barrier Regen x Turns: +y>
+ *   <Barrier Regen x Turns: -y>
+ *   During the regeneration phase, the user will regenerate Barrier Points
+ *   that last x turns with a +y/-y value.
+ *
  * ============================================================================
-
  * Lunatic Mode - Custom Barrier Points
-
  * ============================================================================
  *
- 
- * 对于精通 JavaScript 的用户，您可以使用这些注释标签来使您的技能和物品为战斗者提供自定义的屏障点数总量。
-  *
-
+ * For those with JavaScript proficiency, you can utilize these notetags to
+ * allow your skills and items to give battlers custom Barrier Point totals.
+ *
  * Skill and Item Notetags:
  *
- 
- * --- Target ---
-   *
-
- * <Custom Target Barrier>
-
- * value = target.level;
-
- * </Custom Target Barrier>
-
- * 'value' 变量决定将添加到目标的屏障点总量，这些屏障点将在 x 回合内有效。
-   *
-
- * <Custom Target Barrier x Turns>
-
- * value = target.level;
-
- * </Custom Target Barrier x Turns>
-
- * 'value' 变量决定将添加到目标的屏障点总量，这些屏障点将在 x 回合内有效。
-   *
-
- * --- User ---
-   *
-
- * <Custom User Barrier>
-
- * value = user.level;
-
- * </Custom User Barrier>
-
- * 'value' 变量决定将添加到用户永久有效的屏障点总量的总数。
-   *
-
- * <Custom User Barrier x Turns>
-
- * value = user.level;
-
- * </Custom User Barrier x Turns>
-
- * 'value' 变量决定将添加到用户在 x 回合内的屏障点总量。
-   *
-
+ *   --- Target ---
+ *
+ *   <Custom Target Barrier>
+ *    value = target.level;
+ *   </Custom Target Barrier>
+ *   The 'value' variable determines the total amount of Barrier Points that
+ *   will be added to the target's unexpiring Barrier Point total.
+ *
+ *   <Custom Target Barrier x Turns>
+ *    value = target.level;
+ *   </Custom Target Barrier x Turns>
+ *   The 'value' variable determines the total amount of Barrier Points that
+ *   will be added to the target for x amount of turns.
+ *
+ *   --- User ---
+ *
+ *   <Custom User Barrier>
+ *    value = user.level;
+ *   </Custom User Barrier>
+ *   The 'value' variable determines the total amount of Barrier Points that
+ *   will be added to the user's unexpiring Barrier Point total.
+ *
+ *   <Custom User Barrier x Turns>
+ *    value = user.level;
+ *   </Custom User Barrier x Turns>
+ *   The 'value' variable determines the total amount of Barrier Points that
+ *   will be added to the user for x amount of turns.
+ *
  * ============================================================================
-
  * Lunatic Mode - Custom Barrier Penetration
-
  * ============================================================================
  *
- 
- * 对于具备 JavaScript 熟练度的用户，您可以利用这些备注标签为技能、物品、角色、职业、敌人、武器、护甲和状态赋予自定义的屏障穿透效果。
-  *
-
+ * For those with JavaScript proficiency, you can utilize these notetags to
+ * give your skills, items, actors, classes, enemies, weapons, armors, and
+ * states custom Barrier Penetration effects.
+ *
  * Skill, Item, Actor, Class, Enemy, Weapon, Armor, State Notetags:
  *
- 
- * --- Rate ---
-   *
-
- * <Custom Barrier Penetration Rate>
-
- * rate = target.hpRate();
-
- * </Custom Barrier Penetration Rate>
-
- * "rate" 变量决定了用户将绕过目标屏障点的伤害百分比。这是一个乘法加成，且会在任何平坦加成之前应用。
-   *
-
- * --- Flat ---
-   *
-
- * <Custom Barrier Penetration Flat>
-
- * flat = target.level;
-
- * </Custom Barrier Penetration Flat>
-
- * "flat" 变量决定了用户将绕过目标屏障点的固定伤害量。这是一个固定加成，并将在所有乘法加成之后应用。
-   *
-
+ *   --- Rate ---
+ *
+ *   <Custom Barrier Penetration Rate>
+ *    rate = target.hpRate();
+ *   </Custom Barrier Penetration Rate>
+ *   The 'rate' variable determines the percentile amount of damage the user
+ *   will bypass for the target's Barrier Points. This is a multiplicative
+ *   bonus and will be applied before any flat bonuses.
+ *
+ *   --- Flat ---
+ *
+ *   <Custom Barrier Penetration Flat>
+ *    flat = target.level;
+ *   </Custom Barrier Penetration Flat>
+ *   The 'flat' variable determines the flat amount of damage the user will
+ *   bypass for the target's Barrier Points. This is a flat bonus and will be
+ *   applied after all multiplicative bonuses.
+ *
  * ============================================================================
-
  * Lunatic Mode - Custom Barrier Points on Battle Start
-
  * ============================================================================
  *
- 
- * 对于熟悉JavaScript的用户，您可以使用这些注释标签在战斗开始时添加动态的屏障点数。
-  *
-
+ * For those with JavaScript proficiency, you can utilize these notetags to
+ * add a dynamic amount of Barrier Points during the start up of a battle.
+ *
  * Actor, Class, Enemy, Weapon, Armor, and State Notetags:
  *
- 
- * --- Unexpiring ---
-   *
-
- * <Custom Barrier Points>
-
- * value += user.hp;
-
- * </Custom Barrier Points>
-
- * 'value' 变量决定了用户在战斗开始时将拥有多少屏障点数。通过此注释标签添加的屏障点数是不会过期的。
-   *
-
- * --- Timed ---
-   *
-
- * <Custom Barrier Points x Turns>
-
- * value += user.hp;
-
- * </Custom Barrier Points x Turns>
-
- * 'value' 变量决定了用户在战斗开始时将拥有多少屏障点数，但这些点数在 x 回合后会过期。
-   *
-
+ *    --- Unexpiring ---
+ *
+ *    <Custom Barrier Points>
+ *     value += user.hp;
+ *    </Custom Barrier Points>
+ *    The 'value' variable determines how many Barrier Points the user will
+ *    start a battle with. The Barrier Points added through this notetag are
+ *    unexpiring Barrier Points.
+ *
+ *    --- Timed ---
+ *
+ *    <Custom Barrier Points x Turns>
+ *     value += user.hp;
+ *    </Custom Barrier Points x Turns>
+ *    The 'value' variable determines how many Barrier Points the user will
+ *    start a battle with but expires after x turns.
+ *
  * ============================================================================
-
  * Lunatic Mode - Custom Barrier Regeneration
-
  * ============================================================================
  *
- 
- * 对于具有 JavaScript 熟练度的用户，您可以使用这些备注标签在用户的恢复阶段添加动态数量的屏障点数。
-  *
-
+ * For those with JavaScript proficiency, you can utilize these notetags to
+ * add a dynamic amount of Barrier Points during the user's regeneration phase.
+ *
  * Actor, Class, Enemy, Weapon, Armor, and State Notetags:
  *
- 
- * --- Unexpiring ---
-   *
-
- * <Custom Barrier Regen>
-
- * value += user.hp / 4;
-
- * </Custom Barrier Regen>
-
- * “value”变量决定用户在恢复阶段将获得多少屏障点。通过此备注标签添加的屏障点为永不过期的屏障点。
-   *
-
- * --- Timed ---
-   *
-
- * <Custom Barrier Regen x Turns>
-
- * value += user.hp / 4;
-
- * </Custom Barrier Regen x Turns>
-
- * “value”变量决定用户在恢复阶段将获得多少屏障点。通过此备注标签添加的屏障点将持续x回合。
-   *
-
+ *    --- Unexpiring ---
+ *
+ *    <Custom Barrier Regen>
+ *     value += user.hp / 4;
+ *    </Custom Barrier Regen>
+ *    The 'value' variable determines how many Barrier Points the user will
+ *    gain during the user's regeneration phase. The Barrier Points added with
+ *    this notetag are unexpiring Barrier Points.
+ *
+ *    --- Timed ---
+ *
+ *    <Custom Barrier Regen x Turns>
+ *     value += user.hp / 4;
+ *    </Custom Barrier Regen x Turns>
+ *    The 'value' variable determines how many Barrier Points the user will
+ *    gain during the user's regeneration phase. The Barrier Points added with
+ *    this notetag will last x turns.
+ *
  * ============================================================================
-
  * Lunatic Mode - New JavaScript Functions
-
  * ============================================================================
  *
- 
- * 对于熟悉JavaScript的用户，这里有一个快速参考列表，列出了您可以在自己的代码和/或 Lunatic 模式中使用的新JavaScript函数。
-  *
-
+ * For those familiar with JavaScript, here is a quick reference list of new
+ * JavaScript functions you can use for your own code and/or Lunatic Mode.
+ *
  * JavaScript functions:
  *
- 
- * battler.barrierPoints()
-
- * - 返回战斗者拥有的总障碍点数。
-   *
-
- * battler.barrierPoints(-1)
-
- * - 返回战斗者拥有的未过期障碍点数。
-   *
-
- * battler.barrierPoints(x)
-
- * - 返回战斗者在该回合拥有的障碍点数。
-   *
-
- * battler.gainBarrier(value, turn)
-
- * - 使战斗者获得等于“value”的障碍点数，持续一定数量的“turns”回合。如果turns为0，则该值将是永久有效的障碍点数。
-     *
-
- * battler.loseBarrier(value)
-
- * - 使战斗者失去价值为“value”的障碍点数。
-   *
-
- * battler.startBarrierAnimation()
-
- * - 使战斗者播放被障碍击中的动画。
-   *
-
- * battler.updateBarrierTurns()
-
- * - 使战斗者的障碍点数更新他们的回合。
-   *
-
+ *   battler.barrierPoints()
+ *   - Returns the total amount of Barrier Points the battler has.
+ *
+ *   battler.barrierPoints(-1)
+ *   - Returns the amount of unexpiring Barrier Points the battler has.
+ *
+ *   battler.barrierPoints(x)
+ *   - Returns the amount of Barrier Points the battler has for that turn.
+ *
+ *   battler.gainBarrier(value, turn)
+ *   - Makes battler gain barrier points equal to 'value' that lasts a certain
+ *   amount of 'turns'. If turns is left at 0, the value will be unexpiring
+ *   Barrier Points.
+ *
+ *   battler.loseBarrier(value)
+ *   - Makes the battler lose 'value' worth of Barrier Points.
+ *
+ *   battler.startBarrierAnimation()
+ *   - Makes the battler play the barrier struck animation.
+ *
+ *   battler.updateBarrierTurns()
+ *   - Makes the battler's Barrier Points update their turns.
+ *
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.06:
-
  * - Fixed a bug that caused shields to regenerate outside of battle.
-   *
-
+ *
  * Version 1.05:
-
  * - Lunatic Mode fail safes added.
-   *
-
+ *
  * Version 1.04:
-
  * - <User Barrier: -x>, <Target Barrier: -x>, <User Barrier x Turns: -y>, and
-
  * <Target Barrier x Turns: -y> notetags have been revamped. They will also
-
  * show popups now. If <Target Barrier x Turns: -y> is used, it will remove y
-
  * barrier points up to x turns.
  *
- 
  * Version 1.03:
-
  * - Updated for RPG Maker MV version 1.1.0.
-   *
-
+ *
  * Version 1.02:
-
  * - Fixed a bug where if Barrier Penetration was at 100%, it would be treated
-
  * as 0%.
-
  * - Added 'Barrier State' parameter. This parameter will passively apply a
-
  * certain state to the battler if the battler has barrier points. This can be
-
  * turned off by leaving this plugin parameter value at 0.
  *
- 
  * Version 1.01:
-
  * - Fixed a bug that prevented Barrier Points to be gained at the start of
-
  * battle properly.
-
  * - When a user grants an Absorption Barrier to itself, the user will gain 1
-
  * additional turn for the Barrier to stay up so it won't dissolve immediately.
  *
- 
  * Version 1.00:
-
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -694,7 +507,7 @@ DataManager.processABRNotetags1 = function(group) {
     obj.userBarrierEval = [];
     obj.barrierPenetrationRateEval = '';
     obj.barrierPenetrationFlatEval = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(noteA1)) {
@@ -793,7 +606,7 @@ DataManager.processABRNotetags2 = function(group) {
     obj.barrierPenetrationFlatEval = '';
     obj.battleStartBarrierPointsEval = [];
     obj.barrierRegenEval = [];
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<BARRIER PENETRATION:[ ]([\+\-]\d+)([%％])>/i)) {

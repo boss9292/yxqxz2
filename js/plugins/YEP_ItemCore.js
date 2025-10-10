@@ -1,4 +1,4 @@
-//=============================================================================
+﻿//=============================================================================
 // Yanfly Engine Plugins - Item Core
 // YEP_ItemCore.js
 //=============================================================================
@@ -12,8 +12,8 @@ Yanfly.Item.version = 1.30;
 
 //=============================================================================
  /*:
- * @plugindesc v1.30 改变了物品在游戏中的处理方式
-    以及物品场景的处理方式。
+ * @plugindesc v1.30 Changes the way Items are handled for your game
+ * and the Item Scene, too.
  * @author Yanfly Engine Plugins
  *
  * @param ---General---
@@ -23,33 +23,39 @@ Yanfly.Item.version = 1.30;
  * @parent ---General---
  * @type number
  * @min 0
- * @desc 最大物品数量。如果设置为0，则不会有独立的物品。
+ * @desc Maximum number of items. If this is set to 0, then there
+ * will be no independent items.
  * @default 0
  *
  * @param Max Weapons
  * @parent ---General---
  * @type number
  * @min 0
- * @desc 最大武器数量。如果设置为0，则不会有独立的武器。
+ * @desc Maximum number of weapons. If this is set to 0, then there
+ * will be no independent weapons.
  * @default 100
  *
  * @param Max Armors
  * @parent ---General---
  * @type number
  * @min 0
- * @desc 最大护甲数量。如果设置为0，则不会有独立的护甲。@default 100
-    *
+ * @desc Maximum number of armors. If this is set to 0, then there
+ * will be no independent armors.
+ * @default 100
+ *
  * @param Starting ID
  * @parent ---General---
  * @type number
  * @min 1
- * @desc 这将是独立物品的起始ID号，以避免与默认物品冲突。
+ * @desc This will be the starting ID number for independent items
+ * so that they don't interfere with default items.
  * @default 3000
  *
  * @param Random Variance
  * @parent ---General---
  * @type number
- * @desc 通过此值对非商店物品的属性进行随机化，值可以是正数或负数。若设置为0，则不进行随机化。
+ * @desc Randomize the stats found for non shop items by this value
+ * either positive or negative. Set as 0 for no random.
  * @default 0
  *
  * @param Negative Variance
@@ -57,13 +63,13 @@ Yanfly.Item.version = 1.30;
  * @type boolean
  * @on Allow
  * @off Disallow
- * @desc 如果使用随机变化，是否允许随机变化的装备属性低于0？
+ * @desc If using random variance, allow random variance equipment
  * stats to go under 0? NO - false     YES - true
  * @default false
  *
  * @param Name Format
  * @parent ---General---
- * @desc 物品名称将如何排序和结构化。
+ * @desc How item names will be ordered and structured.
  * %1 - Prefix, %2 - Base Name, %3 - Suffix, %4 Boost
  * @default %1%2%3%4
  *
@@ -72,13 +78,13 @@ Yanfly.Item.version = 1.30;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在名称的前缀和后缀之间加一个空格吗？
+ * @desc Place a space between name prefixes and suffixes?
  * NO - false     YES - true
  * @default true
  *
  * @param Boost Format
  * @parent ---General---
- * @desc 这是一个增强独立项目的文本格式。
+ * @desc This is the text format for a boosted independent item.
  * %1 - Boost Amount
  * @default (+%1)
  *
@@ -90,7 +96,7 @@ Yanfly.Item.version = 1.30;
  * @type boolean
  * @on Updated (Recommended)
  * @off Normal
- * @desc 启用此选项将改变场景项目的视觉外观。
+ * @desc Enabling this will change Scene Item's visual appearance.
  * NO - false     YES - true (recommended)
  * @default true
  *
@@ -99,7 +105,7 @@ Yanfly.Item.version = 1.30;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在物品列表中显示已装备的独立物品吗？
+ * @desc Show equipped independent items in the item lists?
  * NO - false     YES - true
  * @default true
  *
@@ -108,7 +114,7 @@ Yanfly.Item.version = 1.30;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在状态窗口中显示图标吗？
+ * @desc Show the icon in the status window?
  * NO - false     YES - true
  * @default true
  *
@@ -116,15 +122,15 @@ Yanfly.Item.version = 1.30;
  * @parent ---Item Scene---
  * @type number
  * @min 0
- * @desc 这将是要绘制的图标的宽度和高度。
-    通常是默认图标宽度和高度的 4 倍。
+ * @desc This will be the width and height of the icon to be drawn.
+ * This is normally 4x the default Icon Width and Icon Height.
  * @default 128
  *
  * @param Font Size
  * @parent ---Item Scene---
  * @type number
  * @min 1
- * @desc 这会改变描述项的字体大小。
+ * @desc This changes the font size for description items.
  * Default: 28
  * @default 20
  *
@@ -134,51 +140,51 @@ Yanfly.Item.version = 1.30;
  * @option left
  * @option center
  * @option right
- * @desc 这是命令窗口的文本对齐方式。
+ * @desc This is the text alignment for the command windows.
  * left     center     right
  * @default center
  *
  * @param Recovery Format
  * @parent ---Item Scene---
- * @desc 这是HP/MP恢复的文本格式。
+ * @desc This is the text format for HP/MP Recovery.
  * @default %1 Heal
  *
  * @param Add State
  * @parent ---Item Scene---
- * @desc 这是添加状态的文本。
+ * @desc This is the text for adding states.
  * @default +State
  *
  * @param Add Buff
  * @parent ---Item Scene---
- * @desc 这是添加增益效果的文本。
+ * @desc This is the text for adding buffs.
  * @default +Buff
  *
  * @param Remove State
  * @parent ---Item Scene---
- * @desc 这是移除状态的文本。
+ * @desc This is the text for remove states.
  * @default -State
  *
  * @param Remove Buff
  * @parent ---Item Scene---
- * @desc 这是移除增益的文本。
+ * @desc This is the text for remove buffs.
  * @default -Buff
  *
  * @param Maximum Icons
  * @parent ---Item Scene---
  * @type number
  * @min 0
- * @desc 最大图标数量用于状态和增益。
+ * @desc Maximum number of icons drawn for states and buffs.
  * @default 4
  *
  * @param Use Command
  * @parent ---Item Scene---
- * @desc 使用选定物品的命令文本。
+ * @desc Command text for using the selected item.
  * %1 - Item Icon and Name
  * @default Use %1
  *
  * @param Carry Format
  * @parent ---Item Scene---
- * @desc 这是独立物品ID的视觉文本格式。
+ * @desc This is the visual text format for independent item ID.
  * %1 - Item Index     %2 - Maximum
  * @default %1/%2
  *
@@ -190,7 +196,7 @@ Yanfly.Item.version = 1.30;
  * @type boolean
  * @on YES
  * @off NO (Recommended)
- * @desc 允许在游戏中途解析注释，还是只在开始时解析？
+ * @desc Allow midgame note parsing or do it at beginning?
  * NO - false     YES - true    Recommended: false
  * @default false
  *
@@ -199,128 +205,194 @@ Yanfly.Item.version = 1.30;
  * Introduction
  * ============================================================================
  *
- * 该插件对你的游戏和物品处理方式做了一些主要修改，以便为未来的插件提供基础核心。
-    *
+ * This plugin makes a couple of main changes to your game and the way items
+ * are handled to allow a base core for future plugins.
+ *
  * 1. Independent Items
- * 如果你选择对物品、武器和/或盔甲设置最大限制，这些物品将变得独立，并拥有各自的独立属性等。独立物品可以被升级、改变、修改等，并且能够保持这些变化的属性，而不受同类物品的影响。没有最大限制（即为0）的物品将继续像RPG Maker MV中那样正常工作。
-    *
+ * If you choose to have maximum limit on your items, weapons, and/or armors,
+ * those items will become independent and have their own individual stats and
+ * whatnot. Independent items are capable of being upgraded, altered, modified,
+ * etc. and retain those changed properties independent of other items of the
+ * same type. Items without a maximum limit (aka 0), will continue working as
+ * they normally did in RPG Maker MV.
+ *
  * 2. New Scene_Item
- * 物品界面已经重新设计，看起来有所不同。新的布局中，物品列表不再是两列，而是一列。新增了一些窗口，比如物品状态窗口（显示物品的基本信息）、物品信息窗口（展示通过升级等方式应用到物品的相关信息），以及物品操作窗口，当你选择一个物品时，会出现此窗口，询问你是否使用该物品或执行通过插件添加的任何操作（例如升级物品）。如果你不想使用这个重新设计的界面，可以在参数中禁用它。
-    *
+ * The item scene has been revamped to look a little bit different. With the
+ * new layout, the item list is no longer two columns, but one. Added are a few
+ * more windows, such as the item status window (which displays basic item
+ * information), an item information window (which shows information applied to
+ * the item via upgrades, etc.), and an item action window, which appears when
+ * you select an item and it will ask you if you wish to Use the item or any
+ * action added via plugins (such as upgrading the item). If you wish to not
+ * use this revamp, you can disable it from the parameters.
+ *
  * 3. Random Variance
- * 新获得的物品（非来自商店的）可以为独立物品赋予一定程度的随机属性。物品的属性可以在库存值之上或之下，波动范围由方差值决定。如果你希望某个物品没有方差值，可以使用标签将方差值设置为0。如果你希望所有物品都没有方差值，可以将参数设置为0。
-    *
- * 注意：在战斗测试中，独立物品会被禁用。
+ * Newly acquired items that aren't from shop can be given randomized stats to
+ * a small degree for items that are independent. Items can be above the stock
+ * value or below the stock value by the variance value. If you wish for an
+ * item to not have a variance value, you can use a notetag to set the variance
+ * value to 0. If you wish for all of your items to not have a variance value,
+ * you can set the parameter to 0.
+ *
+ * Note: During battle test, independent items are disabled.
  *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 如果你正在使用独立物品，那么那些不是通过商店获得的物品，其属性可能会有随机的波动。
-    *
+ * If you are using independent items, items that aren't gained through the
+ * shop can have a random variance applied to its stats.
+ *
  * Item, Weapon, Armor Notetag
- * <Random Variance: x>
- * 如果这个物品是通过非商店途径获得的，它的属性将会有一个随机的偏移量，偏移值可以是正值或负值。
-   *
- * <Not Independent Item>
- * 将默认独立的物品设置为非独立物品，使其可以堆叠，并且无法被独立物品修改器影响。
-   *
- * <Priority Name>
- * 这将物品、武器或盔甲的优先级名称设置为其数据库条目，以便名称方案不会影响该物品。
-   *
- * <Text Color: x>
- * 这将此物品、武器或盔甲的文本颜色设置为使用窗口皮肤中的文本颜色 x。
-   *
+ *   <Random Variance: x>
+ *   If this item is acquired through non-shop means, it will have random
+ *   stats offset by x amount in either a positive or negative value.
+ *
+ *   <Not Independent Item>
+ *   Sets an item that is independent by default to become a nonindependent
+ *   item, allowing it to stack and making it unable to be affected by
+ *   independent item modifiers.
+ *
+ *   <Priority Name>
+ *   This sets the item, weapon, or armor's priority name to its database
+ *   entry so that name schemes cannot affect the item.
+ *
+ *   <Text Color: x>
+ *   This sets the text color of this item, weapon, or armor to use text color
+ *   x from the window skin.
+ *
  * ============================================================================
  * Plugin Commands
  * ============================================================================
  *
- * 如果你希望能够向玩家的物品栏添加物品而不应用随机变动，可以使用以下插件命令来调整相关设置。
-    *
+ * If you wish to be able to add items to your player's inventory without the
+ * random variance being applied to it, you can use the following plugin
+ * commands to adjust the settings for that.
+ *
  * Plugin Command:
- * EnableVarianceStock  - 从此时起，所有获得的物品将具有其方差给定的库存（非随机）值。
- * DisableVarianceStock - 从此时起，所有获得的物品将具有其方差给定的随机值。
-   *
- * 小提示：如果启用了方差库存值，玩家通过进入标题画面或关闭程序后重新启动游戏，随机方差将再次生效。这个插件命令旨在作为短期禁用。
-    *
+ *   EnableVarianceStock  - Causes all items acquired from this point forward
+ *                          to have its variance give stock (nonrandom) values.
+ *   DisableVarianceStock - Causes all items acquired from this point forward
+ *                          to have its variance give random values.
+ *
+ * A small note is that if you enabled the variance stock values, if the player
+ * restarts the game by either going through the title screen or just turning
+ * off the program and starting it back up, the random variance will be in
+ * effect again. This plugin command is meant to exist as a short term disable.
+ *
  * ============================================================================
  * Eventing Changes
  * ============================================================================
  *
- * 已对事件系统进行了一些更改，以便调整独立物品。具体如下：
-    *
+ * A few changes have been made to eventing in order to adjust for independent
+ * items. They are as follows:
+ *
  * Event Page Conditions and Conditional Branches:
- * 检查物品是否存在于队伍的物品栏中，如果物品可以是独立的，检查方式将有所不同。相反，条件可以在有物品的情况下成立，即使该物品经过升级，且该物品是所选物品的基础物品。这意味着，您的长剑（+1）将满足在事件编辑器中拥有目标长剑物品的条件。
- * *
+ *   Checking to see if an item exists in the party's inventory will differ if
+ * the item can be independent. Instead, the condition can be fulfilled if
+ * there is an item, even when upgraded, that has the selected item as the base
+ * item. This means your Long Sword (+1) will fulfill the condition of having
+ * the target Long Sword item in the event editor.
+ *
  * Actor Has X Equip:
- * 就像之前的条件一样，如果角色拥有一把基础物品与事件编辑器中的目标物品匹配的武器，条件将成立。长剑（+1）将满足角色需要装备长剑物品的条件。
-    *
+ *   Just like the previous condition, this condition will be fulfilled if the
+ * actor has a weapon whose base item matches the event editor's target item.
+ * The Long Sword (+1) will fulfill the condition of needing the actor to have
+ * a Long Sword item equipped.
+ *
  * Change Equipment:
- * 如果目标装备是独立的，游戏将首先检查角色是否装备了具有匹配基础物品的物品。如果没有，游戏将接着检查队伍的背包中是否有匹配的基础物品，并使用那个。如果也没有，那么游戏将创建一个新的库存版本的物品并将其装备给角色。
-    *
+ *   If the target equipment is independent, the game will first check to see
+ * if the actor has an item equipped with the matching base item. If not, the
+ * game will then check to see if the party has a matching base item in the
+ * inventory first and use that. If not, then the game will create a new stock
+ * version of the item and equip that to the actor.
+ *
  * ============================================================================
  * Item Name System
  * ============================================================================
  *
- * 对于独立物品，它们拥有一个独特的名称处理系统。独立物品由四个部分组成：
-    *
- * Prefix     Base Name     Suffix     Boost Count
-   *
- * 前缀、基础名称、后缀和增益计数由插件进行调整。根据应用的效果，它们可以被修改或更改。使用命名系统时，一个前缀为“Fiery”、基础名称为“Sword”、后缀为“of Might”且增益计数为5的物品最终看起来会是：*
- * Fiery Sword of Might (+5)
-   *
- * 只有当该物品的各种名称部分以某种方式被修改时，它才会以这种方式出现。然而，还有第五种命名约定，那就是优先名称。如果一个物品有优先名称，它将完全覆盖当前的命名方案，只保留优先名称本身。因此，即使物品的名称是“Fiery Sword of Might (+5)”，如果物品的优先名称是“Legendary Blade”，那么“Legendary Blade”将优先显示。
-    *
+ * For independent items, they have a unique name handling system. Independent
+ * items consist of four parts:
+ *
+ *      Prefix     Base Name     Suffix     Boost Count
+ *
+ * The prefix, base name, suffix, and boost count are adjusted by plugins.
+ * Depending on the effects applied, they can be altered or changed. Using the
+ * name system, an item with a prefix of 'Fiery', base name of 'Sword', suffix
+ * being 'of Might', and a boost count of 5 will end up looking like:
+ *
+ *      Fiery Sword of Might (+5)
+ *
+ * This item would appear that way only if its various name parts have been
+ * altered some way or another. However, there is a fifth name convention, and
+ * that is the priority name. If an item has a priority name, it will completely
+ * overwrite the current name scheme with just the priority name itself. So even
+ * if the item's name is 'Fiery Sword of Might (+5)', if the item's priority
+ * name is 'Legendary Blade', then 'Legendary Blade' will take priority.
+ *
  * ============================================================================
  * Lunatic Mode - On Independent Item Creation
  * ============================================================================
  *
- * 对于有JavaScript经验的人，您可以使用以下Lunatic模式，在物品创建时运行JavaScript代码。这仅适用于新创建的独立物品。
-    *
+ * For those with JavaScript experience, you can use the following Lunatic Mode
+ * to run JavaScript code upon the creation of the item. This only applies to
+ * newly made independent items.
+ *
  * Item, Weapon, Armor
  *
- * <On Creation Eval>
- * item.price = baseItem.price;
- * item.price += Math.floor(Random() * 100);
- * </On Creation Eval>
- * “item”变量指的是正在创建的独立物品。“baseItem”指的是物品的基础物品。对“item”所做的任何更改将应用于独立物品。
-   *
+ *   <On Creation Eval>
+ *    item.price = baseItem.price;
+ *    item.price += Math.floor(Random() * 100);
+ *   </On Creation Eval>
+ *   The 'item' variable refers to the independent item being made. 'baseItem'
+ *   refers to the item's base item. Any alterations made to the 'item' will be
+ *   applied to the independent item.
+ *
  * ============================================================================
  * Lunatic Mode - Custom Info Window Display
  * ============================================================================
  *
- * 如果你想在侧边的 信息窗口中显示独特和自定义的内容，可以使用以下备注标签：
-    *
- * <Info Text Top>
- * text
- * text
- * </Info Text Top>
- * 在这里输入你希望在物品信息窗口中显示的额外信息，无论是背景故事还是其他信息。可以使用文本代码。
-    这里的信息将显示在信息窗口的顶部。
- *  *
- * <Info Text Bottom>
- * text
- * text
- * </Info Text Bottom>
- * 在这里输入你希望在物品信息窗口中显示的额外信息，无论是背景故事还是其他信息。可以使用文本代码。
-    这里的信息将显示在信息窗口的底部。
- *  *
- * <Info Eval>
- * var variableId = 1;
- * var value = 500;
- * $gameVariables.setValue(variableId, value);
- * </Info Eval>
- * 如果你了解JavaScript，你可以使用这些注释标签在显示任何新信息之前运行一些代码。
-    这样，如果你计划使用显示变量值的文本代码，你可以在显示它们之前运行一些代码，以同步物品信息窗口中显示的内容。
- *  *
+ * If you want to display unique and custom stuff into your info window on the
+ * side, you can use the following notetags:
+ *
+ *   <Info Text Top>
+ *    text
+ *    text
+ *   </Info Text Top>
+ *   Type in extra information you wish to type in for the item info window
+ *   here, whether it is lore or other information. Text codes can be used.
+ *   Information here is is displayed towards the top of the info window.
+ *
+ *   <Info Text Bottom>
+ *    text
+ *    text
+ *   </Info Text Bottom>
+ *   Type in extra information you wish to type in for the item info window
+ *   here, whether it is lore or other information. Text codes can be used.
+ *   Information here is is displayed towards the bottom of the info window.
+ *
+ *   <Info Eval>
+ *    var variableId = 1;
+ *    var value = 500;
+ *    $gameVariables.setValue(variableId, value);
+ *   </Info Eval>
+ *   If you know JavaScript, you can use these notetags to run some code before
+ *   displaying any new info. This way, if you plan on using text codes that
+ *   display variable values, you can run a bit of code before displaying them
+ *   to synch up what's shown in the item info window.
+ *
  * ============================================================================
  * Independent Items and Midgame Note Parsing
  * ============================================================================
  *
- * 插件参数中的“中期游戏注释解析”选项是为那些可能只在游戏中期解析注释标签，而不是在游戏加载时解析的插件设计的。这个选项是一个你需要自行承担风险的选项。
-    *
- * 为什么是自担风险？因为启用这个选项意味着独立物品将保留它们的注释数据，从而导致保存文件的大小大幅增加，可能还会导致游戏中期的卡顿。
-    *
+ * The "Midgame Note Parsing" option in the plugin parameters is made for any
+ * plugins that may only parse notetags midgame as opposed to at the loading of
+ * the game. This is an option that you should enable AT YOUR OWN RISK.
+ *
+ * Why is it at your own risk? Because enabling this option means independent
+ * items will keep their notedata, thus, increasing the file sizes of your save
+ * files several times bigger, and it can cause lag midgame, too.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -331,65 +403,65 @@ Yanfly.Item.version = 1.30;
  *
  * Version 1.29:
  * - Updated for RPG Maker MV version 1.6.0:
- * Removal of the destructive code in Scene_Item.update function.
-   *
+ *   Removal of the destructive code in Scene_Item.update function.
+ *
  * Version 1.28:
  * - Updated for RPG Maker MV version 1.5.0.
-   *
+ *
  * Version 1.27:
  * - Compatibility update for future plugins.
-   *
+ *
  * Version 1.26:
  * - Lunatic Mode fail safes added.
-   *
+ *
  * Version 1.25:
  * - Optimization Update
-   *
+ *
  * Version 1.24a:
  * - Fixed a typo within the code. Please update Item Core, Item Disassemble,
  * Attachable Augments, and More Currencies if you are using those plugins.
  * - Random variance is now disabled from fresh plugin installation by default.
-   *
+ *
  * Version 1.23:
  * - Fixed an issue custom info text when using different font sizes.
-   *
+ *
  * Version 1.22:
  * - Fixed a removal bug that caused weapon and armor ID's to clash.
-   *
+ *
  * Version 1.21:
  * - Fixed an error with sorting algorithm when items have the same base ID.
-   *
+ *
  * Version 1.20:
  * - Added <On Creation Eval> Lunatic Mode notetag. Read the help file for more
  * information about it.
  *
  * Version 1.19:
  * - Updated for RPG Maker MV version 1.1.0.
-   *
+ *
  * Version 1.18a:
  * - Added 'Midgame Note Parsing' plugin parameter.
  * - Fixed a visual error with MP recovery displaying a 0 instead of ---.
-   *
+ *
  * Version 1.17:
  * - Added <Text Color: x> notetag for items, weapons, and armors.
-   *
+ *
  * Version 1.16:
  * - Fixed a bug that made mid-game actor initialization not display items
  * correctly in the item menu.
  *
  * Version 1.15:
  * - Fixed a bug with independent items getting values that crash the game.
-   *
+ *
  * Version 1.14:
  * - Fixed an unintended function of the game not granting a piece of equipment
  * through events.
  *
  * Version 1.13:
  * - Fixed a bug that didn't unequip items properly.
-   *
+ *
  * Version 1.12:
  * - Added 'Negative Variance' parameter.
-   *
+ *
  * Version 1.11:
  * - Fixed a bug that caused random variance to not calculate correctly.
  * - Fixed a bug that didn't return the correct conditional branch results.
@@ -398,7 +470,7 @@ Yanfly.Item.version = 1.30;
  *
  * Version 1.10:
  * - Added Lunatic Mode - Custom Info Window Display.
-   *
+ *
  * Version 1.09:
  * - Fixed a bug with evented item removal that didn't remove equipped items if
  * the 'Include Equipment' checkbox was checked.
@@ -409,13 +481,13 @@ Yanfly.Item.version = 1.30;
  *
  * Version 1.07:
  * - Fixed a bug with the Change Equipment event where armors wouldn't equip.
-   *
+ *
  * Version 1.06:
  * - Fixed a bug and rewrote the initializing equipment process.
-   *
+ *
  * Version 1.05:
  * - Compatibility update with ItemBook.
-   *
+ *
  * Version 1.04:
  * - Added 'List Equipped Items' parameter to allow for equipment restricted
  * actors to be able to alt their equipment.
@@ -424,7 +496,7 @@ Yanfly.Item.version = 1.30;
  * - Fixed a bug where using events to remove independent items weren't working
  * properly and instead added more items.
  * - Fixed a bug where a Random Variance of 0 still gave random stats.
-   *
+ *
  * Version 1.02:
  * - Fixed a bug where initializing equipment slots didn't work properly and/or
  * added incorrect equips from the wrong actors into the inventory.
@@ -436,7 +508,7 @@ Yanfly.Item.version = 1.30;
  * Version 1.00:
  * - Finished plugin!
  */
-  //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables

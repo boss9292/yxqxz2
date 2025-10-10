@@ -3,55 +3,55 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v2.1) 在选定的目标上添加指示箭头。
+ * @plugindesc (v2.1) Adiciona flechas de indicação nos alvos selecionados.
  * @author Moghunter
  *
  * @param X-Axis
- * @desc 定义光标的X轴。
+ * @desc Definição X-axis do cursor.
  * @default 0
  *
  * @param Y-Axis
- * @desc 定义光标的Y轴。
+ * @desc Definição Y-axis do cursor.
  * @default 0 
  *
  * @param Name Visible
- * @desc 显示目标的名称。
+ * @desc Apresentar o nome do alvo.
  * @default true
  *
  * @param Name X-Axis
- * @desc 定义名称的X轴。
+ * @desc Definição X-axis do nome.
  * @default 0
  *
  * @param Name Y-Axis
- * @desc 定义名称的Y轴。
+ * @desc Definição Y-axis do nome.
  * @default 0
  *
  * @param Font Size
- * @desc 定义名称的Y轴。
+ * @desc Definição Y-axis do nome.
  * @default 18
  *
  * @param Float Effect
- * @desc 启用光标的浮动效果。
+ * @desc Ativar o efeito flutuar no cursor.
  * @default true	
  *
  * @param Sort X-Axis
- * @desc 根据X轴排序敌人的顺序。
+ * @desc Ordenar a ordem dos inimigos baseado no X-axis.
  * @default true 
  *
  * @param Window Visible
- * @desc 显示目标窗口。
+ * @desc Apresentar a janela dos alvos.
  * @default false
  *
  * @param Touch Selection
- * @desc 通过“点击”选择目标。
+ * @desc Selecionar os alvos ao "clicar" nos alvos.
  * @default true
-    *
+ *
  * @param  Help All Allies
- * @desc 定义所有目标模式下的文本。
+ * @desc Definição do texto no modo todos os alvos.
  * @default All Allies
  *
  * @param  Help All Enemies
- * @desc 定义所有目标模式下的文本。
+ * @desc Definição do texto no modo todos os alvos.
  * @default All Enemies 
  *
  * @help  
@@ -60,20 +60,21 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在选定的目标上添加指示箭头。
+ * Adiciona flechas de indicação nos alvos selecionados.
  *
  * =============================================================================
- * 光标的图像应保存在 /img/system/ 文件夹中。
+ * As imagens dos cursores deverão ser gravados na pasta /img/system/
  *
  * BattleCursor_A.png
  * BattleCursor_B.png
  *
  * =============================================================================
- * 如果希望根据敌人调整光标的位置，请在敌人的备注框中放入此评论。
-    *
+ * Se desejar ajustar a posição do cursor baseado no inimigo, coloque este 
+ * comentário na caixa de notas do inimigo.
+ *
  * Arrow Offset: X:Y
  *
- * 示例。
+ * Exemplo
  * 
  * Arrow Offset: 25:30
  *
@@ -91,19 +92,19 @@
 　　var Moghunter = Moghunter || {}; 
 
     Moghunter.parameters = PluginManager.parameters('MOG_BattleCursor');
-    Moghunter.bcursor_x = Number(Moghunter.parameters['X-Axis'] || 0);
-    Moghunter.bcursor_y = Number(Moghunter.parameters['Y-Axis'] || 0);
+	Moghunter.bcursor_x = Number(Moghunter.parameters['X-Axis'] || 0);
+	Moghunter.bcursor_y = Number(Moghunter.parameters['Y-Axis'] || 0);
     Moghunter.bcursor_float = String(Moghunter.parameters['Float Effect'] || "true");
-    Moghunter.bcursor_name_visible = String(Moghunter.parameters['Name Visible'] || "true");
-    Moghunter.bcursor_name_x = Number(Moghunter.parameters['Name X-Axis'] || 0);
-    Moghunter.bcursor_name_y = Number(Moghunter.parameters['Name Y-Axis'] || 0);
-    Moghunter.bcursor_fontSize = Number(Moghunter.parameters['Font Size'] || 18);
-    Moghunter.bcursor_sort_x = String(Moghunter.parameters['Sort X-Axis'] || "true");
-    Moghunter.bcursor_window = String(Moghunter.parameters['Window Visible'] || "false");
-    Moghunter.bcursor_touch_selection = String(Moghunter.parameters['Touch Selection'] || "true");
-    Moghunter.bcursor_helpAllAllies = String(Moghunter.parameters['Help All Allies'] || "All Allies");
-    Moghunter.bcursor_helpAllEnemies = String(Moghunter.parameters['Help All Enemies'] || "All Enemies");
-
+	Moghunter.bcursor_name_visible = String(Moghunter.parameters['Name Visible'] || "true");
+	Moghunter.bcursor_name_x = Number(Moghunter.parameters['Name X-Axis'] || 0);
+	Moghunter.bcursor_name_y = Number(Moghunter.parameters['Name Y-Axis'] || 0);
+	Moghunter.bcursor_fontSize = Number(Moghunter.parameters['Font Size'] || 18);
+	Moghunter.bcursor_sort_x = String(Moghunter.parameters['Sort X-Axis'] || "true");
+	Moghunter.bcursor_window = String(Moghunter.parameters['Window Visible'] || "false");
+	Moghunter.bcursor_touch_selection = String(Moghunter.parameters['Touch Selection'] || "true");
+	Moghunter.bcursor_helpAllAllies = String(Moghunter.parameters['Help All Allies'] || "All Allies");
+	Moghunter.bcursor_helpAllEnemies = String(Moghunter.parameters['Help All Enemies'] || "All Enemies");
+		
 //=============================================================================
 // ** Game_Temp
 //=============================================================================

@@ -2,72 +2,59 @@
 // MOG_TreasurePopup.js
 //=============================================================================
 /*:
- * @plugindesc 【MOG系列】物品获取提示系统|MOG_TreasurePopup.js
+ * @plugindesc (v1.1) Apresenta o ícone e o nome do tesouro ganho.
  * @author Moghunter
  *
  * @param Duration
- * @text 持续时间
- * @desc 物品显示的持续时间
+ * @desc Duração de apresentação do tesouro.
  * @default 15 
  *
  * @param Fade Speed
- * @text 淡入淡出速度
- * @desc 淡入淡出速度
+ * @desc Velocidade de Fade.
  * @default 5
  * 
  * @param X - Axis
- * @text X 轴位置
- * @desc X 轴位置
+ * @desc Posição X-Axis.
  * @default 0
  *
  * @param Y - Axis
- * @text Y 轴位置
- * @desc Y 轴位置
+ * @desc Posição Y-Axis.
  * @default -32
  *
  * @param Random Movement
- * @text 随机移动
- * @desc 随机移动
+ * @desc Movimento aleatório.
  * @default false
  *
  * @param X Speed
- * @text X 轴运动速度
- * @desc X 轴运动速度。
+ * @desc Velocidade de movimento X-Axis.
  * @default 0
  *
  * @param Y Speed
- * @text Y 轴运动速度
- * @desc 运动速度 Y 轴
+ * @desc Velocidade de movimento Y-Axis.
  * @default 1
  *
  * @param Font Size
- * @text 设置字体大小
- * @desc 设置字体大小
+ * @desc Definição do tamanho da fonte.
  * @default 16 
  *
  * @param Icon Scale
- * @text 图标缩放
- * @desc 将图标从 0.10 缩放到 3.0
+ * @desc Zoom do ícone de 0.10 a 3.00.
  * @default 0.60
  *
  * @param Treasure Space Y-Axis
- * @text 图标空间间隔
- * @desc 一个宝藏和另一个宝藏之间的空间
+ * @desc Espaço entre um tesouro e outro.
  * @default 20
  *
  * @param Zoom Effect
- * @text 启用缩放效果
- * @desc 启用缩放效果
+ * @desc Ativar efeito de zoom.
  * @default false
  *
  * @param Gold Popup
- * @text 显示金钱
- * @desc 显示金钱
+ * @desc Apresentar o dinheiro.
  * @default true
  * 
  * @param Gold Icon Index
- * @text 金钱图标
- * @desc 图标图像中金钱图标的索引
+ * @desc Index do ícone do ouro na imagem de ícones.
  * @default 163
  * 
  * @help  
@@ -75,20 +62,19 @@
  * +++ MOG - Treasure Popup (v1.1) +++
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
- * 汉化：硕明云书
  * =============================================================================
- * 显示获得的宝藏的图标和名称。
+ * Apresenta o ícone e o nome do tesouro ganho.
  * =============================================================================
- * 插件命令
+ * PLUGIN COMMAND
  * =============================================================================
- * 要启用或禁用系统，请使用以下命令。
+ * Para ativar ou desativar o sistema use os comandos abaixo.
  *
- * hide_treasure_popup    //隐藏
+ * hide_treasure_popup
  *
- * show_treasure_popup    //显示
+ * show_treasure_popup
  *
  * ============================================================================
- * 更新历史
+ * HISTÓRICO
  * ============================================================================
  * (v1.1) - Melhoria da codificação e na compatibilidade de plugins.   
  *        
@@ -156,11 +142,10 @@ Scene_Map.prototype.terminate = function() {
 var _mog_treaPopUP_gint_command125 = Game_Interpreter.prototype.command125;
 Game_Interpreter.prototype.command125 = function() {
 	_mog_treaPopUP_gint_command125.call(this);
-	// 检查是否正在处理Lagomoro_Mission任务奖励，如果是则不显示金钱提示
-	if ((Moghunter.trpopup_GoldVisible) === "true" && !($gameTemp._lagomoroMissionRewardActive)) {
+	if ((Moghunter.trpopup_GoldVisible) === "true") { 
          this.checkTreasurePopup(3);
 	};
-	return true;
+	return true;	
 };
 
 //==============================

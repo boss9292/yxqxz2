@@ -98,31 +98,31 @@ if (typeof CryptoJS !== "object") {
         return 1
     }
 
-    Game_Temp.prototype.redemptionItem = function (str) {
-        let [type, id, num] = str.split('-')
-        id = parseInt(id)
-        num = parseInt(num) || 1
-        if (!type || !id) return false
-        switch (type) {
-            case 'i':
-                $gameParty.gainItem($dataItems[id], num)
-                break
-            case 'a':
-                $gameParty.gainItem($dataArmors[id], num)
-                break
-            case 'w':
-                $gameParty.gainItem($dataWeapons[id], num)
-                break
-            case 'e':
-                for (let i = 0; i < num; i++) {
-                    this.reserveCommonEvent(id)
-                }
-                break
-            case 'v':
-                $gameVariables.setValue(id, $gameVariables.value(id) + num)
-                break
-        }
-    }
+	Game_Temp.prototype.redemptionItem = function (str) {
+		let [type, id, num] = str.split('-')
+		id = parseInt(id)
+		num = parseInt(num) || 1
+		if (!type || !id) return false
+		switch (type) {
+		case 'i':
+			$gameParty.gainItem($dataItems[id], num)
+		break
+		case 'a':
+			$gameParty.gainItem($dataArmors[id], num)
+		break
+		case 'w':
+			$gameParty.gainItem($dataWeapons[id], num)
+		break
+			case 'e':
+		for (let i = 0; i < num; i++) {
+			this.reserveCommonEvent(id)
+		}
+		break
+		case 'v':
+			$gameVariables.setValue(id, $gameVariables.value(id) + num)
+		break
+		}
+	}
 
     Game_Temp.prototype.codeIsTimeOut = function (time) {
         const endTime = sinceTime + time * 24 * 60 * 60 * 1000

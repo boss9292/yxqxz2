@@ -12,7 +12,8 @@ Yanfly.Skill.version = 1.13;
 
 //=============================================================================
 /*:
- * @plugindesc v1.13 技能现在拥有更多的功能，并且可以要求不同类型的消耗。
+ * @plugindesc v1.13 Skills are now given more functions and the ability
+ * to require different types of costs.
  * @author Yanfly Engine Plugins
  *
  * @param ---General---
@@ -22,7 +23,8 @@ Yanfly.Skill.version = 1.13;
  * @parent ---General---
  * @type number
  * @min 0
- * @desc 如果一个技能有多个消耗，这将是用于消耗之间的填充像素数量。
+ * @desc If a skill has multiple costs, this is the amount of pixels
+ * used as padding in between the costs.
  * @default 4
  *
  * @param Command Alignment
@@ -31,7 +33,7 @@ Yanfly.Skill.version = 1.13;
  * @option left
  * @option center
  * @option right
- * @desc 调整技能类型窗口的文本对齐方式。
+ * @desc Adjusts the text alignment of the skill type window.
  * left     center     right
  * @default center
  *
@@ -39,7 +41,7 @@ Yanfly.Skill.version = 1.13;
  * @parent ---General---
  * @type number
  * @min 1
- * @desc 选择技能窗口使用的列数。
+ * @desc Choose how many columns to use for the skill window.
  * Default: 2
  * @default 2
  *
@@ -48,7 +50,7 @@ Yanfly.Skill.version = 1.13;
  *
  * @param HP Format
  * @parent ---HP Costs---
- * @desc 调整技能列表窗口中HP消耗的显示方式。
+ * @desc Adjusts the way HP cost appears in the skill list window.
  * %1 - Cost     %2 - HP
  * @default %1%2
  *
@@ -56,7 +58,7 @@ Yanfly.Skill.version = 1.13;
  * @parent ---HP Costs---
  * @type number
  * @min 1
- * @desc 调整用于显示HP的字体大小。
+ * @desc Adjusts the font size used to display HP.
  * Default: 28
  * @default 20
  *
@@ -65,7 +67,7 @@ Yanfly.Skill.version = 1.13;
  * @type number
  * @min 0
  * @max 31
- * @desc 调整用于HP显示的窗口皮肤文本颜色。
+ * @desc Adjusts the text color used from the Window skin for HP.
  * Default: 21
  * @default 18
  *
@@ -73,7 +75,8 @@ Yanfly.Skill.version = 1.13;
  * @parent ---HP Costs---
  * @type number
  * @min 0
- * @desc 选择用什么图标来表示HP费用。如果不希望使用图标，请使用0。
+ * @desc Choose what icon to use to represent HP costs.
+ * Use 0 if you wish to not use an icon.
  * @default 162
  *
  * @param ---MP Costs---
@@ -81,7 +84,7 @@ Yanfly.Skill.version = 1.13;
  *
  * @param MP Format
  * @parent ---MP Costs---
- * @desc 调整MP费用在技能列表窗口中的显示方式。
+ * @desc Adjusts the way MP cost appears in the skill list window.
  * %1 - Cost     %2 - MP
  * @default %1%2
  *
@@ -89,7 +92,7 @@ Yanfly.Skill.version = 1.13;
  * @parent ---MP Costs---
  * @type number
  * @min 1
- * @desc 调整用于显示MP的字体大小。
+ * @desc Adjusts the font size used to display MP.
  * Default: 28
  * @default 20
  *
@@ -98,7 +101,7 @@ Yanfly.Skill.version = 1.13;
  * @type number
  * @min 0
  * @max 31
- * @desc 调整用于MP的窗口皮肤中的文本颜色。
+ * @desc Adjusts the text color used from the Window skin for MP.
  * Default: 23
  * @default 23
  *
@@ -106,15 +109,16 @@ Yanfly.Skill.version = 1.13;
  * @parent ---MP Costs---
  * @type number
  * @min 0
- * @desc 选择用于表示MP消耗的图标。如果不希望使用图标，请选择0。
+ * @desc Choose what icon to use to represent MP costs.
+ * Use 0 if you wish to not use an icon.
  * @default 165
-  *
+ *
  * @param ---TP Costs---
  * @default
  *
  * @param TP Format
  * @parent ---TP Costs---
- * @desc 调整技能列表窗口中TP消耗的显示方式。
+ * @desc Adjusts the way TP cost appears in the skill list window.
  * %1 - Cost     %2 - TP
  * @default %1%2
  *
@@ -122,7 +126,7 @@ Yanfly.Skill.version = 1.13;
  * @parent ---TP Costs---
  * @type number
  * @min 1
- * @desc 调整用于显示TP的字体大小。
+ * @desc Adjusts the font size used to display TP.
  * Default: 28
  * @default 20
  *
@@ -131,7 +135,7 @@ Yanfly.Skill.version = 1.13;
  * @type number
  * @min 0
  * @max 31
- * @desc 调整用于TP显示的窗口皮肤文本颜色。
+ * @desc Adjusts the text color used from the Window skin for TP.
  * Default: 29
  * @default 29
  *
@@ -139,7 +143,8 @@ Yanfly.Skill.version = 1.13;
  * @parent ---TP Costs---
  * @type number
  * @min 0
- * @desc 选择用于表示TP成本的图标。如果不想使用图标，请选择0。
+ * @desc Choose what icon to use to represent TP costs.
+ * Use 0 if you wish to not use an icon.
  * @default 164
  *
  * @help
@@ -147,98 +152,128 @@ Yanfly.Skill.version = 1.13;
  * Introduction
  * ============================================================================
  *
- * RPG中的技能由三个主要组成部分组成：成本、伤害和效果。尽管并非所有组件都需要在技能中使用，但它们无疑是技能的重要组成部分。伤害将由另一个插件处理，但这个插件将提供技能成本和技能效果的核心处理。
-  *
- * 这个插件还包括让战斗者可以根据角色的需要替换他们的HP、MP和/或TP条的功能（例如，一些职业不使用MP和/或TP）。
-  *
+ * Skills in RPG's consist of three main components: Costs, Damage, and
+ * Effects. Although not all components are required for a skill, they
+ * certainly make up a good chunk of it. Damage will be handled by another
+ * plugin, but this plugin will provide a core handling for skill costs and
+ * skill effects.
+ *
+ * This plugin also includes the ability for battlers to swap their HP, MP,
+ * and/or TP gauges for something different if it would fit the character
+ * better (for example, some classes don't use MP and/or TP).
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 这些备注标签可以调整技能的消耗或特殊技能效果。
+ * These notetags can adjust either skill costs or special skill effects.
  *
  * Skill Notetags:
  *   <HP Cost: x>
- * 将技能的HP消耗改为x。RPG Maker MV的编辑器缺少HP消耗功能，因此此功能允许技能使用HP作为其消耗。
-   *
+ *   Changes the skill to have x as its HP cost. RPG Maker MV's editor lacks
+ *   HP cost functions so this would allow skills to use HP as their cost.
+ *
  *   <HP Cost: x%>
- *   将技能的消耗改为角色最大HP值的百分比。
+ *   Changes the skill to cost a percentage of the character's MaxHP value.
  *
  *   <MP Cost: x>
- * 将技能的魔法值消耗改为x。
-  这有助于绕过数据库的硬性限制（9999）。
- *    *
+ *   Changes the skill to have x as its MP cost.
+ *   This helps bypass the database's hard limit of 9999.
+ *
  *   <MP Cost: x%>
- *   将技能的消耗改为角色最大魔法值的百分比。
+ *   Changes the skill to cost a percentage of the character's MaxMP value.
  *
  *   <TP Cost: x>
- * 将技能的TP消耗更改为x。
-  这有助于绕过数据库中99的硬性限制。
- *    *
+ *   Changes the skill to have x as its TP cost.
+ *   This helps bypass the database's hard limit of 99.
+ *
  *   <TP Cost: x%>
- * 将技能的消耗改为角色最大TP值的百分比。
-  尽管默认的MaxTP值是100，但这个标签对于任何会更改角色MaxTP值的插件都将非常有用。
- *    *
+ *   Changes the skill to cost a percentage of the character's MaxTP value.
+ *   Although the default MaxTP is 100, this tag will be useful for any
+ *   plugins that will alter a character's MaxTP values.
+ *
  *   <Hide in Battle>
- *   这将在战斗中隐藏并禁用该技能。
+ *   This will hide and disable the skill during battle.
  *
  *   <Hide in Field>
- *   这将在战斗外隐藏并禁用该技能。
+ *   This will hide and disable the skill outside of battle.
  *
  *   <Hide if Learned Skill: x>
  *   <Hide if Learned Skill: x, x, x>
  *   <Hide if Learned Skill: x to y>
- * 如果技能 x 已被学习，将隐藏并禁用此技能。如果列出了多个技能，只要其中任何一个技能被学习，该技能将被隐藏并禁用。这仅适用于已学习的技能，而不适用于通过特征添加的技能。
-   *
+ *   Will hide and disable this skill if skill x has been learned. If multiple
+ *   skills are listed, the skill will be hidden and disabled if any one of the
+ *   listed skills have been learned. This will ONLY apply to skills that have
+ *   been learned and not skills added through traits.
+ *
  * ============================================================================
  * Gauge Swapping
  * ============================================================================
  *
- * 此插件还允许您根据需要调整生命值（HP）、魔法值（MP）和技术点（TP）计量条的顺序，前提是您使用的所有插件都保持相同的 HP、MP 和 TP 顺序，并且不会覆盖默认的计量条绘制过程。如果您使用任何插件扩展，也可以调整它们的顺序。
-  *
- * 注意：如果在数据库的系统标签下没有勾选“在战斗中显示 TP”，则第三个槽位将不会显示任何内容。
-  *
+ * This plugin also lets you swap around the HP, MP, and TP Gauges to any order
+ * you want assuming that all the plugins you use will keep the same order of
+ * HP, MP, and TP and does not override the default gauge drawing process. If
+ * you use any plugin extensions, they can be swaped in as well.
+ *
+ * Note: If you do not have 'Display TP in Battle' checked under the System tab
+ * in the database, nothing will be shown for the third slot.
+ *
  * Class Notetag:
  *   <Swap Gauge x: y>
- * 这将把仪表 x（1、2 或 3）更改为 y。将 y 替换为“HP”、“MP”或“TP”以使该仪表槽显示相应的仪表类型。如果你希望该槽不显示任何内容，可以在标签中将 y 替换为“Nothing”或“Null”。
-   *
+ *   This will change gauge x (1, 2, or 3) to y. Replace y with 'HP', 'MP', or
+ *   'TP' to have it display that gauge type in that gauge slot. If you wish
+ *   for that slot to display nothing, insert 'Nothing' or 'Null' in place of
+ *   y in the notetag.
+ *
  * Weapon, Armor, and State Notetags:
  *   <Swap Gauge x: y>
- * 拥有包含这些备注标签的装备或状态的角色，或具有包含这些备注标签的状态的敌人，将显示那些被交换的仪表，替代默认设置或由职业或敌人备注标签定义的设置。
-   *
- *   优先级将按以下顺序进行:
+ *   Actors with equipment or states  that contain these notetags or enemies
+ *   with states that contain these notetags will display those swapped gauges
+ *   in place of the default settings or settings defined by the Class or
+ *   Enemy notetags.
+ *
+ *   Priority will go in the following order:
  *     Weapons, Armors, States, Class, Enemy
  *
  * ============================================================================
  * Lunatic Mode - Skill Costs
  * ============================================================================
  *
- * 对于那些希望更好地控制技能费用和技能效果的用户，存在一些备注标签，允许您应用代码来控制技能的费用和/或效果。对于效果，这也将扩展到物品控制。
-  *
+ * For users who want more control over skill costs and skill effects, there
+ * exists notetags that allow you to apply code to the costs and/or effects of
+ * a skill. For effects, this will also extend towards item control, as well.
+ *
  *   <Custom HP Cost>       Example: <Custom HP Cost>
  *    code                            cost += $gameVariables.value(1);
  *    code                           </Custom HP Cost>
  *   </Custom HP Cost>
- * 这允许技能根据代码设置自定义的HP费用。对于这段代码，'cost'是一个已经预定义的变量，用于表示HP费用和HP百分比费用。
-   *
+ *   This allows the skill to have a custom HP cost based off of code. For the
+ *   piece of code, 'cost' is a variable already predefined with the HP Cost
+ *   and the HP percentage cost.
+ *
  *   <Custom MP Cost>       Example: <Custom MP Cost>
  *    code                            cost += $gameVariables.value(1);
  *    code                           </Custom MP Cost>
  *   </Custom MP Cost>
- * 这允许技能根据代码设置自定义的MP费用。对于这段代码，'cost'是一个已经预定义的变量，用于表示MP费用和MP百分比费用。
-   *
+ *   This allows the skill to have a custom MP cost based off of code. For the
+ *   piece of code, 'cost' is a variable already predefined with the MP Cost
+ *   and the MP percentage cost.
+ *
  *   <Custom TP Cost>       Example: <Custom TP Cost>
  *    code                            cost += $gameVariables.value(1);
  *    code                           </Custom TP Cost>
  *   </Custom TP Cost>
- * 这允许技能根据代码设置自定义的TP费用。对于这段代码，'cost'是一个已经预定义的变量，用于表示TP费用和TP百分比费用。
-   *
+ *   This allows the skill to have a custom TP cost based off of code. For the
+ *   piece of code, 'cost' is a variable already predefined with the TP Cost
+ *   and the TP percentage cost.
+ *
  * ============================================================================
  * Lunatic Mode - Custom Show Requirements
  * ============================================================================
  *
- * 对于那些希望在任何自定义条件下通过JavaScript知识显示或禁用特定技能的人，请使用以下代码：
-  *
+ * For those who would like to show certain skills and disable them under any
+ * custom conditions using their JavaScript knowledge, use the following:
+ *
  * Skill Notetag:
  *   <Custom Show Eval>
  *   if (user.level > 50) {
@@ -247,14 +282,18 @@ Yanfly.Skill.version = 1.13;
  *     visible = false;
  *   }
  *   </Custom Show Eval>
- * 如果 visible 设置为 true，则技能会显示（而不是隐藏），并且在满足所有其他条件时启用。如果 visible 设置为 false，则技能会被禁用并从列表中隐藏。
-   *
+ *   If the visible is set to true, the skill is shown (not hidden) and enabled
+ *   if all other conditions are met. If visible is set to false, the skill is
+ *   disabled and hidden from the list.
+ *
  * ============================================================================
  * Lunatic Mode - Custom Requirements and Execution
  * ============================================================================
  *
- * 对于有一些 JavaScript 经验的人，你可以使用以下注释标签来限制技能并在执行该技能时处理相应的代码。
-  *
+ * For those with a bit of JavaScript experience, you can use the following
+ * notetags to restrict a skill and what kind of code to process when executing
+ * the said skill.
+ *
  * Skill Notetags:
  *
  *   <Custom Requirement>
@@ -264,19 +303,22 @@ Yanfly.Skill.version = 1.13;
  *      value = false;
  *    }
  *   </Custom Requirement>
- * 如果将值设置为 true，则只要满足所有其他要求，该技能将可以使用。如果将值设置为 false，则该技能无法使用。
-   *
+ *   If value is set to true, the skill will be useable provided that all other
+ *   requirements have been met. If the value is set to false, the skill won't
+ *   be useable.
+ *
  *   <Custom Execution>
  *    $gameParty.loseGold(1000);
  *   </Custom Execution>
- *   这将在使用技能时运行标记之间的代码。
+ *   This runs the code between the notetags upon using the skill.
  *
  * ============================================================================
  * Lunatic Mode - Custom Cost Display
  * ============================================================================
  *
- * 对于有一些JavaScript经验的用户，您可以添加新的方式来显示技能消耗。
-  *
+ * For those with a bit of JavaScript experience, you can add new ways to
+ * display the skill cost.
+ *
  * Skill Notetags:
  *
  *   <Cost Display Eval>
@@ -284,30 +326,34 @@ Yanfly.Skill.version = 1.13;
  *    var value = 1000;
  *    $gameVariables.setValue(variableId, value);
  *   </Cost Display Eval>
- * 这个标签在显示技能消耗之前运行一个eval语句。这样您就可以为技能消耗显示文本设置变量等内容。
-   *
+ *   This notetag runs an eval before displaying the skill's cost. This is so
+ *   you can set up variables and whatnot for your skill cost display text.
+ *
  *   <Custom Cost Display>
  *    \c[4]\v[1]\c[0] Gold
  *   </Custom Cost Display>
- * 这是在其余技能消耗之前显示的自定义文本。您可以在此标签中使用文本代码。
-   *
+ *   This is the custom text displayed before the rest of the skill costs. You
+ *   can use text codes with this notetag.
+ *
  * ============================================================================
  * Lunatic Mode - The Skill Phases
  * ============================================================================
  *
- * 效果前阶段（受此插件影响）
-  如果技能成功命中：
- * *
+ * For this skill, multiple effects are applied and at different phases. The
+ * various phases are as follows:
+ *
  *    Before Effect Phase (influenced by this plugin)
  *    if skill successfully lands:
  *    - Pre-Damage Effect Phase (influenced by this plugin)
  *    - Damage Phase
  *    - Post-Damage Effect Phase (influenced by this plugin)
  *    - Item Trait Effects Phase
- *    效果后阶段（受此插件影响）
+ *    After Effect Phase (influenced by this plugin)
  *
- * 这个插件可以影响四个阶段，其中两个阶段与效果是否成功产生影响无关，另外两个阶段则与技能是否命中有关。
-  *
+ * There's four phases which can be influenced by this plugin. Two of which do
+ * not matter if the effect successfully lands or not, two of which do matter
+ * if the skill does land.
+ *
  * Skill and Item Notetags:
  *   <Before Eval>
  *    code
@@ -328,10 +374,16 @@ Yanfly.Skill.version = 1.13;
  *    code
  *    code
  *   </After Eval>
- * 如果你希望为技能使用自定义效果，可以将相应的标签插入到技能（或物品）的备注框中，它会运行标签之间的代码。然而，使用任何形式的注释会阻止后续代码的执行。
-   *
- *   使用<Pre-Damage Eval>和<Post-Damage Eval>标签的用户可以利用通过'value'变量传递的即将造成的伤害和已造成的伤害。<Pre-Damage Eval>标签能够修改'value'变量并返回，从而使伤害受到其代码的影响。
- *    *
+ *   If you wish to use custom effects for your skill, you can insert the
+ *   respective notetags into the skill (or item) noteboxes and it will run the
+ *   code that appears in between the tags. However, using any form of comments
+ *   in this tag will block out code that follows.
+ *
+ *   Those using the <Pre-Damage Eval> and <Post-Damage Eval> are able to make
+ *   use of the damage to be dealt and the damage that has been dealt through
+ *   the 'value' variable. The <Pre-Damage Eval> notetag is capable of altering
+ *   the 'value' variable and return it to have damage affected by its code.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -391,7 +443,7 @@ Yanfly.Skill.version = 1.13;
  * Version 1.00:
  * - Finished plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -485,7 +537,7 @@ DataManager.processSkillNotetags = function(group) {
     obj.costdisplayEval = '';
     obj.costShowEval = '';
     obj.customCostText = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -583,7 +635,7 @@ DataManager.processObjectNotetags = function(group) {
     obj.customPreDamageEval = '';
     obj.customPostDamageEval = '';
     obj.customAfterEval = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -623,11 +675,11 @@ DataManager.processGSCNotetags1 = function(group) {
     obj.gauge1 = 'HP';
     obj.gauge2 = 'MP';
     obj.gauge3 = 'TP';
-    
+
     obj.gaugeIcon1 = 0;
     obj.gaugeIcon2 = 0;
     obj.gaugeIcon3 = 0;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:SWAP GAUGE|gauge)[ ](\d+):[ ](.*)>/i)) {
@@ -651,11 +703,11 @@ DataManager.processGSCNotetags2 = function(group) {
     obj.gauge1 = 'UNDEFINED';
     obj.gauge2 = 'UNDEFINED';
     obj.gauge3 = 'UNDEFINED';
-    
+
     obj.gaugeIcon1 = 'UNDEFINED';
     obj.gaugeIcon2 = 'UNDEFINED';
     obj.gaugeIcon3 = 'UNDEFINED';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:SWAP GAUGE|gauge)[ ](\d+):[ ](.*)>/i)) {

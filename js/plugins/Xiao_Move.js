@@ -6,217 +6,123 @@
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 /*:
  * @author Modern Algebra (rmrk.net)
-
- * @plugindesc 设置具有超过3帧动画的精灵
-
+ * @plugindesc Set sprites with more than 3 frames of animation
  * 
-
  * @param Cycle Time
-
- * @desc 完成自定义精灵动画周期所需的正常帧数
-
+ * @desc The normal number of frames to complete animation cycle for custom sprites
  * @default 60
-
  * 
-
  * @param Default Idle Frame
-
- * @desc 除非在文件名中更改，否则设置自定义精灵的空闲帧
-
+ * @desc The idle frame for custom sprites unless changed in the filename
  * @default 0
-
  * 
-
  * @param Default Pattern
-
- * @desc 除非在文件名中更改，否则设置自定义精灵的图案。
-
+ * @desc Set patterns for custom sprites unless changed in the filename.
  * @default []
-
  * 
-
  * @help INSTRUCTIONS:
-
  * 
-
  * To create sprites that have more than 3 frames of animation, you need
-
  * to rename the character graphic to something of the form:
  *
- 
- * //x 要创建超过3帧动画的精灵，您需要将角色图形重命名为类似以下格式：
-
- * RegularName%(x)
-
- * //x：每个角色精灵的帧数
-
- * x : the number of frames in each character spri
-
- * EXAMPLES:
-
+ *      RegularName%(x)
+ *          x : the number of frames in each character sprite
  * 
-
- * $001-Fighter01%(4)
-
- * // 这个图形是一个具有四帧动画的单一角色。
-
- * 
-
- * 022-Actors12%(6)
-
- * // 这个图形将被解释为一个包含8个角色的图集。
-
- * // characters each having six frames of animation.
-
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    
-
- * 
-
- * 此外，这个脚本还允许你指定“静止”帧（精灵不移动的帧）
-
- * 如果需要的话，还可以指定模式。
-
- * 实际上，你只需要在帧数后面添加这些整数即可。
-
- * 
-
- * Regular_Name%(x y z1 z2 ... zn)
-
- * x : 每个角色精灵的帧数
-
- * y : 静止帧（精灵不移动时显示的帧）
-
- * z1 ... zn : 模式
-
- * 
-
- * 如果你选择指定一个模式，那么静止帧不会自动包含在模式中,
-
- * 如果你希望它出现，应该重复它。
-
- * 
-
- * 在命名文件时，请注意精灵的第一帧是索引0，第二帧是索引1，依此类推。
-
- * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
  * EXAMPLES:
-
  * 
-
- * $003-Fighter03%(4 2)
-
- * // 这个图形是一个单一的角色，包含四帧动画. 
-
- * // 静止帧是2（第三帧）. 移动时的模式是2 3 0 1, 2 3 0 1，依此类推。
-
- * // （除非设置了默认模式 - 见下文）
-
- * // 
-
+ *     $001-Fighter01%(4)
+ *         // This graphic is a single character with four frames of animation.
  * 
-
- * 032-People05%(4 0 1 0 3 2)
-
- * // 这个图形将被解释为一个包含8个角色的角色表
-
- * // 每个角色有四帧动画。静止帧是0（表中的第一帧)。
-
- * //  移动模式是1 0 3 2, 1 0 3 2，依此类推。
-
+ *     022-Actors12%(6)
+ *         // This graphic would be interpreted as a character sheet of 8 
+ *         // characters each having six frames of animation.
+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  * 
-
- * $003-Fighter03%(6 0 1 2 3 4 5)
-
- * // 这个图形是一个单一的角色，包含六帧动画。
-
- * // 静止帧是0（第一帧）。移动时的模式是1 2 3 4 5, 1 2 3 4 5，依此类推。
-
+ * Additionally, this script also allows you to specify the "idle" frame (the 
+ * frame where the sprite is not moving), and also the pattern if you wish to so
+ * specify. In essence, all you need to do is add those integers after the
+ * number of frames:
+ * 
+ *     Regular_Name%(x y z1 z2 ... zn)
+ *         x : the number of frames in each character sprite
+ *         y : the idle frame (the frame shown when sprite is not moving)
+ *         z1 ... zn : the pattern.
+ * 
+ * If you choose to specify a pattern, then the idle frame is not automatically 
+ * included in the pattern and should be repeated if you want it to appear
+ * 
+ * When naming your files, be aware that the first frame in a sprite is index 0, 
+ * the second frame is index 1, etc.
+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ * EXAMPLES:
+ * 
+ *     $003-Fighter03%(4 2)
+ *         // This graphic is a single character with four frames of animation. 
+ *         // The idle frame is 2 (the third one over). The pattern when moving 
+ *         // would be 2 3 0 1, 2 3 0 1, etc. (unless default patterns set - 
+ *         // see below)
+ * 
+ *     032-People05%(4 0 1 0 3 2)
+ *         // This graphic would be interpreted as a character sheet of 8 
+ *         // characters, each having four frames of animation. The idle frame is 
+ *         // 0 (the first in the sheet), and the pattern is 1 0 3 2, 
+ *         // 1 0 3 2, etc.
+ * 
+ *     $003-Fighter03%(6 0 1 2 3 4 5)
+ *         // This graphic is a single character with six frames of animation. 
+ *         // The idle frame is 0 (the first frame). The pattern when moving 
+ *         // is 1 2 3 4 5, 1 2 3 4 5, etc. 
  * ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
  * PLUGIN SETTINGS:
-
  * 
-
- * Cycle Time = 60
-
+ *     Cycle Time = 60
  * 
-
- * 周期时间是指在正常速度下，完成一个完整动画周期所需的帧数。
-
- * 它必须设置为一个整数。
-
+ * Cycle Time is the number of frames it will take to complete a full 
+ * animation cycle for custom sprites at normal speed. It must be set to an
+ * integer.
  * 
-
  * 
-
- * Default Idle Frame = 0
-
+ *     Default Idle Frame = 0
  * 
-
- * 如果你没有在文件名中指定自定义精灵的静止帧, 那么默认使用这个帧。
-
- * 你必须将其设置为一个整数。
-
+ * If you do not specify an idle frame for custom sprites in the file name, then it
+ * will be this frame. You must set this to an integer.
  * 
-
- * Default Pattern = []
-
+ *     Default Pattern = []
  * 
-
- * 如果没有指定模式，那么将根据你在插件设置中的“默认模式”来决定发生什么。
-
- * 对于这个设置，你可以选择以以下格式写入数字数组：
-
+ * If you do not specify a pattern, then what happens depends on what you write 
+ * in the plugin setting for "Default Pattern". For this setting, you have the 
+ * option of writing in arrays of numbers in the following format:
  * 
-
- * [x y z1 z2 ... zn]
-
- * x : 精灵帧数（该模式的默认帧数）
-
- * y : 静止帧
-
- * z1 z2 ... zn : 模式
-
+ *     [x y z1 z2 ... zn]
+ *         x : number of frames in the sprites for which this pattern is default
+ *         y : idle frame
+ *         z1 z2 ... zn : the pattern
  * 
-
- * 如果你已经为该自定义精灵设置了这些数组中的帧数，那么它将使用该模式和静止帧。
-
+ * If you have setup one of those arrays for the number of frames which this
+ * custom sprite has, then it will use that pattern and idle frame.
  * 
-
- * 如果没有为这些帧数设置默认模式，那么动画将简单地按帧循环，从静止帧开始，
-
- * 向右移动。静止帧将包括在动画中。
-    *
-
+ * If you have not set up a default pattern for this number of frames, then the 
+ * animation will simply cycle through the number of frames, starting with the 
+ * idle frame and moving right. The idle frame will be included in the animation.
+ *
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
  * EXAMPLES
-
  * 
-
- * Default Pattern = [5 1 2 3 4 3 2]
-
- * // 每当你设置一个有5帧动画的自定义精灵
-
- * // 但没有指定模式时，静止帧将是第1帧，
-
- * // 模式将是2 3 4 3 2，2 3 4 3 2，依此类推。
-
+ *     Default Pattern = [5 1 2 3 4 3 2]
+ *         // Whenever you set up a custom sprite that has 5 frames of animation
+ *         // but do not specify a pattern, the idle frame will be 1 and the
+ *         // pattern will be 2 3 4 3 2, 2 3 4 3 2, etc.
  * 
-
- * Default Pattern = [5 1 2 3 4 3 2], [6 0 1 2 5 4 3 0]
-
- * // 每当你设置一个有5帧动画的自定义精灵，但没有指定模式时，
-
- * // 静止帧将是第1帧，模式将是2 3 4 3 2，2 3 4 3 2，
-
- * // 依此类推。每当你设置一个有6帧动画的自定义精灵，但没有指定模式时，静止帧将是第0帧
-
- * //模式将是1 2 5 4 3 0，1 2 5 4 3 0，依此类推。
-     */
-    //=============================================================================
+ *     Default Pattern = [5 1 2 3 4 3 2], [6 0 1 2 5 4 3 0]
+ *         // Whenever you set up a custom sprite that has 5 frames of animation
+ *         // but do not specify a pattern, the idle frame will be 1 and the
+ *         // pattern will be 2 3 4 3 2, 2 3 4 3 2, etc.
+ *         // Whenever you set up a custom sprite that has 6 frames of animation
+ *         // but do not specify a pattern, the idle frame will be 0 and the 
+ *         // pattern will be 1 2 5 4 3 0, 1 2 5 4 3 0, etc.
+ */
+//=============================================================================
 
 var Imported = Imported || {};
 Imported.MA_ExtraMovementFrames = true;
@@ -229,13 +135,13 @@ ModernAlgebra.EMF = {};
     // Get Script Name, in case user unexpectedly altered it
     var path = document.currentScript.src;
     var scriptName = path.substring(path.lastIndexOf('/')+1).match(/^(.+?)(\.[^.]*$|$)/)[1];
-    
+
     // Set Parameters
     ModernAlgebra.EMF.parameters = PluginManager.parameters(scriptName);
     ModernAlgebra.EMF.cycleTime = (+ModernAlgebra.EMF.parameters['Cycle Time']) || 60; // Default = 60
     ModernAlgebra.EMF.idleFrame = (+ModernAlgebra.EMF.parameters['Default Idle Frame']) || 0; // Default = 0
     ModernAlgebra.EMF.defaultPattern = [];
-    
+
     var emfPattMatch = ModernAlgebra.EMF.parameters['Default Pattern'].match(/\[.+?\]/g); // Default []
     if (emfPattMatch) {
         // Get all arrays of numbers
@@ -244,7 +150,7 @@ ModernAlgebra.EMF = {};
             if (digitMatch) { ModernAlgebra.EMF.defaultPattern.push(digitMatch.map(Number)); }
         }
     }
-    
+
     //=========================================================================
     // ImageManager
     //=========================================================================
@@ -252,7 +158,7 @@ ModernAlgebra.EMF = {};
     ImageManager.isEmfCharacter = function(filename) {
         return !!filename.match(/\%[\(\[][\d\s]+[\)\]]/); // check filename for %() or %[]
     };
-    
+
     //=========================================================================
     // Game_CharacterBase
     //=========================================================================
@@ -263,23 +169,23 @@ ModernAlgebra.EMF = {};
         this.maClearEmfCharacterState();
         ModernAlgebra.EMF.GameCharacterBase_initMembers.apply(this, arguments); // original method
     };
-    
+
     // maClearEmfCharacterState
     Game_CharacterBase.prototype.maClearEmfCharacterState = function() {
         this._isEmfCharacter = false;
         this._emfCharacterState = { frameNum: 3, idleFrame: ModernAlgebra.EMF.idleFrame, pattern: [2, 1, 0, 1] };
     };
-    
+
     // isEmfCharacter - Check whether a customly animated sprites
     Game_CharacterBase.prototype.isEmfCharacter = function() {
         return this._isEmfCharacter;
     };
-    
+
     // emfCharacterState - makes this._emfCharacterState public
     Game_CharacterBase.prototype.emfCharacterState = function() {
         return this._emfCharacterState;
     };
-    
+
     // setImage - adjusts to call EMF setup method
     ModernAlgebra.EMF.GameCharacterBase_setImage =
         Game_CharacterBase.prototype.setImage;
@@ -288,7 +194,7 @@ ModernAlgebra.EMF = {};
         this.maemfSetupEmfCharacter();
         this.resetPattern();
     };
-    
+
     // maSetupEmfCharacter - setup custom animation sprite
     Game_CharacterBase.prototype.maemfSetupEmfCharacter = function() {
         this.maClearEmfCharacterState();
@@ -329,7 +235,7 @@ ModernAlgebra.EMF = {};
             }
         }
     };
-    
+
     // animationWait
     ModernAlgebra.EMF.GameCharacterBase_animationWait =
         Game_CharacterBase.prototype.animationWait;
@@ -344,7 +250,7 @@ ModernAlgebra.EMF = {};
             return ModernAlgebra.EMF.GameCharacterBase_animationWait.apply(this, arguments) // original method 
         }
     };
-    
+
     // maxPattern 
     ModernAlgebra.EMF.GameCharacterBase_maxPattern =
         Game_CharacterBase.prototype.maxPattern;
@@ -355,7 +261,7 @@ ModernAlgebra.EMF = {};
             return ModernAlgebra.EMF.GameCharacterBase_maxPattern.apply(this, arguments); // original method
         }
     };
-    
+
     // pattern
     ModernAlgebra.EMF.GameCharacterBase_pattern =
         Game_CharacterBase.prototype.pattern;
@@ -371,7 +277,7 @@ ModernAlgebra.EMF = {};
             return ModernAlgebra.EMF.GameCharacterBase_pattern.apply(this, arguments); // original method
         }
     };
-    
+
     // isOriginalPattern - Original pattern is -1 for custom sprites
     ModernAlgebra.EMF.GameCharacterBase_isOriginalpattern =
         Game_CharacterBase.prototype.isOriginalPattern;
@@ -382,7 +288,7 @@ ModernAlgebra.EMF = {};
             return ModernAlgebra.EMF.GameCharacterBase_isOriginalpattern.apply(this, arguments); // original method
         }
     };
-    
+
     // straighten - Straighten to original pattern
     ModernAlgebra.EMF.GameCharacterBase_straighten =
         Game_CharacterBase.prototype.straighten;
@@ -396,7 +302,7 @@ ModernAlgebra.EMF = {};
             ModernAlgebra.EMF.GameCharacterBase_straighten.apply(this, arguments)
         }
     };
-    
+
     // resetPattern - Idle is -1 for custom sprites
     ModernAlgebra.EMF.GameCharacterBase_resetPattern =
         Game_CharacterBase.prototype.resetPattern;
@@ -407,7 +313,7 @@ ModernAlgebra.EMF = {};
             ModernAlgebra.EMF.GameCharacterBase_resetPattern.apply(this, arguments); // original method
         }
     };
-    
+
     //=========================================================================
     // Game_Event
     //=========================================================================
@@ -420,7 +326,7 @@ ModernAlgebra.EMF = {};
         if (this.isEmfCharacter()) { this._originalPattern = -1; }
         this.resetPattern();
     };
-    
+
     //=========================================================================
     // Sprite_Character
     //=========================================================================

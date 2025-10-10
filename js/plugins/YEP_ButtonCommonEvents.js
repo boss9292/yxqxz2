@@ -11,40 +11,41 @@ Yanfly.BCE = Yanfly.BCE || {};
 
 //=============================================================================
  /*:
- * @plugindesc v1.01 在地图上，当按下键盘上的特定按钮时，调用公共事件。
+ * @plugindesc v1.01 On the field map, call common events when certain
+ * buttons are pressed on the keyboard.
  * @author Yanfly Engine Plugins
  *
  * @param ---Top Row---
  * @default
  *
  * @param Key ~
- * @desc 按下该按钮时要调用的公共事件。
-  如果不希望调用公共事件，请设置为 0。
+ * @desc The common event to call when this button is pressed.
+ * Set to 0 if you don't wish for a common event to call.
  * @default 0
  *
  * @param Key 1
- * @desc 按下此按钮时要调用的公共事件。
-  如果不希望调用公共事件，请将其设置为 0。
+ * @desc The common event to call when this button is pressed.
+ * Set to 0 if you don't wish for a common event to call.
  * @default 0
  *
  * @param Key 2
- * @desc 按下此按钮时要调用的公共事件。
-  如果不希望调用公共事件，请将其设置为 0。
+ * @desc The common event to call when this button is pressed.
+ * Set to 0 if you don't wish for a common event to call.
  * @default 0
  *
  * @param Key 3
- * @desc 按下此按钮时要调用的公共事件。
-  如果不希望调用公共事件，请设置为0。
+ * @desc The common event to call when this button is pressed.
+ * Set to 0 if you don't wish for a common event to call.
  * @default 0
  *
  * @param Key 4
- * @desc 按下此按钮时要调用的公共事件。
-  如果不希望调用公共事件，请设置为0。
+ * @desc The common event to call when this button is pressed.
+ * Set to 0 if you don't wish for a common event to call.
  * @default 0
  *
  * @param Key 5
- * @desc按下此按钮时要调用的公共事件。
-  如果不希望调用公共事件，请设置为0。
+ * @desc The common event to call when this button is pressed.
+ * Set to 0 if you don't wish for a common event to call.
  * @default 0
  *
  * @param Key 6
@@ -412,18 +413,29 @@ Yanfly.BCE = Yanfly.BCE || {};
  * Introduction
  * ============================================================================
  *
- * 此插件允许您将公共事件绑定到键盘上的各个按键。
-  这样，您可以让其他按键发挥不同的作用，而不是默认的 Z 键作为确认和 X 键作为取消。除了那些不应该更改的重要按键外，几乎可以完全控制整个键盘的按键。
- * *
+ * This plugin enables you to bind common events to the individual buttons on
+ * your keyboard. Instead of having the standard Z for OK and X for cancel,
+ * you can make other keys work differently. With the exception of important
+ * keys that shouldn't be altered, nearly full access is given across the span
+ * of the keyboard.
+ *
  * ============================================================================
  * Instructions
  * ============================================================================
  *
- * 在插件的参数中，您将看到一个可以绑定到公共事件的所有按键的列表。如果该数字不是 0，则与其关联的数字将是将要运行的公共事件。如果您将其分配给一个不存在的公共事件 ID，系统将会报错，因此请小心。
-  *
- * 您可能还会注意到，有些按键旁边括号中有像 (OK) 或 (Cancel) 这样的词。这意味着这些按键已经被游戏分配了一个功能。如果您将公共事件分配给这些按键，按键的原生功能将被移除，取而代之的是您分配的公共事件。
-  *
- * 这是一个已经分配了常用功能的按键列表：
+ * In the plugin's parameters, you will see a list of all the keys that you can
+ * bind to a common event. If that number is something other than 0, then the
+ * number associated with it will be the common event that will run. If you
+ * assign it to a common event ID that does not exist, you will get an error so
+ * please be wary of that.
+ *
+ * You may also notice that some of the keys have in parenthesis a word like
+ * (OK) or (Cancel) next to them. What this means is that those keys already
+ * have a function assigned to them by the game. If you assign a common event
+ * to these keys, the native function of the key will be removed in favor of
+ * the common event you've assigned.
+ *
+ * Here is a list of the keys that already have a common assigned:
  *
  * Key - What they're assigned to
  *   - Q         - Assigned to PageUp
@@ -445,24 +457,32 @@ Yanfly.BCE = Yanfly.BCE || {};
  *   - Numpad 6  - Assigned to moving right
  *   - Numpad 8  - Assigned to moving up
  *
- * 再次提醒，如果你将常用事件分配给这些按键，常用事件将会
-  移除该按键原本的绑定。不过，这只会在玩家处于地图场景时生效。
-  在菜单或战斗系统中，按键将恢复原先的默认功能。
- * *
+ * Once again, if you assign common events to these keys, the common event will
+ * removing the binding the key had natively. However, this will only apply
+ * while the player is in the field map. Being inside of a menu or battle
+ * system will restore the previously native functions.
+ *
  * ============================================================================
  * Compatibility Issues
  * ============================================================================
  *
- * 这个插件很可能与任何修改按键输入或以不同方式使用按键的插件存在兼容性问题。
-  *
- * 这将包括为 RPG Maker MV 插件包提供的 KeyboardConfig.js，该插件由 Yanfly Engine Plugins 制作。您可以在 Yanfly.moe 上找到该插件的修订版 KeyboardConfig.js 供您下载！确保您使用的是 YEPKeyboardConfig.js 版本 1.01，以确保与该插件兼容。此插件必须位于 YEPKeyboardConfig.js 之上，才能使这两个插件协同工作。
-  *
+ * This plugin will most likely have compatibility issues with anything that
+ * alters keystrokes or makes use of them through a different manner.
+ *
+ * This will include the KeyboardConfig.js that was provided for the RPG Maker
+ * MV plugin pack made by Yanfly Engine Plugins. A revision of this plugin
+ * KeyboardConfig.js is made on Yanfly.moe for you to pick up! Make sure you
+ * have YEP_KeyboardConfig.js version 1.01 in order for this to be compatible
+ * with it. This plugin must be placed above YEP_KeyboardConfig.js for the
+ * two plugins to work together.
+ *
  * ============================================================================
  * Plugin Commands
  * ============================================================================
  *
- * 对于那些希望在绑定的公共事件和默认按钮之间切换的用户，可以使用这些插件命令。
-  *
+ * For those who would like for a way to toggle back and forth between the
+ * bound common events and the default buttons, use these plugin commands.
+ *
  * Plugin Commands
  *
  *   RevertButton Ok
@@ -475,8 +495,11 @@ Yanfly.BCE = Yanfly.BCE || {};
  *   RevertButton Right
  *   RevertButton Down
  *   RevertButton All
- * - 将所有绑定到原始功能的键恢复到其原始按钮，并解除与其绑定的公共事件。如果"全部"功能被恢复，那么所有受影响的按钮将恢复到其原始功能。
-     *
+ *   - Reverts all keys bound to any of the original functions back to their
+ *   original buttons and unbinds the common events bound to them. If the "All"
+ *   function is reverted, then all affected buttons will revert back to their
+ *   original functions.
+ *
  *   SwitchButton Ok
  *   SwitchButton Cancel
  *   SwitchButton Dash
@@ -487,8 +510,11 @@ Yanfly.BCE = Yanfly.BCE || {};
  *   SwitchButton Right
  *   SwitchButton Down
  *   SwitchButton All
- * - 将所有具有原始功能的键切换为使用公共事件绑定，而不是其原始版本。如果"全部"功能被切换，那么所有受影响的按钮将切换为公共事件绑定（如果有的话）。
-     *
+ *   - Switches all keys with original functions to use the common event binds
+ *   instead of their original versions. If the "All" function is switched,
+ *   then all affected buttons will switch to common event bindings if there
+ *   are any.
+ *
  *   TriggerButton Ok
  *   TriggerButton Cancel
  *   TriggerButton Dash
@@ -498,8 +524,10 @@ Yanfly.BCE = Yanfly.BCE || {};
  *   TriggerButton Up
  *   TriggerButton Right
  *   TriggerButton Down
- * - 即使所有原始功能的键都有绑定公共事件，这也将导致游戏模拟触发其中一个原始功能的按钮命令。
-     *
+ *   - This will cause the game to simulate triggering the button command of
+ *   one of those original functions even if there is a common event bound to
+ *   all of the keys of that original function.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -511,7 +539,7 @@ Yanfly.BCE = Yanfly.BCE || {};
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables

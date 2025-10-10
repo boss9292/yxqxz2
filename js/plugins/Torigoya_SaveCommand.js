@@ -3,21 +3,21 @@
 //=============================================================================
 
 /*:
- * @plugindesc 在插件命令中添加保存命令
+ * @plugindesc Add save command in Plugin Command
  * @author ru_shalm
  *
  * @help
  *
  * Plugin Command:
- *   SaveCommand save 1       # 保存到槽位1
- *   SaveCommand save [1]     # 保存到槽位变量[1]
- *   SaveCommand save last    # 保存到最后访问的文件
- *   SaveCommand load 1       # 从槽位1加载
- *   SaveCommand load [1]     # 从槽位变量[1]加载
- *   SaveCommand load last    # 从最后访问的文件加载
- *   SaveCommand remove 1     # 删除槽位1的保存文件
- *   SaveCommand remove [1]   # 删除槽位变量[1]的保存文件
- *   SaveCommand remove last  # 删除最后访问的文件
+ *   SaveCommand save 1       # save to slot 1
+ *   SaveCommand save [1]     # save to slot variables[1]
+ *   SaveCommand save last    # save to last accessed file
+ *   SaveCommand load 1       # load from slot 1
+ *   SaveCommand load [1]     # load from slot variables[1]
+ *   SaveCommand load last    # load from last accessed file
+ *   SaveCommand remove 1     # remove save file of slot 1
+ *   SaveCommand remove [1]   # remove save file of slot variables[1]
+ *   SaveCommand remove last  # remove last accessed file
  *
  * (default last accessed file: 1)
  */
@@ -111,14 +111,14 @@
                     break;
             }
         }
-    
+
         if (~~slotId <= 0) {
             throw '[Torigoya_SaveCommand.js] invalid SlotId: ' + slotId;
         }
-    
+
         return slotId;
     };
-    
+
     SaveCommand.runCommand = function (gameInterpreter, type, slotId) {
         switch (type) {
             case 'load':
@@ -132,11 +132,11 @@
                 break;
         }
     };
-    
+
     // 無理やり感ある
     SaveCommand.runCommandLoad = function (gameInterpreter, slotId) {
         if (!DataManager.isThisGameFile(slotId)) return;
-    
+
         var scene = SceneManager._scene;
         scene.fadeOutAll();
         DataManager.loadGame(slotId);
@@ -145,18 +145,18 @@
         SceneManager.goto(Scene_Map);
         $gameSystem.onAfterLoad();
     };
-    
+
     SaveCommand.runCommandSave = function (_, slotId) {
         $gameSystem.onBeforeSave();
         if (DataManager.saveGame(slotId)) {
             StorageManager.cleanBackup(slotId);
         }
     };
-    
+
     SaveCommand.runCommandRemove = function (_, slotId) {
         StorageManager.remove(slotId);
     };
-    
+
     var upstream_Game_Interpreter_pluginCommand = Game_Interpreter.prototype.pluginCommand;
     Game_Interpreter.prototype.pluginCommand = function (command, args) {
         if (command === 'SaveCommand') {
@@ -167,7 +167,7 @@
         }
         upstream_Game_Interpreter_pluginCommand.apply(this, arguments);
     };
-    
+
     // -------------------------------------------------------------------------
     global.Torigoya = (global.Torigoya || {});
     global.Torigoya.SaveCommand = SaveCommand;

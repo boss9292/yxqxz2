@@ -28,85 +28,81 @@ Galv.Mpup = Galv.Mpup || {};        // Galv's stuff
 
 //-----------------------------------------------------------------------------
 /*:
- * @plugindesc Gv_屏幕消息框   任务R2
+ * @plugindesc (v.1.7) Display popup message boxes on screen that do not stop gameplay and auto close after a set time.
  * 
- * @author Galv - galvs-scripts.com 汉化:硕明云书
+ * @author Galv - galvs-scripts.com
  *
  * @param Y Offset
- * @text Y 偏移
- * @desc 当弹出窗口显示在字符上时，将 Y 位置偏移这么多。
+ * @desc Offset Y position by this much when popup is displayed over a character.
  * @default -60
  *
  * @param Default Windowskin
- * @text 默认窗口皮肤
- * @desc  /img/system/ 的窗口皮肤文件，弹出消息默认使用
+ * @desc Windowskin file from /img/system/ that popup messages use by default
  * @default Window
  *
  * @param Use Arrows
- * @text 使用箭头
- * @desc 使用窗口皮肤箭头指向弹出消息的目标
+ * @desc Use windowskin arrows to point at target of the popup message
  * @default true
  *
  * @param Windowskin Back Opacity
- * @text 窗皮背面不透明度
- * @desc 用于所有自定义窗口皮肤（即：不是“Window.png”）。
+ * @desc Used for all custom windowskins (i.e: not 'Window.png').
  * 0 - 255
  * @default 255
  *
  * @param Text Outline Width
- * @text 文本轮廓宽度
- * @desc 默认文本具有大纲。为所有自定义窗口更改此设置 (not Window.png). default 4
+ * @desc Default text has an outline. Change this for all custom windows (not Window.png). default 4
  * @default 0
  *
  * @help
  *   Galv's Timed Message Popups
  * ----------------------------------------------------------------------------
- * 创建定时消息弹出框，这些弹出框可以出现在
- * 屏幕或角色的位置。这些弹出窗口不会停止播放器
- * 移动，您可以根据需要一次显示任意数量的它们。
+ * Creates timed message popup boxes that can appear at a position on the
+ * screen or at a character's location. These popups do not stop player
+ * movement and you can display as many of them at one time as needed.
  *
- * 要激活消息弹出窗口，请在“显示文本”框中，您需要
- * 在消息的第一行包含一个标签：
+ * To activate a message popup, inside a "Show Text" box, you will need to
+ * include a tag on the first line of the message:
  *
  *    <c:target,time,delay,windowskin>
  *
- * target  =           事件的 ID（0 表示当前事件）或x|y 屏幕坐标或
- *                     追随者的负面因素（-1 表示领导者，-2 表示第二，依此类推）
- *                     或。。。您可以使用 A1、A2、A3 等。以指定特定参与者。
- *                     如果关注者/演员不在群中，则不会显示消息。
- * time    = 框架 标题将在关闭前显示
- * delay   = 框架，标题在打开之前将保持不可见
- * windowskin =  位于 /img/system/ 中的新窗口皮肤的文件名
- *               不包括此内容以使用普通窗口皮肤。
+ * target  = the ID of an event (0 for current event) OR
+ *           x|y screen coordinates OR
+ *           negatives for followers (-1 being leader, -2 for second, etc.)
+ *           OR... you can use a1, a2, a3, etc. to specify certain actor.
+ *           If follower/actor is not in party, message won't display.
+ * time    = frames the caption will be displayed before it closes
+ * delay   = frames the caption will remain invisible before opening
+ * windowskin = filename of new windowskin located in /img/system/
+ *              do not include this to use normal windowskin.
  *
- * 例子:
- * <c:4,160,0>     // 事件 4 上的消息 160 帧
- * <c:-1,60,10>    // 10帧后，播放器上显示60帧的消息
- * <c:-3,80,20>    // 20帧后，角色3上的消息为80帧
- * <c:a7,60,0>     // 如果角色是关注者，则在角色 7 上发送 60 帧的消息
- * <c:0,100,0>     // 100帧的当前事件消息
- * <c:100|100,80,5>  // 5帧后，屏幕x100 y100 for 80 fr的消息
- * <c:0|0,90,0,Window2>  // 屏幕 x0 y0 的消息 90 帧使用
- *                       // /img/system/Window2.png 窗口皮肤文件。
+ * EXAMPLES:
+ * <c:4,160,0>     // Message on event 4 for 160 frames
+ * <c:-1,60,10>    // After 10 frames, message on player for 60 frames
+ * <c:-3,80,20>    // After 20 frames, message on party member 3 for 80 frames
+ * <c:a7,60,0>     // Message on actor 7 for 60 frames if actor is a follower
+ * <c:0,100,0>     // Message on current event for 100 frames
+ * <c:100|100,80,5>  // After 5 frames, message at screen x100 y100 for 80 fr
+ * <c:0|0,90,0,Window2>  // message at screen x0 y0 for 90 frames using
+ *                       // /img/system/Window2.png windowskin file.
  *
- * 显示短信框设置的位置底部，中间和顶部将
- * 更改窗口在目标上方的显示位置。
+ * Show Text message box settings for position bottom, middle and top will
+ * change where the window displays over the target.
  *
- * 请注意，当播放器打开菜单时，即使是创建的消息
- * 延迟将被删除。
- *
- * ----------------------------------------------------------------------------
- *   脚本调用
- * ----------------------------------------------------------------------------
- *
- *   Galv.Mpup.clear();          // 删除屏幕上的所有消息弹出窗口
+ * Note that when the player opens the menu, even messages that were created
+ * with a delay will be removed.
  *
  * ----------------------------------------------------------------------------
- *   敌人和演员的笔记标签
+ *   SCRIPT CALL
  * ----------------------------------------------------------------------------
- *    <msgY:x>      // x 是垂直移动的像素量
- *                  // 战斗中的定时消息。省略此标记将使用
- *                  // 默认位置加尔夫为默认战斗设置。
+ *
+ *   Galv.Mpup.clear();          // Remove all message popups on screen
+ *
+ * ----------------------------------------------------------------------------
+ *   Note tag for ENEMIES and ACTORS
+ * ----------------------------------------------------------------------------
+ *    <msgY:x>      // x being the amount of pixels to move vertically for
+ *                  // timed messages in BATTLE. Leaving this tag out will use
+ *                  // default position Galv set up for default battle.
  */
 
 //-----------------------------------------------------------------------------

@@ -11,7 +11,6 @@ Yanfly.Status = Yanfly.Status || {};
 
 //=============================================================================
  /*:
-
  * @plugindesc v1.01a 增强状态中的详细目录
  * @author Yanfly Engine Plugins
  *
@@ -19,19 +18,20 @@ Yanfly.Status = Yanfly.Status || {};
  * @default
  *
  * @param Command Order
- * @desc 这是命令菜单显示的顺序。使用空格分隔各个命令。
+ * @desc This is the order in which the command menu will appear. Use
+ * a space to separate the individual commands.
  * @default General Parameters Elements States Attributes Custom Cancel
  *
  * @param Command Window Width
- * @desc 这是命令窗口的宽度。
+ * @desc This is the window width for the Command Window.
  * @default 240
  *
  * @param Command Window Rows
- * @desc 这是命令窗口的行数。
+ * @desc This is the number of rows for the Command Window.
  * @default 4
  *
  * @param Command Alignment
- * @desc 这是命令窗口的文本对齐方式。
+ * @desc This is the text alignment for the Command Window.
  * left     center     right
  * @default center
  *
@@ -39,67 +39,69 @@ Yanfly.Status = Yanfly.Status || {};
  * @default
  *
  * @param General Command
- * @desc 这是“General”命令的显示方式。
+ * @desc This is how the command for 'General' will appear.
  * @default General
  *
  * @param Parameters Text
- * @desc 这是“Parameters”一词的显示方式。
+ * @desc This is how the word 'Parameters' will appear.
  * @default Parameters
  *
  * @param Experience Text
- * @desc 这是“Experience”一词的显示方式。
+ * @desc This is how the word 'Experience' will appear.
  * @default Experience
  *
  * @param Total Format
- * @desc 这是总经验一词的显示方式。
+ * @desc This is the word total experience.
  * @default Total %1 for Next %2
  *
  * @param EXP Gauge Color 1
- * @desc 这是在状态窗口中显示的EXP Gauge Color 1的皮肤颜色。
+ * @desc The skin color used in EXP Gauge Color 1 shown in the
+ * status window.
  * @default 30
  *
  * @param EXP Gauge Color 2
- * @desc 这是在状态窗口中显示的EXP Gauge Color 2的皮肤颜色。
+ * @desc The skin color used in EXP Gauge Color 2 shown in the
+ * status window.
  * @default 31
  *
  * @param ---Parameters---
  * @default
  *
  * @param Parameters Command
- * @desc 这是“Parameters”命令的显示方式。
+ * @desc This is how the command for 'Parameters' will appear.
  * @default Parameters
  *
  * @param Graph Text
- * @desc 这是“Parameter Graph”一词的显示方式。
+ * @desc This is how the words for 'Parameter Graph' appear.
  * @default Parameter Graph
  *
  * @param ATK Color
- * @desc 这是ATK的计量条颜色。
+ * @desc This is the gauge color for ATK.
  * #Color1 #Color2
  * @default #ed1c24 #f26c4f
  *
  * @param DEF Color
- * @desc 这是DEF的计量条颜色。
+ * @desc This is the gauge color for DEF.
  * #Color1 #Color2
  * @default #f7941d #fdc689
  *
  * @param MAT Color
- * @desc 这是MAT的计量条颜色。
+ * @desc This is the gauge color for MAT.
  * #Color1 #Color2
  * @default #605ca8 #bd8cbf
  *
  * @param MDF Color
- * @desc 这是MDF的计量条颜色。
+ * @desc This is the gauge color for MDF.
  * #Color1 #Color2
  * @default #448ccb #a6caf4
  *
  * @param AGI Color
- * @desc 这是AGI的计量条颜色。
+ * @desc This is the gauge color for AGI.
  * #Color1 #Color2
  * @default #39b54a #82ca9c
  *
  * @param LUK Color
- * @desc 这是LUK的计量条颜色。
+ * @desc This is the gauge color for LUK.
  * #Color1 #Color2
  * @default #fff568 #fffac3
  *
@@ -107,221 +109,221 @@ Yanfly.Status = Yanfly.Status || {};
  * @default
  *
  * @param Above 300%
- * @desc 这是超过300%的速率文本颜色。
+ * @desc This is the text color for rates over 300%.
  * @default 10
  *
  * @param 200% to 300%
- * @desc 这是超过200%的速率文本颜色。
+ * @desc This is the text color for rates over 200%.
  * @default 20
  *
  * @param 150% to 200%
- * @desc 这是超过150%的速率文本颜色。
+ * @desc This is the text color for rates over 150%.
  * @default 14
  *
  * @param 120% to 150%
- * @desc 这是超过120%的速率文本颜色。
+ * @desc This is the text color for rates over 120%.
  * @default 6
  *
  * @param 100% to 120%
- * @desc 这是超过100%的速率文本颜色。
+ * @desc This is the text color for rates over 100%.
  * @default 0
  *
  * @param 80% to 100%
- * @desc 这是超过80%的速率文本颜色。
+ * @desc This is the text color for rates over 80%.
  * @default 24
  *
  * @param 50% to 80%
- * @desc 这是超过50%的速率文本颜色。
+ * @desc This is the text color for rates over 50%.
  * @default 29
  *
  * @param 1% to 50%
- * @desc 这是超过1%的速率文本颜色。
+ * @desc This is the text color for rates over 1%.
  * @default 23
  *
  * @param Exactly 0%
- * @desc 这是精确为0%的速率文本颜色。
+ * @desc This is the text color for rates exactly 0%.
  * @default 31
  *
  * @param Below 0%
- * @desc 这是低于0%的速率文本颜色。
+ * @desc This is the text color for rates below 0%.
  * @default 27
  *
  * @param ---Elements---
  * @default
  *
  * @param Elements Command
- * @desc 这是“Elements”命令的显示方式。
+ * @desc This is how the command for 'Elements' will appear.
  * @default Elements
  *
  * @param Elements Decimal
- * @desc 显示速率时的小数位数。
+ * @desc How many decimal places to display for rates.
  * @default 2
  *
  * @param Element Column 1
- * @desc 这些是在第一列绘制的元素ID。
-* 用空格分隔这些元素ID。
+ * @desc These are the element ID's drawn in column 1.
+ * Separate these element ID's with a space.
  * @default 1
  *
  * @param Element Column 2
- * @desc 这些是在第二列绘制的元素ID。
-* 用空格分隔这些元素ID。
+ * @desc These are the element ID's drawn in column 2.
+ * Separate these element ID's with a space.
  * @default 2 3 4 5 6 7 8 9
  *
  * @param Element Column 3
- * @desc 这些是在第三列绘制的元素ID。
-* 用空格分隔这些元素ID。
+ * @desc These are the element ID's drawn in column 3.
+ * Separate these element ID's with a space.
  * @default
  *
  * @param Element Column 4
- * @desc 这些是在第四列绘制的元素ID。
-* 用空格分隔这些元素ID。
+ * @desc These are the element ID's drawn in column 4.
+ * Separate these element ID's with a space.
  * @default
  *
  * @param ---State---
  * @default
  *
  * @param States Command
- * @desc 这是“States”命令的显示方式。
+ * @desc This is how the command for 'States' will appear.
  * @default States
  *
  * @param States Decimal
- * @desc 显示速率时的小数位数。
+ * @desc How many decimal places to display for rates.
  * @default 2
  *
  * @param States Column 1
- * @desc 这些是在第一列绘制的状态ID。
-* 用空格分隔这些状态ID。
+ * @desc These are the state ID's drawn in column 1.
+ * Separate these state ID's with a space.
  * @default 1 4 5 6
  *
  * @param States Column 2
- * @desc 这些是在第二列绘制的状态ID。
-* 用空格分隔这些状态ID。
+ * @desc These are the state ID's drawn in column 2.
+ * Separate these state ID's with a space.
  * @default 7 8 9 10
  *
  * @param States Column 3
- * @desc 这些是在第三列绘制的状态ID。
-* 用空格分隔这些状态ID。
+ * @desc These are the state ID's drawn in column 3.
+ * Separate these state ID's with a space.
  * @default
  *
  * @param States Column 4
- * @desc 这些是在第四列绘制的状态ID。
-* 用空格分隔这些状态ID。
+ * @desc These are the state ID's drawn in column 4.
+ * Separate these state ID's with a space.
  * @default
  *
  * @param ---Attributes---
  * @default
  *
  * @param Attributes Command
- * @desc 这是“Attributes”命令的显示方式。
+ * @desc This is how the command for 'Attributes' will appear.
  * @default Attributes
  *
  * @param Attribute Font Size
- * @desc 用于显示属性的字体大小。
+ * @desc The font size used to display attributes.
  * Default: 28
  * @default 20
  *
  * @param Attribute Decimal
- * @desc 显示速率时的小数位数。
+ * @desc How many decimal places to display for rates.
  * @default 0
  *
  * @param Attributes Column 1
- * @desc 这些是在第一列绘制的属性。
-* 用空格分隔这些属性。
+ * @desc These are the attributes drawn in column 1.
+ * Separate these attributes with a space.
  * @default exr hit eva cri cev mev mrf cnt
  *
  * @param Attributes Column 2
- * @desc 这些是在第二列绘制的属性。
-* 用空格分隔这些属性。
+ * @desc These are the attributes drawn in column 2.
+ * Separate these attributes with a space.
  * @default mcr tcr pdr mdr fdr grd rec pha
  *
  * @param Attributes Column 3
- * @desc 这些是在第三列绘制的属性。
-* 用空格分隔这些属性。
+ * @desc These are the attributes drawn in column 3.
+ * Separate these attributes with a space.
  * @default hrg mrg trg tgr
  *
  * @param Attributes Column 4
- * @desc 这些是在第四列绘制的属性。
-* 用空格分隔这些属性。
+ * @desc These are the attributes drawn in column 4.
+ * Separate these attributes with a space.
  * @default
  *
  * @param hit Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Hit Rate
  *
  * @param eva Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Evasion Rate
  *
  * @param cri Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Critical Hit Rate
  *
  * @param cev Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Critical Evasion Rate
  *
  * @param mev Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Magic Evasion Rate
  *
  * @param mrf Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Magic Reflect Rate
  *
  * @param cnt Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Counter Rate
  *
  * @param hrg Name
- * @desc T该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default HP Regen Rate
  *
  * @param mrg Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default MP Regen Rate
  *
  * @param trg Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default TP Regen Rate
  *
  * @param tgr Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Aggro Rate
  *
  * @param grd Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Guard Effect
  *
  * @param rec Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Recovery Effect
  *
  * @param pha Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Pharmacology Effect
-  *
+ *
  * @param mcr Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default MP Cost Rate
  *
  * @param tcr Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default TP Charge Rate
  *
  * @param pdr Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Physical Damage Rate
  *
  * @param mdr Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Magical Damage Rate
  *
  * @param fdr Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Floor Damage Rate
  *
  * @param exr Name
- * @desc 该属性使用的文本名称。
+ * @desc The text name used for this attribute.
  * @default Experience Rate
  *
  * @help
@@ -329,55 +331,66 @@ Yanfly.Status = Yanfly.Status || {};
  * Introduction
  * ============================================================================
  *
- * 该插件将替换状态菜单，提供全新的布局，包括显示更多关于角色的信息功能。您可以通过“命令顺序”参数更改命令在游戏中的显示顺序。
- * *
- * 要添加更多命令，请在插件管理器中将扩展插件插入到此插件下。然后，它将在您放置“Custom”字符串的地方或您放置扩展插件关键词的其他位置自动显示。
- * *
+ * This plugin replaces the Status menu with a whole new layout. Including the
+ * function to display more information regarding the actor. You can change the
+ * order commands appear in game with the Command Order parameter.
+ *
+ * To add more commands, insert extension plugins under this plugin in the
+ * Plugin Manager. Then, it will appear automatically in the Command Order
+ * where you placed the 'Custom' string or elsewhere if you've placed the
+ * extension plugin's keyword elsewhere.
+ *
  * ============================================================================
  * Instructions
  * ============================================================================
  *
- * 您可以通过更改“命令顺序”参数来添加或删除命令。以下是您可以使用的命令列表：
-  *
+ * You can add and remove commands from the Command Window by changing the
+ * 'Command Order' parameter. Here is a list of commands you may use:
+ *
  *    General
- *    - 显示角色当前的状态和经验值。
-- *
+ *    - Displays the current current stats and EXP for the actor.
+ *
  *    Parameters
- *    - 显示角色相对于其他状态的参数条。
-- *
+ *    - Displays a parameter gauge of the actor relative to other stats.
+ *
  *    Elements
- *    - 显示列出的元素及其元素率。
-- *
+ *    - Displays the listed elements and their elemental rates.
+ *
  *    States
- *    - 显示列出的状态及其状态附加率。
-- *
+ *    - Displays the listed states and their status infliction rates.
+ *
  *    Attributes
- *    - 显示列出的属性及其比率。
-- *
+ *    - Displays the listed attributes and their rates.
+ *
  *    Custom
- * - 如果有任何自定义的状态窗口项目要显示，它们将出现在这里。
-  -  *
+ *    - If you have any custom status window items to display, they will
+ *    appear here.
+ *
  *    Cancel
- *    - 添加一个取消命令，用于退出状态菜单。
-- *
+ *    - Adds a cancel command for leaving the Status Menu.
+ *
  * ============================================================================
- * 向元素和属性添加图标
+ * Adding Icons to Elements and Attributes
  * ============================================================================
  *
- * 您可以通过使用文本代码为元素和属性使用图标。
+ * You can use icons for elements and attributes by using text codes.
  *
- * 在 RPG Maker MV 编辑器的数据库中，类型标签下，为元素命名，如：
-  *
+ * In the RPG Maker MV editor's database, types tab, for the elements, name
+ * them as such:
+ *
  * \i[64]Fire
  *
- * 这将使您能够为该元素指定图标。您还可以使用任何可用的文本代码更改文本颜色等。
- * *
- * 对于属性也是一样，您只需要在该插件的参数中修改它。如果您希望为“HP再生率”显示图标，请命名为：
- * *
+ * This will enable you to give the element an icon. You can also change the
+ * text color and such using any of the available text codes.
+ *
+ * The same is applied for Attributes except you modify it within this plugin's
+ * parameters. If you wish to display 'HP Regen Rate' with an icon, name it:
+ *
  * \i[72]HP Regen Rate
  *
- * 图标将与其他任何文本代码修改一起绘制在这些属性上。
- * *
+ * The icons will be drawn for the said attributes in addition to any other
+ * text code modifications used.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -389,7 +402,7 @@ Yanfly.Status = Yanfly.Status || {};
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -719,7 +732,7 @@ Window_StatusInfo.prototype.drawGeneralParam = function() {
 		this.changeTextColor(this.normalColor());
 		text = Yanfly.Util.toGroup(this._actor.level);
 		//this.drawText(text, dx, rect.y, dw, 'right');//级别
-	    this.drawText($gameVariables.value(6), dx, rect.y, dw, 'right');//级别
+        this.drawText($gameVariables.value(6), dx, rect.y, dw, 'right');//级别
 
  rect.y = this.lineHeight() * 3;//行距
  this.drawDarkRect(rect.x, rect.y, rect.width, rect.height);//画框

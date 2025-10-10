@@ -28,7 +28,7 @@ Galv.FISH = Galv.FISH || {};        // Galv's stuff
 
 //-----------------------------------------------------------------------------
 /*:
- * @plugindesc (v.1.6) 钓鱼迷你游戏，在自己的场景中运行。适合高级用户。
+ * @plugindesc (v.1.6) Fishing mini game that runs in it's own scene. For advanced users.
  * 
  * @author Galv - galvs-scripts.com
  *
@@ -37,80 +37,80 @@ Galv.FISH = Galv.FISH || {};        // Galv's stuff
  * @default
  *
  * @param Surface Y
- * @desc 表面图形的y位置。（表面图形高度为170px）
+ * @desc The y position of the surface graphic. (surface graphic is 170px high)
  * @default 185
  * 
  * @param Fisher Info
- * @desc 渔夫的位置
+ * @desc The position of the fisher
  * x,y
  * @default 730,150
  * 
  * @param Fisher Rod XY Offset
- * @desc 钓竿相对于渔夫的偏移位置
+ * @desc The offset position for rod based on fisher
  * x,y
  * @default -8,-25
  * 
  * @param Default Rod Graphic
- * @desc 钓竿图像名称，位于/img/fishing/文件夹
+ * @desc Image name located in /img/fishing/ for fishing rod over the fisher
  * @default rod
  * @require 1
  * @dir img/system/
  * @type file
  * 
  * @param Default Bait Graphic
- * @desc 水中的鱼饵图像名称，位于/img/fishing/文件夹
+ * @desc Image name located in /img/fishing/ for bait in the water
  * @default bait
  * @require 1
  * @dir img/system/
  * @type file
  * 
  * @param Equip Slot Graphic
- * @desc 显示鱼饵和钓竿图标的槽图像
+ * @desc The slot image for where bait and rods icons are displayed
  * @default equipslot
  * @require 1
  * @dir img/system/
  * @type file
  *
  * @param Rod Equip XY
- * @desc 钓竿装备槽的位置
+ * @desc The position for the rod equip slot
  * x,y
  * @default 40,40
  *
  * @param Bait Equip XY
- * @desc 钓竿装备槽的位置
+ * @desc The position for the rod equip slot
  * x,y
  * @default 100,40
  *
  * @param No Rod Text
- * @desc 如果没有装备钓竿时，显示的文字
+ * @desc Text displayed where equipped rod icon is when no rod equipped
  * @default Rod
  *
  * @param No Bait Text
- * @desc 如果没有装备鱼饵时，显示的文字
+ * @desc Text displayed where equipped bait icon is when no bait equipped
  * @default Bait
  *
  * @param No RodBait Text Size
- * @desc 上述“无钓竿”和“无鱼饵”文字的大小
+ * @desc The size of the above No Rod and No Bait text.
  * @default 14
  *
  * @param Cast Power Graphic
- * @desc 投竿力的精灵图图像名称，位于/img/fishing/文件夹
+ * @desc Image name located in /img/fishing/ for cast power spritesheet graphic
  * @default castpower
  * @require 1
  * @dir img/system/
  * @type file
  *
  * @param Cast Power Frames
- * @desc 投竿力图像的帧数
+ * @desc Number of frames in cast power graphic
  * @default 11
  *
  * @param Cast Pow XY
- * @desc 投竿力图像的位置
+ * @desc The position for the cast power graphic
  * x,y
  * @default 410,200
  *
  * @param Splash Graphic
- * @desc 水花图像名称，位于/img/fishing/文件夹
+ * @desc Image name located in /img/fishing/ for the splash graphic
  * @default splash
  * @require 1
  * @dir img/system/
@@ -121,45 +121,45 @@ Galv.FISH = Galv.FISH || {};        // Galv's stuff
  * @default
  *
  * @param Default Music
- * @desc 钓鱼场景中的背景音乐
+ * @desc Music played when in fishing scene
  * name,volume,pitch
  * @default Field1,80,100
  *
  * @param Rod Equip SE
- * @desc 装备钓竿时的音效
+ * @desc Sound effect when equipping a rod
  * name,volume,pitch
  * @default Equip1,80,100
  *
  * @param Bait Equip SE
- * @desc 装备鱼饵时的音效
+ * @desc Sound effect when equipping bait
  * name,volume,pitch
  * @default Equip1,80,100
  *
  * @param Cast SE
- * @desc 投竿时的音效
+ * @desc Sound effect when casting rod
  * name,volume,pitch
  * @default Wind4,80,120
  *
  * @param Reel SE
- * @desc 收线时重复播放的音效
+ * @desc Sound effect that repeats when reeling line in
  * name,volume,pitch
  * @default 
  *
  * @param Splash SE
- * @desc 鱼饵落入水中的音效
+ * @desc Sound effect when bait lands in water
  * name,volume,pitch
  * @default Water1,80,140
  *
  * @param Hooked Anim
- * @desc 鱼被钩住时播放的动画ID
+ * @desc The animation Id played on a fish when hooked
  * @default 1
  *
  * @param Break Anim
- * @desc 鱼线断裂时播放的动画ID
+ * @desc The animation Id played on a fish when the line breaks
  * @default 1
  *
  * @param Player Catch Anim
- * @desc 捕获鱼时玩家的默认动画ID
+ * @desc The default animation Id played on player when a fish is caught
  * @default 0
  *
  * @param --- MENU ---
@@ -167,49 +167,49 @@ Galv.FISH = Galv.FISH || {};        // Galv's stuff
  * @default
  *
  * @param Menu Pos
- * @desc 菜单的位置
+ * @desc Position of the menu.
  * x,y,width
  * @default 288,200,240
  *
  * @param Cast Text
- * @desc 投竿的菜单文本
+ * @desc Menu text for casting the line
  * @default Cast Line
  *
  * @param Equip Rod Text
- * @desc 装备不同钓竿的菜单文本
+ * @desc Menu text for equipping different rods
  * @default Equip Rod
  *
  * @param Equip Bait Text
- * @desc 装备不同鱼饵的菜单文本
+ * @desc Menu text for equipping different bait
  * @default Equip Bait
  *
  * @param Leave Text
- * @desc 离开钓鱼场景的菜单文本
+ * @desc Menu text for leaving the fishing scene
  * @default Stop Fishing
  *
  * @param Catch Window
- * @desc 捕获信息窗口的位置和大小
+ * @desc Position and size of the catch info window.
  * x,y,width,height
  * @default 200,160,420,180
  *
  * @param Caught Text
- * @desc 如果没有自定义文本，这段文本后跟物品名称
+ * @desc If no custom text, this text will be followed by the item name
  * @default You caught a
  *
  * @param Equip Window Width
- * @desc 装备钓竿/鱼饵窗口的宽度
+ * @desc Width of the equip rod/bait window
  * @default 72
  *
  * @param Equip Window Cols
- * @desc 每行显示的鱼饵/钓竿物品图标数量
+ * @desc Number of bait/rod item icons in a row
  * @default 1
  *
  * @param Length Text
- * @desc 你想将“长度”称为什么
+ * @desc The name of what you want 'length' to be called
  * @default Length
  *
  * @param Weight Text
- * @desc 你想将“重量”称为什么
+ * @desc The name of what you want 'weight' to be called
  * @default Weight
  *
  * @param -- RECORDS --
@@ -217,43 +217,43 @@ Galv.FISH = Galv.FISH || {};        // Galv's stuff
  * @default
  *
  * @param Record Title
- * @desc 记录场景顶部的标题
+ * @desc The title at the top of the records scene
  * @default FISH STATS
  *
  * @param Record Types
- * @desc 捕获的鱼种类数量旁边的文本
+ * @desc Text next to info of how many fish types caught
  * @default Fish Types
  *
  * @param Record Total
- * @desc 捕获的总鱼数旁边的文本
+ * @desc Text next to how many fish have been caught total
  * @default Total Caught
  *
  * @param Record Fish
- * @desc 捕获的最大鱼旁边的文本
+ * @desc Text next to the largest fish caught
  * @default Record Fish
  *
  * @param Record Fish Number
- * @desc 选定的捕获鱼种类数量旁边的文本
+ * @desc Text next to the number of selected fish caught
  * @default Number Caught
  *
  * @param Record Fish Length
- * @desc 选定的捕获鱼种类的记录长度旁边的文本
+ * @desc Text next to the record length of selected fish caught
  * @default Record Length
  *
  * @param Record Fish Weight
- * @desc 选定的捕获鱼种类的记录重量旁边的文本
+ * @desc Text next to the record weight of selected fish caught
  * @default Record Weight
  *
  * @param Record Scene Padding
- * @desc 记录场景的边距
+ * @desc Padding surround the record scene.
  * @default 0
  *
  * @param Record Fish Y
- * @desc 记录场景中显示的鱼的y位置
+ * @desc The Y position of the fish displayed in record scene
  * @default 150
  *
  * @param Record Fish Scale
- * @desc 记录场景中鱼精灵的大小（1是100%）
+ * @desc The size of the fish sprite in record scene (1 is 100%)
  * @default 1
  *
  * @param --- FISH ---
@@ -262,7 +262,6 @@ Galv.FISH = Galv.FISH || {};        // Galv's stuff
  *
  * @param Fish 1
  * @desc img,speed,pull,move,lvl|lvl,x,item,bait|bait|bait,range|range,stats,length|length,weight|weight,ctxt,cevent,anim
- * (图像、速度、拉力、移动、等级|等级、x、物品、鱼饵|鱼饵|鱼饵、范围|范围、状态、长度|长度、重量|重量、上下文、事件、动画)
  * @default Name,5,0,1,2|8,-1,23,1|2|3,30|2,true,140|310,23|52,,0,0
  *
  * @param Fish 2
@@ -1102,7 +1101,7 @@ Scene_Fishing.prototype.createWindows = function() {
 	this._commandWindow.setHandler('rod',   this.commandRod.bind(this));
 	this._commandWindow.setHandler('bait',   this.commandBait.bind(this));
 	this._commandWindow.setHandler('leave',   this.commandLeave.bind(this));
-	
+
 	// equip window
 	var wy = Galv.FISH.menu.y;
 	var ww = Galv.FISH.eWinWidth;
@@ -1130,11 +1129,11 @@ Scene_Fishing.prototype.createWindows = function() {
 	
 	// create windows
 	this.addChild(this._displayWindow); // added as child so as not to be overwritten
-	this.addWindow(this._helpWindow);
+    this.addWindow(this._helpWindow);
 	this.addWindow(this._equipWindow);	
 	this.addWindow(this._commandWindow);
 	this.addWindow(this._caughtWindow);
-
+	
 };
 
 Scene_Fishing.prototype.createCastPow = function() {
@@ -1372,7 +1371,7 @@ Scene_Fishing.prototype.updateReeling = function() {
 	
 	var fishX = 0;
 	var fishY = 0;
-	
+
 	if (f._moveType == 0) {
 		fishX = this._reelX;
 		fishY = this._reelY + 1;
@@ -1387,7 +1386,7 @@ Scene_Fishing.prototype.updateReeling = function() {
 	} else if (fishX < 0) {
 		if (Galv.FISH.bait.x > Galv.FISH.pond.x) Galv.FISH.bait.x += fishX;
 	}
-	
+
 	if (fishY > 0) {
 		if (Galv.FISH.bait.y < Galv.FISH.pond._floor) Galv.FISH.bait.y += fishY;
 	} else if (fishY < 0) {
@@ -1551,7 +1550,7 @@ Spriteset_Fishing.prototype.createBackground = function() {
 	this._undLayer = new Sprite();
 	this._undLayer.bitmap = ImageManager.loadFishGraphic($gameSystem.fishing.hole.under);
 	this._undLayer.z = -99;
-	//this._undLayer.x=100;
+    //this._undLayer.x=100;
 	this._sprites.addChild(this._undLayer);
 	
 	// UNDERWATER OVERLAY
@@ -1978,9 +1977,9 @@ Sprite_FishEquipIcon.prototype.changeBitmap = function() {
 	}
 
 	var pw = Window_Base._iconWidth;
-	var ph = Window_Base._iconHeight;
+    var ph = Window_Base._iconHeight;
 	var sx = this._iconIndex % 16 * pw;
-	var sy = Math.floor(this._iconIndex / 16) * ph;
+    var sy = Math.floor(this._iconIndex / 16) * ph;
 	
 	if (this._iconIndex) {
 		if (this._doneIndex !== this._iconIndex) {
@@ -2416,7 +2415,7 @@ Window_FishCaught.prototype.doCatch = function(fishId) {
 	this.changeTextColor(this.systemColor());
 	this.drawText(Galv.FISH.txtLength, 0, this.lineHeight() + 20, this.contents.width);  // Length
 	this.drawText(Galv.FISH.txtWeight, 0, this.lineHeight() * 2 + 20, this.contents.width);  // Weight
-	this.resetTextColor();
+    this.resetTextColor();
 	
 	// Calc Length/weight
 	var rate = Math.random();
@@ -2424,10 +2423,10 @@ Window_FishCaught.prototype.doCatch = function(fishId) {
 	length = +length.toFixed(2);
 	var weight = this.randScale(data.weight[0],data.weight[1],rate);
 	weight = +weight.toFixed(2);
-	
+
 	// Record stuff
 	Galv.FISH.addRecords(fishId,length,weight);
-	
+
 	// Draw length/weight
 	this.drawText(length, 0, this.lineHeight() + 20, this.contents.width / 2, 'right');  // Length
 	this.drawText(weight, 0, this.lineHeight() * 2 + 20, this.contents.width / 2, 'right');  // Weight
@@ -2562,8 +2561,8 @@ Game_Fish.prototype.moveToLevel = function() {
 	var yCheck = this._moveType == 0 ? this._startY : Galv.FISH.pond._surfaceY;  // move back to original Y position if move type is 0 (for sinking chest for example)
 
 	this.dir = 0;
-	this.vDir = 0;
-	if (this.y <= yCheck + 10) {
+    this.vDir = 0;
+    if (this.y <= yCheck + 10) {
 		this.y += 1;
 	} else if (this.y >= Galv.FISH.pond._floor + 10) {
 		this.y -= 1;
@@ -2641,7 +2640,7 @@ Game_Fish.prototype.updateIdle = function() {
 	} else {
 		this.determineAction();
 	}
-	this._moveTimer -= 1;
+    this._moveTimer -= 1;
 };
 
 Game_Fish.prototype.updateHunt = function() {

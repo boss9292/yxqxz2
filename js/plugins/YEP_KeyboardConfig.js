@@ -11,152 +11,154 @@ Yanfly.KeyConfig = Yanfly.KeyConfig || {};
 
 //=============================================================================
  /*:
- * @plugindesc v1.01 允许玩家调整键盘的按键配置。
+ * @plugindesc v1.01 Allows players to adjust their button configuration
+ * for keyboards.
  * @author Yanfly Engine Plugins
  *
  * @param ---General---
  * @default
  *
  * @param Command Name
- * @desc 这是在主菜单中出现的选项名称。
+ * @desc This is the option name that appears in the main menu.
  * @default Keyboard Config
-    *
+ *
  * @param Button Events
- * @desc 需要 YEP_ButtonCommonEvents。这是您可以绑定到按键的公共事件列表。请用空格分隔。
+ * @desc Requires YEP_ButtonCommonEvents. This is a list of common
+ * events you can bind to key presses. Separate with a space.
  * @default 1 2 3
  *
  * @param ---Help Text---
  * @default
  *
  * @param Key Help
- * @desc 这是将显示的按键帮助信息。
+ * @desc This is the help message that will display for keys.
  * @default Change the configuration of this key?
  *
  * @param Default Layout
- * @desc 这是切换到默认布局的文本。
+ * @desc This is the text for switching to the default layout.
  * @default Default Keyboard Layout
-    *
+ *
  * @param Default Help
- * @desc 这是将为按键显示的帮助信息。
+ * @desc This is the help message that will display for keys.
  * @default Reverts your keyboard setting to the default setup.
  *
  * @param WASD Layout
- * @desc 这是切换到WASD布局的文本。
+ * @desc This is the text for switching to the WASD layout.
  * @default WASD Movement Layout
  *
  * @param WASD Help
- * @desc 这是将为WASD显示的帮助信息。
+ * @desc This is the help message that will display for WASD.
  * @default Changes your keyboard to WASD movement.
  *
  * @param Finish Config
- * @desc 这是完成键盘配置的文本。
+ * @desc This is the text for finishing with keyboard configuration.
  * @default Finish Configuration
  *
  * @param Finish Help
- * @desc 这是将显示用于完成的帮助信息。
+ * @desc This is the help message that will display for Finish.
  * @default Are you done configuring your keyboard?
  *
  * @param Assigned Color
- * @desc 这是分配给键的背景颜色。
+ * @desc This is the background color of a key that's assigned.
  * @default 21
  *
  * @param Action Color
- * @desc 这是分配给操作的文本颜色。
+ * @desc This is the text color of an assigned action.
  * @default 4
  *
  * @param Clear Text
- * @desc 这是清除操作将出现在配置文本中。
+ * @desc This is the Clear action will appear for the config text.
  * @default Clear
  *
  * @param ---Key Names---
  * @default
  *
  * @param OK Key
- * @desc 这是确认操作将出现在按键上。
+ * @desc This is the OK action will appear on a key.
  * @default OK
  *
  * @param OK Text
- * @desc 这是确认操作将出现在配置文本中。
+ * @desc This is the OK action will appear for the config text.
  * @default OK / Talk
  *
  * @param Escape Key
- * @desc 这是逃脱操作将出现在某个键上。
+ * @desc This is the Escape action will appear on a key.
  * @default X
  *
  * @param Escape Text
- * @desc 这是逃脱操作将在配置文本中出现。
+ * @desc This is the Escape action will appear for the config text.
  * @default Cancel / Menu
  *
  * @param Cancel Key
- * @desc 这是取消操作将在一个键上出现。
+ * @desc This is the Cancel action will appear on a key.
  * @default Cancel
  *
  * @param Cancel Text
- * @desc 这是取消操作将出现在配置文本中。
+ * @desc This is the Cancel action will appear for the config text.
  * @default Cancel
  *
  * @param Menu Key
- * @desc 这是菜单操作将出现在一个按键上。
+ * @desc This is the Menu action will appear on a key.
  * @default Menu
  *
  * @param Menu Text
- * @desc 这是菜单操作将出现在配置文本上。
+ * @desc This is the Menu action will appear for the config text.
  * @default Menu
  *
  * @param Shift Key
- * @desc 这是Shift操作将出现在一个键上。
+ * @desc This is the Shift action will appear on a key.
  * @default Dash
  *
  * @param Shift Text
- * @desc 这是Shift操作将出现在配置文本中。
+ * @desc This is the Shift action will appear for the config text.
  * @default Dash
  *
  * @param PageUp Key
- * @desc 这是PageUp操作将出现在一个按键上。
+ * @desc This is the PageUp action will appear on a key.
  * @default PgUp
  *
  * @param PageUp Text
- * @desc 这是PageUp操作将出现在配置文本中。
+ * @desc This is the PageUp action will appear for the config text.
  * @default Page Up
  *
  * @param PageDown Key
- * @desc 这是PageUp操作将出现在一个按键上。
+ * @desc This is the PageUp action will appear on a key.
  * @default PgDn
  *
  * @param PageDown Text
- * @desc 这是PageUp操作将出现在配置文本中。
+ * @desc This is the PageUp action will appear for the config text.
  * @default Page Down
  *
  * @param Left Key
- * @desc 这是左键操作将出现在按键上。
+ * @desc This is the Left action will appear on a key.
  * @default ◄
  *
  * @param Left Text
- * @desc 这是左键操作将出现在配置文本中。
+ * @desc This is the Left action will appear for the config text.
  * @default Move ◄ Left
  *
  * @param Up Key
- * @desc 这是上键操作将出现在一个按键上。
+ * @desc This is the Up action will appear on a key.
  * @default ▲
  *
  * @param Up Text
- * @desc 这是上键操作将出现在配置文本中。
+ * @desc This is the Up action will appear for the config text.
  * @default Move ▲ Up
  *
  * @param Right Key
- * @desc 这是右键操作将出现在一个键上。
+ * @desc This is the Right action will appear on a key.
  * @default ►
  *
  * @param Right Text
- * @desc 这是右键操作将出现在配置文本中。
+ * @desc This is the Right action will appear for the config text.
  * @default Move ► Right
  *
  * @param Down Key
- * @desc 这是向下操作将出现在一个键上。
+ * @desc This is the Down action will appear on a key.
  * @default ▼
  *
  * @param Down Text
- * @desc 这是向下操作将出现在配置文本中。
+ * @desc This is the Down action will appear for the config text.
  * @default Move ▼ Down
  *
  * @help
@@ -164,29 +166,47 @@ Yanfly.KeyConfig = Yanfly.KeyConfig || {};
  * Introduction
  * ============================================================================
  *
- * 该插件允许玩家通过游戏中的选项菜单更改键盘配置，前提是他们使用的是电脑而非移动设备。选择“键盘配置”选项将把玩家引导到另一个屏幕，在那里他们可以为键盘上的每个允许的键分配操作。
-    *
- * 采取了一些措施以防止玩家将自己困在配置屏幕中。这些措施包括回车键和方向键无法更改。几乎所有其他的键都可以根据玩家的喜好进行更改。
-    *
- * 注意：如果您正在使用按钮公共事件，请将此插件放置在插件参数列表中的按钮公共事件下方。
-    *
+ * This plugin allows players to change their keyboard configuration from the
+ * in-game Options menu provided that they're using a computer to play the
+ * game and not from a mobile device. The "Keyboard Config" option will send
+ * the player to a different screen where they can assign actions to each of
+ * the allowed keys on the keyboard.
+ *
+ * Certain measures are made to prevent the player from locking himself or
+ * herself in the configuration screen. These measures are that the Enter keys
+ * and arrow keys cannot be changed. Almost every other key is capable of being
+ * changed to something of the player's liking.
+ *
+ * Note: If you are using Button Common Events, place this plugin beneath
+ * Button Common Events in the plugin parameter list.
+ *
  * ============================================================================
  * Button Common Event - Comment Tags
  * ============================================================================
  *
- * 如果您正在使用按钮公共事件，您可以通过评论标签将某些公共事件绑定到键盘。要创建评论标签，请在您的公共事件中使用评论事件，并插入以下内容以实现所需效果：
-    *
+ * If you're using Button Common Events, you can make certain Common Events
+ * able to be bound to the keyboard using Comment Tags. To make a Comment Tag,
+ * use a Comment Event inside of your Common Event, and insert the following to
+ * achieve the desired effect:
+ *
  * Comment Tag:
  *
  *   <Config Key: text>
- * 如果此公共事件绑定到键盘键，则此文本将显示在键盘上。如果未使用此文本，则显示的文本将是公共事件的名称。
-   *
+ *   This is the text displayed on the keyboard if this common event is bound
+ *   to a keyboard key. If this text isn't used, then the text displayed will
+ *   be the common event's name.
+ *
  *   <Config Text: text>
- * 这是在选择要绑定的键盘键时显示的文本。此文本将在选择列表中显示。如果未使用此文本，则显示的文本将是公共事件的名称。
-   *
+ *   This is the text displayed when selecting a key to bind for the keyboard
+ *   key. This is the text displayed in the selection list. If this text isn't
+ *   used, then the text displayed will be the common event's name.
+ *
  *   <Config Required>
- * 这使得公共事件必须先绑定到键盘上，玩家才能退出配置菜单。为了使其正常工作，还需要为此公共事件绑定一个按钮公共事件。
-   *
+ *   This makes the common event required to be bound on the keyboard before
+ *   the player can exit the configuration menu. In order for this to work
+ *   properly, there needs to be a Button Common Event bound for this common
+ *   event as well.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -199,7 +219,7 @@ Yanfly.KeyConfig = Yanfly.KeyConfig || {};
  * Version 1.00:
  * - Finished Plugin!
  */
-  //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables

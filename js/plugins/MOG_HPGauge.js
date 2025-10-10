@@ -3,87 +3,87 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.2) 显示目标的HP计量器。
+ * @plugindesc (v1.2) Apresenta um medidor de HP do alvo.
  * @author Moghunter
  *
  * @param Gauge For Actors
- * @desc 显示盟友的HP。
+ * @desc Apresentar o HP nos aliados .
  * @default true
  *
  * @param Gauge For Enemies
- * @desc 显示敌人的HP。
+ * @desc Apresentar o HP nos inimigos. 
  * @default true 
  *
  * @param Show HP On Selection
- * @desc 显示目标选择的HP。
+ * @desc Apresentar o HP na seleção do alvo. 
  * @default true
  * 
  * @param Fade Duration
- * @desc 定义激活淡入的时间。
+ * @desc Definição do tempo para ativar o fade.
  * @default 90
  *
  * @param Slide Animation
- * @desc 启用滑动动画。
+ * @desc Ativar animação de deslize.
  * @default true
  *  
  * @param Show HP Number Actor
- * @desc 显示演员的HP数值。
+ * @desc Apresentar o número de HP para o ator. 
  * @default false
  *
  * @param Show HP Number Enemy
- * @desc 显示敌人的HP数值。
+ * @desc Apresentar o número de HP para o inimigo. 
  * @default true
  *
  * @param Required to Kill
- * @desc 需要击败敌人才能显示HP。
+ * @desc Requer derrotar o inimigo para mostrar o HP. 
  * @default false
  * 
  * @param Actor Layout X-Axis
- * @desc 布局的X轴位置。
+ * @desc Posição X-Axis do layout.
  * @default 0
  *
  * @param Actor Layout Y-Axis
- * @desc 布局的Y轴位置。
+ * @desc Posição Y-Axis do layout.
  * @default 0
  *
  * @param Actor Meter X-Axis
- * @desc 计量器的X轴位置。
+ * @desc Posição X-Axis do medidor.
  * @default 0
  *
  * @param Actor Meter Y-Axis
- * @desc 计量器的Y轴位置.
+ * @desc Posição Y-Axis do medidor.
  * @default 3 
  *
  * @param Actor HP Number X-Axis
- * @desc HP数字的X轴位置。
+ * @desc Posição X-Axis do numero de HP.
  * @default -25
  *
  * @param Actor HP Number Y-Axis
- * @desc HP数字的Y轴位置。
+ * @desc Posição Y-Axis do numero de HP.
  * @default -22
  * 
  * @param Enemy Layout X-Axis
- * @desc 布局的X轴位置。
+ * @desc Posição X-Axis do layout.
  * @default 0
  *
  * @param Enemy Layout Y-Axis
- * @desc 布局的Y轴位置。
+ * @desc Posição Y-Axis do layout.
  * @default 0
  *
  * @param Enemy Meter X-Axis
- * @desc 计量器的X轴位置。
+ * @desc Posição X-Axis do medidor.
  * @default 8
  *
  * @param Enemy Meter Y-Axis
- * @desc 计量器的Y轴位置.
+ * @desc Posição Y-Axis do medidor.
  * @default 10
  *
  * @param Enemy HP Number X-Axis
- * @desc HP数字的X轴位置。
+ * @desc Posição X-Axis do numero de HP.
  * @default -25
  *
  * @param Enemy HP Number Y-Axis
- * @desc HP数字的Y轴位置。
+ * @desc Posição Y-Axis do numero de HP.
  * @default -19
  *  
  * @help  
@@ -92,8 +92,8 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 显示目标的HP计量器。
- * 需要使用文件。 (img/system/)
+ * Apresenta um medidor de HP do alvo.
+ * Serão necessários os arquivos. (img/system/)
  *
  * HPGaugeActor_A.png
  * HPGaugeActor_B.png
@@ -105,16 +105,16 @@
  * =============================================================================
  * NOTETAGS
  * =============================================================================
- * 要隐藏敌人的HP，请在备注框中使用以下标签。
+ * Para ocultar o HP do inimigo use a seguinte Tag na caixa de notas
  *
  * Hide HP
  *
  * -----------------------------------------------------------------------------
- * 要调整计量器的位置，请使用下面的标签。
+ * Para ajustar a posição do medidor use a Tag abaixo.
  *
  * Hp Gauge Offset: X:Y
  *
- * 示例：
+ * Exemplo
  *
  * Hp Gauge Offset: 130:40
  *
@@ -405,7 +405,7 @@ HPGaugeSprite.prototype.initialize = function(sprite,type) {
 	this._data = [0,0,0,0,0];
 	this.loadBitmaps();
 };
-
+   
 //==============================
 // * Battler
 //==============================

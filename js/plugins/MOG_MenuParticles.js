@@ -2,36 +2,36 @@
 // MOG_MenuParticles.js
 //=============================================================================
 /*:
- * @plugindesc (v1.1) 在菜单场景中添加粒子。
+ * @plugindesc (v1.1) Adiciona partículas nas cenas menu.
  * @author Moghunter
  *
  * @param Number of Particles
- * @desc 定义粒子数量。
+ * @desc Definição do numero de partículas. 
  * @default 15
  *
  * @param Disable Scenes
- * @desc 定义哪些场景将禁用此效果。
-* Scene_Name1, Scene_Name2, Scene_Name3 ...
+ * @desc Definição das cenas que terão o efeito desativado.
+ * Scene_Name1 , Scene_Name2 , Scene_Name3 ...
  * @default Scene_Test1,Scene_Test2,Scene_Test3
  *
  * @param Unique Particles
- * @desc 每个场景将有不同的粒子图像。
+ * @desc Cada cena terá uma imagem de partícula diferente. 
  * @default false
  *
  * @param X-Axis Speed
- * @desc 定义水平滑动速度。
+ * @desc Definição da velocidade de deslize na horizontal. 
  * @default 0
  *
  * @param Y-Axis Speed
- * @desc 定义垂直滑动速度。
+ * @desc Definição da velocidade de deslize na vertical. 
  * @default -1
  *
  * @param Rotation Speed
- * @desc 定义旋转速度。
+ * @desc Definição da velocidade da rotação. 
  * @default 1
-    *
+ *
  * @param Blend Mode
- * @desc 定义混合模式（Blend）。
+ * @desc Definição do modo Blend. 
  * @default 1
  *
  * @help
@@ -40,13 +40,15 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在菜单场景中添加粒子。
-* 可以为每个场景激活不同的粒子，或者在特定场景中禁用粒子。
+ * Adiciona partículas nas cenas menu
+ * É possivel ativar uma partícula diferente para cada cena ou desativar a 
+ * partícula em cenas especificas.
  * =============================================================================
- * 粒子的图像应放在 /img/menus/ 文件夹中。
+ * As imagens das patículas deverão ficar na paste /img/menus/
  * =============================================================================
- * 如果启用了“唯一粒子”选项，每个粒子应遵循此命名规则。
- * *
+ * No caso da opção Unique Particles estiver ativada cada partícula deverá 
+ * seguir essa nomeação.
+ *
  * SCENE_NAME + _par.png
  *
  * Exemplo.
@@ -60,7 +62,7 @@
  * ============================================================================= 
  * (v1.1) - Correção da função UNIQUE PARTICLES.
  *
-  */
+ */
 
 //=============================================================================
 // ** PLUGIN PARAMETERS

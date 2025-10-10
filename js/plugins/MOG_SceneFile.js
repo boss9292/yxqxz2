@@ -3,75 +3,75 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.0) 修改保存和加载文件的场景。
+ * @plugindesc (v1.0) Modifica a cena de salvar e carregar arquivos.
  * @author Moghunter
  *
  * @param Font Size
- * @desc 定义字体大小。
+ * @desc Definição do tamanho da fonte.
  * @default 22
  *
  * @param Text Color
- * @desc 定义文本颜色。
+ * @desc Definição da cor do texto.
  * @default 21
  *
  * @param Word Playtime
- * @desc 定义单词“Playtime”。
+ * @desc Definição da palavra Playtime.
  * @default Playtime
  *
  * @param Word Location
- * @desc 定义单词“Localização”。
+ * @desc Definição da palavra Localização.
  * @default Location
  *
  * @param Display Gold
- * @desc 显示金额。
+ * @desc Apresentar dinheiro.
  * @default true
  *
  * @param Actor X-Axis
- * @desc 定义角色图片的X轴。
+ * @desc Definição X-axis da imagem do personagem.
  * @default 100
  *
  * @param Actor Y-Axis
- * @desc 定义角色图片的Y轴。
+ * @desc Definição Y-axis da imagem do personagem.
  * @default 0
  *
  * @param Help X-Axis
- * @desc 定义帮助窗口的X轴。
+ * @desc Definição X-axis da janela de ajuda.
  * @default 0
  *
  * @param Help Y-Axis
- * @desc 定义帮助窗口的Y轴。
+ * @desc Definição Y-axis da janela de ajuda.
  * @default 30
  *
  * @param Parameter X-Axis
- * @desc 定义参数的X轴。
+ * @desc Definição X-axis dos parâmetros.
  * @default 0
  *  
  * @param Parameter Y-Axis
- * @desc 定义参数的Y轴。
+ * @desc Definição Y-axis dos parâmetros.
  * @default 300
  *  
  * @param Parameter Space
- * @desc 定义参数之间的间距。
+ * @desc Definição do espaço entre os parâmetros.
  * @default 28
  * 
  * @param Parback X-Axis
- * @desc 定义参数背景图片的X轴。
+ * @desc Definição X-Axis do imagem de fundo dos parâmetros.
  * @default 0
  * 
  * @param Parback Y-Axis
- * @desc 定义参数背景图片的Y轴。
+ * @desc Definição Y-Axis do imagem de fundo dos parâmetros.
  * @default 320
  * 
  * @param Cursor X-Axis
- * @desc 定义光标的X轴。
+ * @desc Definição X-Axis do cursor.
  * @default 342
  * 
  * @param Cursor Y-Axis
- * @desc 定义光标的Y轴。
+ * @desc Definição Y-Axis do cursor.
  * @default 0
  * 
  * @param Cursor File Space
- * @desc 定义保存之间的间距。
+ * @desc Definição do espaço entre os saves.
  * @default 159
  *
  * @help  
@@ -85,17 +85,17 @@
  * =============================================================================
  * UTILIZAÇÃO
  * =============================================================================
- * 系统的图片应保存在文件夹中。
+ * As imagens do sistema deverão ser gravados na pasta.
  *
  * /img/menus/file/
  *
  * =============================================================================
  *
- * 图片应保存在文件夹中。
+ * E as pictures na pasta.
  *
  * /img/pictures/
  *
- * 请按以下方式命名文件。
+ * Nomeie os arquivos da seguinte forma.
  *
  * Actor_ ID.png
  *
@@ -106,9 +106,9 @@
  * Actor_3.png 
  * Actor_4.png
  *...
-  *
-  *
-  */
+ *
+ *
+ */
 
 //=============================================================================
 // ** PLUGIN PARAMETERS

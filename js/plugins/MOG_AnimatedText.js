@@ -3,15 +3,15 @@
 //=============================================================================
 
 /*:
- * @plugindesc 【MOG系列】动态漂浮文字|MOG_AnimatedText.js
- * @author Moghunter （Drill_up翻译）
+ * @plugindesc (v1.3) Apresenta multiplos textos animados.
+ * @author Moghunter
  *
- * @param 偏移-漂浮文字 X
- * @desc 以执行插件指令的点为基准，x轴方向平移，单位像素。（可为负数）（该设置将偏移所有的）
+ * @param Letter Space X-Axis
+ * @desc X-Axis espaço entre as letras.
  * @default 0
  *
- * @param 偏移-漂浮文字 Y
- * @desc 以执行插件指令的点为基准，y轴方向平移，单位像素。（可为负数）（该设置将偏移所有的）
+ * @param Letter Space Y-Axis
+ * @desc Y-Axis espaço entre as letras.
  * @default 0
  * 
  * @help  
@@ -20,51 +20,61 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在画面上显示一段动态的漂浮文字。（战斗中，地图中都可以使用。）
- * 漂浮文字是贴在玩家的镜头上面的，而不是地图上。
+ * Apresenta multiplos textos animados na tela.
  *
- * -----------------------------------------------------------------------------
- * ----激活条件
- * 出现一段漂浮文字，需要使用下面的插件指令：（注意，冒号左右都有空格）
+ * =============================================================================
+ * PLUGIN COMMAND 
+ * =============================================================================
+ * Para ativar o texto use o comando abaixo.
  *
- * 插件指令：infotext : A1 : A2 : A3 : A4 : A5 : A6 : A7 : A8 : A9 : A10
+ * infotext : ID : MODE : X : Y : FONTSIZE : DURATION : SPEED : COLOR : ALIGN : TEXT
  *
- * 参数A1： id编号
- *          如果指令执行了重复的id编号，那么前一个效果的立刻消失。
- * 参数A2： 显示模式
- *          0 - 淡入淡出，1 - 缩放， 2 - 翻转
- *          3 - 上下出现，4 - 震动， 5 - 剧烈缩放 
- *          6 - 波浪缩放，7 - 旋涡， 8 - 摇晃，    9 - 随机
- * 参数A3： 漂浮文字 X坐标
- *          x轴方向平移，单位像素。0表示贴在最左边。
- * 参数A4： 漂浮文字 Y坐标
- *          y轴方向平移，单位像素。0表示贴在最上面。
- * 参数A5： 字体大小
- * 参数A6： 持续时间
- *          文字出现后的持续时间。90表示90帧后文字消失。（1秒60帧）
- * 参数A7： 出现速度
- *          0表示文字全部直接显示，10表示文字每10帧出现一个。
- *          （值越高，出现速度越慢）
- * 参数A8： 字体颜色
- *          填入字体颜色对应的数字，0表示白色。
- * 参数A9： 排布方式
- *          0 - 横向排布，1 - 纵向排布
- * 参数A10：输出的文本
+ * ID - É a ID do texto
+ * MODE - Tipo de animação.
+ *     0 - Fade 
+ *     1 - Zoom
+ *     2 - Flip
+ *     3 - Reverse
+ *     4 - Shake
+ *     5 - Strong Zoom
+ *     6 - Wave
+ *     7 - Spiral
+ *     8 - Swing
+ *     9 - Random 
+ * X - Posição X-Axis do Texto.
+ * Y - Posição Y-Axis do Texto.
+ * FONTSIZE - Tamanho da fonte.
+ * DURATION - Duração da animação.
+ * SPEED - Velocidade ativação de uma letra entre outra.
+ * COLOR - Definição da cor do texto.
+ *       - 0..32
+ * ALIGN - Tipo de alinhamento
+ *     0 - Horizontal
+ *     1 - Vertical
+ * TEXT - Texto apresentdo
  *
- * 注意：横向排布中，因为中文字符占两个字符宽度，所以中文之间要加空格，
- * 不然会挤在一起。（纵向排布不需要加。）
+ * EG
+ *  
+ * infotext : 1 : 4 : 200 : 200 : 20 : 120 : 10 : 0 : 0 : Level UP!
  *
- * 示例：
- * 插件指令：infotext : 1 : 4 : 200 : 200 : 20 : 120 : 10 : 0 : 0 : 升 级 !
- * 插件指令：infotext : 9 : 6 : 350 : 150 : 30 : 160 : 10 : 0 : 0 : World
+ * ----------------------------------------------------------------------------
+ * Para apagar o texto use o comando abaixo.
+ * 
+ * clearinfotext : ID
  *
- * -----------------------------------------------------------------------------
- * ----可选设定
- * 如果某个正在漂浮的文字需要立即消失，可以使用下面指令：
+ * EG
  *
- * 插件指令：clearinfotext : A1
- *
- * 参数A1是对应的漂浮文字的编号。 
+ * clearinfotext : 1
+ *  
+ * =============================================================================
+ * HISTÓRICO
+ * =============================================================================
+ * (v1.3) - Adição do alinhamento na vertical. 
+ *        - Adição de mudar a cor do texto.
+ *        - Adição de novas animações.
+ * (v1.2) - Reset automático dos dados após mudar de mapa, sem a necessidade
+ *          de usar o plugin command ( clearinfotext ).
+ * (v1.1) - Correção do crash quando é usado o efeito Clear.
  */
 
 //=============================================================================
@@ -75,8 +85,8 @@
 　　var Moghunter = Moghunter || {}; 
 
   　Moghunter.parameters = PluginManager.parameters('MOG_AnimatedText');
-    Moghunter.infoText_LetterSpaceX = Number(Moghunter.parameters['偏移-漂浮文字 X'] || 0);
-	Moghunter.infoText_LetterSpaceY = Number(Moghunter.parameters['偏移-漂浮文字 Y'] || 0);
+    Moghunter.infoText_LetterSpaceX = Number(Moghunter.parameters['Letter Space X-Axis'] || 0);
+	Moghunter.infoText_LetterSpaceY = Number(Moghunter.parameters['Letter Space Y-Axis'] || 0);
 	
 //=============================================================================
 // ** Game_Interpreter

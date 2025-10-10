@@ -12,528 +12,335 @@ Yanfly.IDA.version = 1.06;
 
 //=============================================================================
  /*:
- * @plugindesc v1.06 (Requires YEP_ItemCore.js) 授予在物品菜单中将物品分解为其他物品的选项。
-
+ * @plugindesc v1.06 (Requires YEP_ItemCore.js) Grants the option to
+ * break down items in the item menu into other items.
  * @author Yanfly Engine Plugins
  *
- 
  * @param ---General---
-
  * @default
  *
- 
  * @param Disassemble Command
-
  * @parent ---General---
-
- * @desc 用于拆解物品的命令文本。
-
+ * @desc The command text used for disassembling items.
  * %1 - Item Name
-
  * @default Disassemble %1
  *
- 
  * @param Disassemble List
-
  * @parent ---General---
-
- * @desc 列出拆解物品的文本。
-
+ * @desc The text used to list the disassemble items.
  * @default Disassemble Items
  *
- 
  * @param Item Quantity 1
-
  * @parent ---General---
-
- * @desc 这就是物品数量在物品清单中如何呈现的方式。
-
+ * @desc This is how item quantity is drawn in the list of items.
  * %1 - Quantity     %2 - Item Name
-
  * @default ×%1 %2
  *
- 
  * @param Item Quantity 2
-
  * @parent ---General---
-
- * @desc 这就是物品数量在物品清单中如何绘制的方式。
-
+ * @desc This is how item quantity is drawn in the list of items.
  * %1 - Quantity1   %2 - Quantity2     %3 - Item Name
-
  * @default ×%1-×%2 %3
  *
- 
  * @param Rate Font Size
-
  * @type number
-
  * @min 1
-
- * @desc 这是用于成功率的文本字体大小。
-
+ * @desc This is the text's font size used for the success rate.
  * Default: 28
-
  * @default 20
  *
- 
  * @param ---Disassemble Sound---
-
  * @default
  *
- 
  * @param Disassemble Sound
-
  * @parent ---Disassemble Sound---
-
  * @type file
-
  * @dir audio/se/
-
  * @require 1
-
- * @desc 这是默认的分解声音文件名。
-  这是区分大小写的。不要包含文件扩展名。
-
+ * @desc This is the default disassemble sound filename.
+ * This is case-sensitive. Do not include file extension.
  * @default Break
  *
- 
  * @param Disassemble Volume
-
  * @parent ---Disassemble Sound---
-
- * @desc 这是默认的分解声音量。
-
+ * @desc This is the default disassemble sound volume.
  * @default 100
  *
- 
  * @param Disassemble Pitch
-
  * @parent ---Disassemble Sound---
-
- * @desc 这是默认的分解声音高。
-
+ * @desc This is the default disassemble sound pitch.
  * @default 150
  *
- 
  * @param Disassemble Pan
-
  * @parent ---Disassemble Sound---
-
- * @desc 这是默认的分解声音声道。
-
+ * @desc This is the default disassemble sound pan.
  * @default 0
  *
- 
  * @param ---Result Sound---
-
  * @default
  *
- 
  * @param Result Sound
-
  * @parent ---Result Sound---
-
  * @type file
-
  * @dir audio/se/
-
  * @require 1
-
- * @desc 这是默认的结果声音文件名。
-  这是大小写敏感的。请勿包含文件扩展名。
-
+ * @desc This is the default result sound filename.
+ * This is case-sensitive. Do not include file extension.
  * @default Item1
  *
- 
  * @param Result Volume
-
  * @parent ---Result Sound---
-
- * @desc 这是默认的结果声音音量。
-
+ * @desc This is the default result sound volume.
  * @default 100
  *
- 
  * @param Result Pitch
-
  * @parent ---Result Sound---
-
- * @desc 这是默认的结果声音音高。
-
+ * @desc This is the default result sound pitch.
  * @default 100
  *
- 
  * @param Result Pan
-
  * @parent ---Result Sound---
-
- * @desc 这是默认的结果声音平移。
-
+ * @desc This is the default result sound pan.
  * @default 0
  *
- 
  * @param ---Empty Sound---
-
  * @default
  *
- 
  * @param Empty Sound
-
  * @parent ---Empty Sound---
-
  * @type file
-
  * @dir audio/se/
-
  * @require 1
-
- * @desc 这是无可恢复结果的声音文件名。
-  这是区分大小写的。不要包含文件扩展名。
-
+ * @desc This is the no salvage results sound filename.
+ * This is case-sensitive. Do not include file extension.
  * @default Buzzer2
  *
- 
  * @param Empty Volume
-
  * @parent ---Empty Sound---
-
- * @desc 这是无可恢复结果的声音音量。
-
+ * @desc This is the no salvage results sound volume.
  * @default 100
  *
- 
  * @param Empty Pitch
-
  * @parent ---Empty Sound---
-
- * @desc 这是无可恢复结果的声音音高。
-
+ * @desc This is the no salvage results sound pitch.
  * @default 100
  *
- 
  * @param Empty Pan
-
  * @parent ---Empty Sound---
-
- * @desc 这是无可恢复结果的声音平移。
-
+ * @desc This is the no salvage results sound pan.
  * @default 0
  *
- 
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
- 
- * 此插件需要 YEP_ItemCore。
-  确保此插件在插件列表中位于 YEP_ItemCore 之下。
-
- * *
-
- * 有时，某些物品对玩家来说已经没有用处。
-  在这种情况下，为什么不给玩家提供一个选择，将这些物品分解成一些更有用的东西呢？
-  使用这个插件，玩家可以分解和拆解物品、武器和盔甲，得到其他有用的物品。
-  使用不同类型的拆解器，玩家还可以获得不同类型的物品。
-
- * *
-
+ * This plugin requires YEP_ItemCore.
+ * Make sure this plugin is located under YEP_ItemCore in the plugin list.
+ *
+ * Sometimes, there are items that are simply not useful to the player anymore.
+ * In that case, why not give players the option to break down the item into
+ * something a little bit more useful? Using this plugin, players can break
+ * down and disassemble items, weapons, and armors into something else. Using
+ * different types of disassemblers, the player can get different types of
+ * items back, too.
+ *
  * ============================================================================
-
  * Notetags
-
  * ============================================================================
  *
- 
- * 通过以下注释标签，可以使物品可以被拆解：
+ * Making items be disassemble-able can be done with these notetags:
  *
- 
  * Item, Weapon, and Armor Notetags:
-
  * 
-
- * <Disassemble Pool>
-
- * item
-
- * item
-
- * </Disassemble Pool>
-
- * 这是使用任何拆解工具时将给予的物品池。
-  在注释标签设置中，将“item”替换为下面“物品池格式”列表中的语法之一。
-
- *  *
-
- * <Disassemble Pool: type>
-
- * item
-
- * item
-
- * </Disassemble Pool: type>
-
- * 这是专门为拆解器类型制作的物品池。
-  只有当拆解器的类型与此物品池的类型匹配时，池中列出的物品才会掉落。
-  在注释标签设置中，将“item”替换为下面“物品池格式”列表中的语法之一。
-
- *  *
-
- * --- Item Pool Format ---
-   *
-
- * item x
-
- * weapon x
-
- * armor x
-
- * name
-
- * - 1.这将物品、武器或护甲ID x 添加到拆解池中。如果您计划使用物品的名称，并且数据库中有多个对象具有相同名称，则优先考虑物品、武器，然后是护甲，顺序依此类推。然后，优先选择具有最高ID的条目。
-     *
-
- * item x: y%
-
- * weapon x: y%
-
- * armor x: y%
-
- * name: y%
-
- * - 如果您希望在拆解时获得物品的概率而不是100%的概率，可以使用此格式。对于该物品，拆解时将有y%的概率获得该物品。
-     *
-
- * x2 item y
-
- * x3 weapon y
-
- * x4 armor y
-
- * x5 name
-
- * - 在拆解时，物品可以产出数量。您可以通过此设置来设置拆解时给出的物品数量。
-     *
-
- * x2-3 item y
-
- * x3-5 weapon y
-
- * x5-8 armor y
-
- * x8-10 name
-
- * - 如果您希望数量是随机的，您可以使用这种拆解格式来设置物品的数量，范围从最小数量到最大数量。
-     *
-
- * x2 item y: z%
-
- * x3 weapon y: z%
-
- * x4 armor y: z%
-
- * x5 name: z%
-
- * - - 要使一个物品的产量大于1，并且具有随机成功率，可以使用上述格式来设置物品行。
-       *
-
- * x2-3 item y: z%
-
- * x3-5 weapon y: z%
-
- * x5-8 armor y: z%
-
- * x8-10 name: z%
-
- * - 要在拆解过程中给物品随机数量，并且具有随机成功率来获取这些物品，可以使用上述物品行格式。
-     *
-
- * ---
-   *
-
- * *NOTE: When turning an item into a Disassembler, it will become a
-
- * non-Independent item.
-   *
-
- * <Disassembler>
-
- * - This item can be used to disassemble all types of items. This will fall
-
- * under the 'All' category.
-   *
-
- * <Disassembler: +x%>
-
- * <Disassembler: -x%>
-
- * - This item can be used to disassemble all types of items with a +/- x%
-
- * success rate than normal. This will fall under the 'All' category.
-   *
-
- * <Disassembler: type>
-
- * - This item can be used to disassemble item categories for 'All' and
-
- * 'type' where 'type' is the disassemble pool type. Insert multiples of this
-
- * notetag if you want this item to be able to disassemble more pool types.
-   *
-
- * <Disassembler: type +x%>
-
- * <Disassembler: type -x%>
-
- * - 该物品可用于拆解“全部”和“类型”类别的物品，其中“类型”是拆解池类型。与正常情况相比，这具有+/%或-%的成功率变化。如果希望该物品能够拆解更多的池类型，请插入多个此标记。
-     *
-
- * <Disassemble Sound Name: filename>
-
- * <Disassemble Sound Volume: x>
-
- * <Disassemble Sound Pitch: x>
-
- * <Disassemble Sound Pan: +x> or <Disassemble Sound Pan: -x>
-
- * - 当此物品被拆解时，将播放此音效。文件名是区分大小写的，请勿包含文件扩展名。
-     *
-
+ *   <Disassemble Pool>
+ *    item
+ *    item
+ *   </Disassemble Pool>
+ *   This is the pool of items that will be given when using any disassemblers.
+ *   Replace the 'item' in the notetag setup with one of the syntax in the
+ *   notetag Item Pool Format list below.
+ *
+ *   <Disassemble Pool: type>
+ *    item
+ *    item
+ *   </Disassemble Pool: type>
+ *   This is the pool of items made specifically for the disassembler type.
+ *   The items listed in this pool will only drop if the disassembler's type
+ *   matches this pool's type. Replace the 'item' in the notetag setup with
+ *   one of the syntax in the notetag Item Pool Format list below.
+ *
+ *   --- Item Pool Format ---
+ *
+ *   item x
+ *   weapon x
+ *   armor x
+ *   name
+ *   - This adds item, weapon, or armor ID x to the disassemble pool. If you
+ *   plan on using the item's name and multiple objects in the database have
+ *   the same name, priority will be given to items, weapons, then armors in
+ *   that order. Then, priority is then given to the entry with the highest ID.
+ *
+ *   item x: y%
+ *   weapon x: y%
+ *   armor x: y%
+ *   name: y%
+ *   - If you wish for a chance of getting an item when disassembling instead
+ *   of a 100% chance of getting it, you can use this format. For the item,
+ *   there will be a y% chance of getting the item when disassembling.
+ *
+ *   x2 item y
+ *   x3 weapon y
+ *   x4 armor y
+ *   x5 name
+ *   - When disassembling, items can yield quantities. You can set the amount
+ *   of an item given when disassembling using this setup.
+ *
+ *   x2-3 item y
+ *   x3-5 weapon y
+ *   x5-8 armor y
+ *   x8-10 name
+ *   - If you wish for there to be random quantity amounts, you can use this
+ *   disassembling format to set the amount of quantity given of an item from
+ *   a minimum amount to a maximum amount.
+ *
+ *   x2 item y: z%
+ *   x3 weapon y: z%
+ *   x4 armor y: z%
+ *   x5 name: z%
+ *   - To make an item yield a larger quantity than 1 with a random success
+ *   rate of doing it, use the above format for the item line.
+ *
+ *   x2-3 item y: z%
+ *   x3-5 weapon y: z%
+ *   x5-8 armor y: z%
+ *   x8-10 name: z%
+ *   - To give a random amount of item quantities while having a random success
+ *   rate of acquiring them item during a disassembling process, use the above
+ *   item line format.
+ *
+ *   ---
+ *
+ *   *NOTE: When turning an item into a Disassembler, it will become a
+ *   non-Independent item.
+ *
+ *   <Disassembler>
+ *   - This item can be used to disassemble all types of items. This will fall
+ *   under the 'All' category.
+ *
+ *   <Disassembler: +x%>
+ *   <Disassembler: -x%>
+ *   - This item can be used to disassemble all types of items with a +/- x%
+ *   success rate than normal. This will fall under the 'All' category.
+ *
+ *   <Disassembler: type>
+ *   - This item can be used to disassemble item categories for 'All' and
+ *   'type' where 'type' is the disassemble pool type. Insert multiples of this
+ *   notetag if you want this item to be able to disassemble more pool types.
+ *
+ *   <Disassembler: type +x%>
+ *   <Disassembler: type -x%>
+ *   - This item can be used to disassemble item categories for 'All' and
+ *   'type' where 'type' is the disassemble pool type. This has a success rate
+ *   change of +/-% than normal. Insert multiples of this notetag if you want
+ *   this item to be able to disassemble more pool types.
+ *
+ *   <Disassemble Sound Name: filename>
+ *   <Disassemble Sound Volume: x>
+ *   <Disassemble Sound Pitch: x>
+ *   <Disassemble Sound Pan: +x> or <Disassemble Sound Pan: -x>
+ *   - When this item is disassembled, it will play this sound effect. The
+ *   filename is case sensitive. Do not include the filename extension.
+ *
  * ============================================================================
-
  * Lunatic Mode - Custom Disassembled Effect
-
  * ============================================================================
  *
- 
- * 对于有JavaScript经验的用户，您可以使用以下备注标签，在物品拆解时触发自定义效果：
-  *
-
+ * For those with JavaScript experience, you can have custom effects occur when
+ * an item is disassembled using the following notetag:
+ *
  * Item, Weapon, and Armor Notetags:
  *
- 
- * <Custom Disassembled Effect>
-
- * if (targetItem.name === 'Great Sword') {
-
- * results.push($dataItems[1]);
-
- * } else if (effectItem.name === 'Salvage Kit') {
-
- * results.push($dataItems[2]);
-
- * }
-
- * </Custom Disassembled Effect>
-
- * - “results”变量是一个数组，包含所有已收集的物品。变量“targetItem”指的是正在被拆解的物品，而“effectItem”指的是拆解目标物品的物品。这个过程会在任何自定义拆解效果之前发生。
-    注：这要求物品在拆解时必须有可获得的物品，否则该物品无法进行拆解。
-  -  *
-
+ *   <Custom Disassembled Effect>
+ *    if (targetItem.name === 'Great Sword') {
+ *      results.push($dataItems[1]);
+ *    } else if (effectItem.name === 'Salvage Kit') {
+ *      results.push($dataItems[2]);
+ *    }
+ *   </Custom Disassembled Effect>
+ *   - The 'results' variable is an array that contains all of the items that
+ *   have been collected. The variable 'targetItem' refers to the item being
+ *   disassembled and 'effectItem' refers to the item disassembling the target
+ *   item. This will occur before any custom disassembler effects.
+ *   *NOTE: This requires that item to have items to gain when disassembling to
+ *   begin with or else the item cannot be disassembled.
+ *
  * ============================================================================
-
  * Lunatic Mode - Custom Disassembler Effect
-
  * ============================================================================
  *
- 
- * 对于有JavaScript经验的人，您可以使用以下标签在物品被用来拆解时触发自定义效果：
-  *
-
+ * For those with JavaScript experience, you can have custom effects occur when
+ * an item is used to disassemble using the following notetag:
+ *
  * Item, Weapon, and Armor Notetags:
  *
- 
- * <Custom Disassembler Effect>
-
- * if (targetItem.name === 'Great Sword') {
-
- * results.push($dataItems[1]);
-
- * } else if (effectItem.name === 'Salvage Kit') {
-
- * results.push($dataItems[2]);
-
- * }
-
- * </Custom Disassembler Effect>
-
- * - 'results' 变量是一个数组，包含了所有已收集的物品。'targetItem' 变量指的是正在被拆解的物品，'effectItem' 变量指的是用来拆解目标物品的物品。此操作将在任何自定义拆解效果之后发生。
-    注意：该物品必须具有拆解器类型。
-  -  *
-
+ *   <Custom Disassembler Effect>
+ *    if (targetItem.name === 'Great Sword') {
+ *      results.push($dataItems[1]);
+ *    } else if (effectItem.name === 'Salvage Kit') {
+ *      results.push($dataItems[2]);
+ *    }
+ *   </Custom Disassembler Effect>
+ *   - The 'results' variable is an array that contains all of the items that
+ *   have been collected. The variable 'targetItem' refers to the item being
+ *   disassembled and 'effectItem' refers to the item disassembling the target
+ *   item. This will occur after any custom disassembled effects.
+ *   *NOTE: This item is required to have a disassembler type.
+ *
  * ============================================================================
-
  * Plugin Commands
-
  * ============================================================================
  *
- 
- * 您可以使用以下插件命令来更改与物品拆解相关的游戏方面：
-  *
-
+ * You can use the following plugin commands to alter Item Disassemble related
+ * aspects of your game:
+ *
  * Plugin Command:
  *
- 
- * ShowItemDisassemble
-
- * - 如果物品允许拆解，则在物品菜单中显示拆解命令。
-     *
-
- * HideItemDisassemble
-
- * - 无论如何，都会隐藏物品菜单中的拆解命令。
-   *
-
+ *   ShowItemDisassemble
+ *   - Shows the Disassemble command in the item menu if the item permits
+ *   disassembling.
+ *
+ *   HideItemDisassemble
+ *   - Hides the Disassemble command in the item menu regardless.
+ *
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.06:
-
  * - Bypass the isDevToolsOpen() error when bad code is inserted into a script
-
  * call or custom Lunatic Mode code segment due to updating to MV 1.6.1.
  *
- 
  * Version 1.05:
-
  * - Updated for RPG Maker MV version 1.5.0.
-   *
-
+ *
  * Version 1.04:
-
  * - Lunatic Mode fail safes added.
-   *
-
+ *
  * Version 1.03:
-
  * - Fixed a bug that caused NaN values to appear for the displayed rates.
-   *
-
+ *
  * Version 1.02:
-
  * - Fixed a typo within the code. Please update Item Core, Item Disassemble,
-
  * Attachable Augments, and More Currencies if you are using those plugins.
  *
- 
  * Version 1.01:
-
  * - Fixed a bug that didn't update the info window properly.
-   *
-
+ *
  * Version 1.00:
-
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_ItemCore) {
 
@@ -586,7 +393,7 @@ DataManager.isDatabaseLoaded = function() {
     this.processIDANotetags1($dataArmors);
     Yanfly._loaded_YEP_X_ItemDisassemble = true;
   }
-
+  
   return true;
 };
 
@@ -639,7 +446,7 @@ DataManager.processIDANotetags1 = function(group) {
     var evalType = 'none';
     obj.customDisassembledEval = '';
     obj.customDisassemblerEval = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<DISASSEMBLE POOL>/i)) {

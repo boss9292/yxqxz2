@@ -3,26 +3,26 @@
 //=============================================================================
 
 /*:
- * @plugindesc 显示敌人的详细状态。
+ * @plugindesc Displays detailed statuses of enemies.
  * @author Yoji Ojima
  *
  * @param Unknown Data
- * @desc 未知敌人的索引名称
+ * @desc The index name for an unknown enemy.
  * @default ??????
  *
  * @help
  *
- * 插件命令:
- *   EnemyBook open         # 打开敌人图鉴屏幕。
- *   EnemyBook add 3        # 将敌人#3添加到敌人图鉴中。
- *   EnemyBook remove 4     # 从敌人图鉴中移除敌人#4。
- *   EnemyBook complete     # 完成敌人图鉴，获得全部敌人数据
- *   EnemyBook clear        # 清空敌人图鉴
+ * Plugin Command:
+ *   EnemyBook open         # Open the enemy book screen
+ *   EnemyBook add 3        # Add enemy #3 to the enemy book
+ *   EnemyBook remove 4     # Remove enemy #4 from the enemy book
+ *   EnemyBook complete     # Complete the enemy book
+ *   EnemyBook clear        # Clear the enemy book
  *
  * Enemy Note:
- *   <desc1:foobar>         # 敌人图鉴中第一行的描述文本
- *   <desc2:blahblah>       # 敌人图鉴中第二行的描述文本
- *   <book:no>              # 这个敌人没有出现在敌人图鉴中
+ *   <desc1:foobar>         # Description text in the enemy book, line 1
+ *   <desc2:blahblah>       # Description text in the enemy book, line 2
+ *   <book:no>              # This enemy does not appear in the enemy book
  */
 
 /*:ja
@@ -52,7 +52,7 @@
 
     var parameters = PluginManager.parameters('EnemyBook');
     var unknownData = String(parameters['Unknown Data'] || '??????');
-    
+
     var _Game_Interpreter_pluginCommand =
             Game_Interpreter.prototype.pluginCommand;
     Game_Interpreter.prototype.pluginCommand = function(command, args) {
@@ -77,31 +77,31 @@
             }
         }
     };
-    
+
     Game_System.prototype.addToEnemyBook = function(enemyId) {
         if (!this._enemyBookFlags) {
             this.clearEnemyBook();
         }
         this._enemyBookFlags[enemyId] = true;
     };
-    
+
     Game_System.prototype.removeFromEnemyBook = function(enemyId) {
         if (this._enemyBookFlags) {
             this._enemyBookFlags[enemyId] = false;
         }
     };
-    
+
     Game_System.prototype.completeEnemyBook = function() {
         this.clearEnemyBook();
         for (var i = 1; i < $dataEnemies.length; i++) {
             this._enemyBookFlags[i] = true;
         }
     };
-    
+
     Game_System.prototype.clearEnemyBook = function() {
         this._enemyBookFlags = [];
     };
-    
+
     Game_System.prototype.isInEnemyBook = function(enemy) {
         if (this._enemyBookFlags && enemy) {
             return !!this._enemyBookFlags[enemy.id];
@@ -109,7 +109,7 @@
             return false;
         }
     };
-    
+
     var _Game_Troop_setup = Game_Troop.prototype.setup;
     Game_Troop.prototype.setup = function(troopId) {
         _Game_Troop_setup.call(this, troopId);
@@ -119,30 +119,30 @@
             }
         }, this);
     };
-    
+
     var _Game_Enemy_appear = Game_Enemy.prototype.appear;
     Game_Enemy.prototype.appear = function() {
         _Game_Enemy_appear.call(this);
         $gameSystem.addToEnemyBook(this._enemyId);
     };
-    
+
     var _Game_Enemy_transform = Game_Enemy.prototype.transform;
     Game_Enemy.prototype.transform = function(enemyId) {
         _Game_Enemy_transform.call(this, enemyId);
         $gameSystem.addToEnemyBook(enemyId);
     };
-    
+
     function Scene_EnemyBook() {
         this.initialize.apply(this, arguments);
     }
-    
+
     Scene_EnemyBook.prototype = Object.create(Scene_MenuBase.prototype);
     Scene_EnemyBook.prototype.constructor = Scene_EnemyBook;
-    
+
     Scene_EnemyBook.prototype.initialize = function() {
         Scene_MenuBase.prototype.initialize.call(this);
     };
-    
+
     Scene_EnemyBook.prototype.create = function() {
         Scene_MenuBase.prototype.create.call(this);
         this._indexWindow = new Window_EnemyBookIndex(0, 0);
@@ -155,17 +155,17 @@
         this.addWindow(this._statusWindow);
         this._indexWindow.setStatusWindow(this._statusWindow);
     };
-    
+
     function Window_EnemyBookIndex() {
         this.initialize.apply(this, arguments);
     }
-    
+
     Window_EnemyBookIndex.prototype = Object.create(Window_Selectable.prototype);
     Window_EnemyBookIndex.prototype.constructor = Window_EnemyBookIndex;
-    
+
     Window_EnemyBookIndex.lastTopRow = 0;
     Window_EnemyBookIndex.lastIndex  = 0;
-    
+
     Window_EnemyBookIndex.prototype.initialize = function(x, y) {
         var width = Graphics.boxWidth;
         var height = this.fittingHeight(4);//xiaorui
@@ -175,32 +175,32 @@
         this.select(Window_EnemyBookIndex.lastIndex);
         this.activate();
     };
-    
+
     Window_EnemyBookIndex.prototype.maxCols = function() {
         return 5;//xiaorui
     };
-    
+
     Window_EnemyBookIndex.prototype.maxItems = function() {
         return this._list ? this._list.length : 0;
     };
-    
+
     Window_EnemyBookIndex.prototype.setStatusWindow = function(statusWindow) {
         this._statusWindow = statusWindow;
         this.updateStatus();
     };
-    
+
     Window_EnemyBookIndex.prototype.update = function() {
         Window_Selectable.prototype.update.call(this);
         this.updateStatus();
     };
-    
+
     Window_EnemyBookIndex.prototype.updateStatus = function() {
         if (this._statusWindow) {
             var enemy = this._list[this.index()];
             this._statusWindow.setEnemy(enemy);
         }
     };
-    
+
     Window_EnemyBookIndex.prototype.refresh = function() {
         this._list = [];
         for (var i = 1; i < $dataEnemies.length; i++) {
@@ -212,7 +212,7 @@
         this.createContents();
         this.drawAllItems();
     };
-    
+
     Window_EnemyBookIndex.prototype.drawItem = function(index) {
         var enemy = this._list[index];
         var rect = this.itemRectForText(index);
@@ -224,20 +224,20 @@
         }
         this.drawText(name, rect.x, rect.y, rect.width);
     };
-    
+
     Window_EnemyBookIndex.prototype.processCancel = function() {
         Window_Selectable.prototype.processCancel.call(this);
         Window_EnemyBookIndex.lastTopRow = this.topRow();
         Window_EnemyBookIndex.lastIndex = this.index();
     };
-    
+
     function Window_EnemyBookStatus() {
         this.initialize.apply(this, arguments);
     }
-    
+
     Window_EnemyBookStatus.prototype = Object.create(Window_Base.prototype);
     Window_EnemyBookStatus.prototype.constructor = Window_EnemyBookStatus;
-    
+
     Window_EnemyBookStatus.prototype.initialize = function(x, y, width, height) {
         Window_Base.prototype.initialize.call(this, x, y, width, height);
         this._enemy = null;
@@ -249,14 +249,14 @@
         this.addChildToBack(this._enemySprite);
         this.refresh();
     };
-    
+
     Window_EnemyBookStatus.prototype.setEnemy = function(enemy) {
         if (this._enemy !== enemy) {
             this._enemy = enemy;
             this.refresh();
         }
     };
-    
+
     Window_EnemyBookStatus.prototype.update = function() {
         Window_Base.prototype.update.call(this);
         if (this._enemySprite.bitmap) {
@@ -270,20 +270,20 @@
             this._enemySprite.scale.y = scale*1.3;//xiaorui
         }
     };
-    
+
     Window_EnemyBookStatus.prototype.refresh = function() {
         var enemy = this._enemy;
         var x = 0;
         var y = 0;
         var lineHeight = this.lineHeight();
-    
+
         this.contents.clear();
-    
+
         if (!enemy || !$gameSystem.isInEnemyBook(enemy)) {
             this._enemySprite.bitmap = null;
             return;
         }
-    
+
         var name = enemy.battlerName;
         var hue = enemy.battlerHue;
         var bitmap;
@@ -293,13 +293,13 @@
             bitmap = ImageManager.loadEnemy(name, hue);
         }
         this._enemySprite.bitmap = bitmap;
-    
+
         this.resetTextColor();
         this.drawText(enemy.name, x+70, y);//xiaorui
-    
+
         x = this.textPadding();
         y = lineHeight + this.textPadding();
-    
+
         for (var i = 0; i < 8; i++) {
             this.changeTextColor(this.systemColor());
             this.drawText(TextManager.param(i), x, y, 160);
@@ -307,20 +307,20 @@
             this.drawText(enemy.params[i], x + 160, y, 60, 'right');
             y += lineHeight;
         }
-    
+
         var rewardsWidth = 280;
         x = this.contents.width - rewardsWidth +100;
         y = lineHeight + this.textPadding();
-    
+
         this.resetTextColor();
         this.drawText(enemy.gold, x, y);
         x += this.textWidth(enemy.gold) + 16;
         this.changeTextColor(this.systemColor());
         this.drawText(TextManager.currencyUnit, x, y);
-    
+
         x = this.contents.width - rewardsWidth+100;
         y += lineHeight+25;
-    
+
         for (var j = 0; j < enemy.dropItems.length; j++) {
             var di = enemy.dropItems[j];
             if (di.kind > 0) {
@@ -329,7 +329,7 @@
                 y += lineHeight+7;
             }
         }
-    
+
         var descWidth = 480;
         x = this.contents.width - descWidth;
         y = this.textPadding() + lineHeight * 7;

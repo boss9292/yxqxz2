@@ -3,39 +3,39 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.4) 显示命中目标的次数。
+ * @plugindesc (v1.4) Apresenta a quantidade de acertos no alvo.
  * @author Moghunter
  *
  * @param C HIT Layout X-Axis
- * @desc HIT布局的X轴位置。
+ * @desc Posição X-Axis do layout do HIT.
  * @default 118
  *
  * @param C HIT Layout Y-Axis
- * @desc HI布局的Y轴位置。
+ * @desc Posição Y-Axis do layout do HI.
  * @default 134
  *
  * @param C DMG Layout X-Axis
- * @desc DMG布局的X轴位置。
+ * @desc Posição X-Axis do layout do DMG.
  * @default 10
  *
  * @param C DMG Layout Y-Axis
- * @desc DMG布局的Y轴位置。
+ * @desc Posição Y-Axis do layout do DMG.
  * @default 100
  *
  * @param C HIT Number X-Axis
- * @desc HIT数字的X轴位置。
+ * @desc Posição X-Axis do numero do HIT.
  * @default 115
  *
  * @param C HIT Number Y-Axis
- * @desc HIT数字的Y轴位置。
+ * @desc Posição Y-Axis do numero do HIT.
  * @default 145
-    *
+ *
  * @param C DMG Number X-Axis
- * @desc DMG数字的X轴位置。
+ * @desc Posição X-Axis do numero do DMG.
  * @default 150
  *
  * @param C DMG Number Y-Axis
- * @desc DMG数字的Y轴位置。
+ * @desc Posição Y-Axis do numero do DMG.
  * @default 103 
  *
  * @help  
@@ -44,9 +44,9 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 显示攻击敌人时的命中次数。
-* 需要相关文件。（img/system/）
-* *
+ * Apresenta a quantidade de Hits ao atacar o inimigo.
+ * Serão necessários os arquivos. (img/system/)
+ *
  * Combo_A.png
  * Combo_B.png
  * Combo_C.png
@@ -217,7 +217,7 @@ Spriteset_Battle.prototype.update_combo_sprites = function() {
        if ($gameTemp.combo_data[3]) {this.combo_sprite_data[0] = 0};
 	   if (this.combo_sprite_data[0] == 0) {$gameTemp.combo_data = [false,0,0,false]};
    };
-
+   
 };
 
 //==============================

@@ -12,7 +12,8 @@ Yanfly.SCI.version = 1.05;
 
 //=============================================================================
  /*:
- * @plugindesc v1.05 (Requires YEP_SkillCore.js) 技能现在可以附加物品消耗。
+ * @plugindesc v1.05 (Requires YEP_SkillCore.js) Skills can now have an
+ * item cost attached to them.
  * @author Yanfly Engine Plugins
  *
  * @param ---General---
@@ -27,7 +28,7 @@ Yanfly.SCI.version = 1.05;
  * @value 1
  * @option Amount Then Icon
  * @value 2
- * @desc 你希望这些费用如何显示？
+ * @desc How do you want the costs to appear?
  * 0 - None   1 - Amount Over Icon   2 - Amount Then Icon
  * @default 2
  *
@@ -35,20 +36,20 @@ Yanfly.SCI.version = 1.05;
  * @parent ---General---
  * @type number
  * @min 1
- * @desc 项目费用使用的字体大小。
+ * @desc Font size used for item costs.
  * Default: 28
  * @default 20
  *
  * @param Amount Format
  * @parent ---General---
- * @desc 你希望如何显示金额费用？
+ * @desc How do you wish to display the amount cost?
  * %1 - Need    %2 - Owned
  * @default ×%1
  *
  * @param Amount Y Buffer
  * @parent ---General---
  * @type number
- * @desc 用于显示费用的Y缓冲区金额。
+ * @desc The Y Buffer amount used to display the cost.
  * @default 4
  *
  * @param ---Gauges---
@@ -59,15 +60,15 @@ Yanfly.SCI.version = 1.05;
  * @type number
  * @min 0
  * @max 31
- * @desc 用于项目仪表的文本颜色。
+ * @desc The text color used for item gauges.
  * @default 13
-  *
+ *
  * @param Gauge Color 2
  * @parent ---Gauges---
  * @type number
  * @min 0
  * @max 31
- * @desc 用于项目仪表的文本颜色。
+ * @desc The text color used for item gauges.
  * @default 5
  *
  * @param Display Name
@@ -75,7 +76,7 @@ Yanfly.SCI.version = 1.05;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 默认显示仪表的项目名称吗？
+ * @desc Display the Item Name by default for the gauge?
  * NO - false     YES - true
  * @default true
  *
@@ -84,7 +85,7 @@ Yanfly.SCI.version = 1.05;
  * @type number
  * @min 0
  * @max 31
- * @desc 显示的仪表名称的文字颜色。
+ * @desc Text color of the gauge name displayed.
  * Default: 16
  * @default 16
  *
@@ -93,42 +94,62 @@ Yanfly.SCI.version = 1.05;
  * Introduction
  * ============================================================================
  *
- * 该插件需要 YEP_SkillCore。
-  确保该插件在插件列表中位于 YEP_SkillCore 之下。
- * *
- * 该插件使你能够为技能设置使用物品的费用。
-  物品费用将与其他技能费用一起显示，显示所需物品的图标以及使用的物品数量。
-  使用此插件设置的物品费用可以通过设置和百分比数值进行更改，也可以完全通过替代物品进行替换。
- * *
+ * This plugin requires YEP_SkillCore.
+ * Make sure this plugin is located under YEP_SkillCore in the plugin list.
+ *
+ * This plugin enables you to be able to set costs for skills using items. The
+ * item costs will appear next to the other skill costs displaying the icons of
+ * the items needed and the amount of the items to be used. Item costs using
+ * this plugin can be altered by set and percentile amounts in addition to
+ * being replaced altogether by a substitute item.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 要启用技能使用物品作为费用，请使用以下备注标签：:
+ * To enable skills to utilize items as costs, use the following notetags:
  * 
  * Skill Notetags:
  *   <Item x Cost: y>
  *   <Weapon x Cost: y>
  *   <Armor x Cost: y>
- * 这将设置物品、武器或护甲 x 的使用费用为需要 y 个该物品才能使用。如果你正在使用 YEP_ItemCore，独立物品不能作为物品费用，因为游戏无法区分哪一个独立物品适合使用。如果你使用多个此类标签，技能将要求所有列出的物品都可用才能使用。
-   *
+ *   This will set the cost of the item, weapon, or armor x to require y of it
+ *   before it can be used. If you are using YEP_ItemCore, independent items
+ *   cannot be used as item costs as the game will not distinguish which of the
+ *   independent items is fit to be used. If you use multiple of these tags,
+ *   the skill will require all the listed items to be available for usage.
+ *
  *   <Item Cost: x Potion>
  *   <Item Cost: x Sword>
  *   <Item Cost: x Feather Cap>
- * 如果你更倾向于使用物品的名称，你可以使用上述备注标签。这将使技能需要 x 个指定名称的物品、武器或护甲。如果你有多个相同名称的物品，该备注标签将优先选择具有最高 ID 值的物品，顺序为物品、武器、然后是护甲。如果你正在使用 YEP_ItemCore，独立物品不能作为物品费用，因为游戏无法区分哪一个独立物品适合使用。如果你使用多个此类标签，技能将要求所有列出的物品都可用才能使用。
-   *
+ *   If you prefer to use the names of the items instead, you can use the above
+ *   notetag. This will make the skill require x amount of the named item,
+ *   weapon, or armor. If you have multiple items with the same name, this
+ *   notetag will give priority to the highest ID value in the order of items,
+ *   weapons, then armors. If you are using YEP_ItemCore, independent items
+ *   cannot be used as item costs as the game will not distinguish which of the
+ *   independent items is fit to be used. If you use multiple of these tags,
+ *   the skill will require all the listed items to be available for usage.
+ *
  * Class, Weapon, Armor, State Notetags:
  *   <Swap Gauge x: Item y>
  *   <Swap Gauge x: Weapon y>
  *   <Swap Gauge x: Armor y>
- * 替换掉计量条 x，显示玩家/队伍拥有的物品、武器或护甲 y 的数量。优先顺序如下：
-  武器、护甲、状态、职业、敌人。
- *    *
+ *   Swaps out gauge x to display how much of item, weapon, or armor y the
+ *   player/party has. Priority is given in the following order:
+ *   Weapons, Armors, States, Class, Enemy
+ *
  *   <Swap Gauge x: Item Potion>
  *   <Swap Gauge x: Item Sword>
  *   <Swap Gauge x: Item Feather Cap>
- * 如果你更倾向于使用物品的名称，你可以使用上述标签。这将替换掉计量条 x，显示玩家/队伍拥有的指定物品、武器或护甲的数量。如果有多个物品名称相同，这个标签将优先选择 ID 值最高的物品，优先顺序为物品、武器、然后是护甲。显示的计量条优先顺序如下：武器、护甲、状态、职业、敌人。
-   *
+ *   If you prefer to use the names of the items instead, you can use the above
+ *   notetag. This will swap out gauge x to display how much of the mentioned
+ *   item, weapon, or armor the player/party has. If you have multiple items
+ *   with the same name, this notetag will give priority to the highest ID
+ *   value in the order of items, weapons, then armors. Priority for the
+ *   displayed gauge will be given in the following order: Weapons, Armors,
+ *   States, Class, Enemy.
+ *
  * Actor, Class, Weapon, Armor, and State Notetags:
  *   <Item x Cost: +y>
  *   <Item x Cost: -y>
@@ -136,60 +157,90 @@ Yanfly.SCI.version = 1.05;
  *   <Weapon x Cost: -y>
  *   <Armor x Cost: +y>
  *   <Armor x Cost: -y>
- * 在需要时，增加或减少物品、武器或护甲 x 的费用，数值为 y。如果物品、武器或护甲不需要，则此效果不影响技能费用。
-   *
+ *   Increases or decreases the cost of item, weapon, or armor x when required
+ *   by a value of y. If the item, weapon, or armor isn't required, then this
+ *   effect does not apply to the skill cost.
+ *
  *   <Item Cost: +x Potion>
  *   <Item Cost: -x Sword>
  *   <Item Cost: +x Feather Cap>
- * 如果你更倾向于使用物品的名称，可以使用上述标签格式。只要物品作为费用是必需的，这将增加或减少所提到的物品 x 的数量。如果有多个相同名称的物品，标签将优先选择 ID 值最高的物品，按照物品、武器、护甲的顺序。
-   *
+ *   If you prefer to use the names of the items instead, you can use the above
+ *   notetag format. This will increase or decrease the mentioned item by x
+ *   amount as long as the item is required as a cost. If you have multiple
+ *   items with the same name, this notetag will give priority to the highest
+ *   ID value in the order of items, weapons, then armors.
+ *
  *   <Item x Cost: y%>
  *   <Weapon x Cost: y%>
  *   <Armor x Cost: y%>
- * 将物品、武器或护甲的成本 x 改变 y%。如果物品、武器或护甲不是必需的，则此效果不会影响技能的费用。
-   *
+ *   Alters the cost of item, weapon, or armor x by y%. If the item, weapon, or
+ *   armor isn't required, then this effect does not apply to the skill cost.
+ *
  *   <Item Cost: x% Potion>
  *   <Item Cost: x% Sword>
  *   <Item Cost: x% Feather Cap>
- * 如果你更喜欢使用物品的名称，可以使用上述标记格式。这将在物品作为费用时，根据 x% 调整提到的物品的费用率。如果有多个相同名称的物品，此标记将优先选择物品、武器、护甲的顺序中 ID 值最高的物品。
-   *
+ *   If you prefer to use the names of the items instead, you can use the above
+ *   notetag format. This will adjust the cost rate of the mentioned item by x%
+ *   as long as the item is required as a cost. If you have multiple items with
+ *   the same name, this notetag will give priority to the highest ID value in
+ *   the order of items, weapons, then armors.
+ *
  *   <Replace Type x Cost: Type y>
- * 将“type”替换为“item”、“weapon”或“armor”。这允许你将某个特定物品的费用替换为另一个（物品 y）。替换优先级为状态、武器、护甲、职业，然后是角色。
-   *
+ *   Replace 'type' with either 'item', 'weapon', or 'armor'. This lets you
+ *   exchange the costs used for a particular item for another (item y). The
+ *   replacement is given priority to states, weapons, armors, class, and then
+ *   actors.
+ *
  *   <Replace Potion Cost: Ether>
  *   <Replace Sword Cost: Dagger>
  *   <Replace Feather Cap Cost: Bandana>
- * 如果你更倾向于使用物品的名称，可以使用上述的标签格式。这样，你可以将某个特定物品的费用替换为另一个物品。替换的优先级为状态、武器、护甲、职业，然后是角色。如果你有多个名称相同的物品，这个标签会优先选择物品、武器、护甲中的最高 ID 值。
-   *
+ *   If you prefer to use the names of the items instead, you can use the above
+ *   notetag format. This lets you exchange the costs used for a particular
+ *   item for another. The replacement is given priority to states, weapons,
+ *   armors, class, and then actors. If you have multiple items with the same
+ *   name, this notetag will give priority to the highest ID value in the order
+ *   of items, weapons, then armors.
+ *
  * Item, Weapon, Armor Notetags:
  *   <Item Gauge Color 1: x>
  *   <Item Gauge Color 2: x>
- * 如果这个物品用于计量显示，你可以通过文本颜色 x 来使其产生独特的颜色。
-   *
+ *   If this item is the item used as gauge display, you can have it produce a
+ *   unique color using text color x.
+ *
  *   <Item Gauge Text: x>
- * 如果这个物品用于计量显示，你可以让它显示除名称之外的其他文本。将 x 替换为你想写的内容。
-   *
+ *   If this item is the item used as gauge display, you can have it show a
+ *   different text other than its name. Replace x with what you want to write.
+ *
  *   <Item Gauge Text Color: x>
- * 如果你希望使用插件参数中预定义之外的文本颜色，请使用这个标签，并将 x 替换为你希望为计量条标记的文本颜色。
-   *
+ *   If you wish to use a text color other than the one predefined in the
+ *   plugin's parameters, use this notetag and replace x with the text color
+ *   you wish to label the gauge with.
+ *
  * ============================================================================
  * Lunatic Mode - Custom Item Costs
  * ============================================================================
  *
- * 对于那些有一点 JavaScript 知识的人，你可以使用以下标签为你的技能创建动态物品费用：
-  *
+ * For those with a bit of JavaScript knowledge, you can create dynamic item
+ * costs for your skills using the following notetags:
+ *
  * Skill Notetags:
  *
  *   <Custom Type x Cost>
  *    cost = user.level;
  *   </Custom Type x Cost>
- * 将 'type' 替换为 'item'、'weapon' 或 'armor' 以更改类型，并将 x 替换为该物品类型的 ID。'cost' 变量决定了所需物品类型的数量作为费用。
-   *
+ *   Replace 'type' with either 'item', 'weapon', or 'armor' to change the type
+ *   and x as the ID of that item type. The 'cost' variable determines how much
+ *   of the required item type is needed as the cost.
+ *
  *   <Custom Item Cost: name>
  *    cost = user.level;
  *   </Custom Item Cost: name>
- * 对于那些更喜欢使用名称的人，替换 'name' 为要作为费用使用的物品名称。'cost' 变量决定了所需名称物品的数量作为费用。如果数据库中有多个相同名称的物品，将优先选择在物品、武器和盔甲顺序中 ID 最大的物品。
-   *
+ *   For those who prefer to use names instead, replace 'name' with the name of
+ *   the item to be used as the cost. The 'cost' variable determines how much
+ *   of the named item is needed as the cost. If you have multiple items in
+ *   your database with the same name, priority will be given to the item with
+ *   the highest ID in the order of items, weapons, and armors.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -214,7 +265,7 @@ Yanfly.SCI.version = 1.05;
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_SkillCore) {
 
@@ -301,7 +352,7 @@ DataManager.processSCINotetags1 = function(group) {
     obj.useArmorCost = [];
     var evalMode = 'none';
     var evalLine = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<ITEM[ ](\d+)[ ]COST:[ ](\d+)>/i)) {
@@ -416,7 +467,7 @@ DataManager.processSCINotetags2 = function(group) {
     obj.useWeaponCostRate = {};
     obj.useArmorCostRate = {};
     obj.replaceItemCost = {};
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -537,7 +588,7 @@ DataManager.processSCINotetags3 = function(group) {
     obj.itemGaugeColor2 = Yanfly.Param.SCIGauge2
     obj.itemGaugeText = Yanfly.Param.SCIDisplayName ? obj.name : '';
     obj.itemGaugeTextColor = Yanfly.Param.SCIDisplayColor;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:ITEM GAUGE COLOR 1):[ ](\d+)>/i)) {
@@ -597,9 +648,6 @@ Game_BattlerBase.prototype.combineSkillItemCostEntries = function(array) {
 
 Game_BattlerBase.prototype.extractSkillItemCost = function(array, type) {
     var data = [];
-    if (!array || !Array.isArray(array)) {
-        return data;
-    }
     var max = array.length;
     for (var i = 0; i < max; ++i) {
       var id = array[i][0];

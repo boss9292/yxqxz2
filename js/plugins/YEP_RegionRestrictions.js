@@ -16,33 +16,33 @@ Yanfly.RR = Yanfly.RR || {};
  * @author Yanfly Engine Plugins
  *
  * @param Player Restrict
- * @desc 这个区域ID将限制玩家和事件。
-  若要使用多个区域，请用空格分隔它们。
+ * @desc This region ID will restrict the player from entering.
+ * To use multiple regions, separate them by spaces.
  * @default 0
  *
  * @param Event Restrict
- * @desc 这个区域ID将限制玩家和事件。
-  若要使用多个区域，请用空格分隔它们。
+ * @desc This region ID will restrict all events from entering.
+ * To use multiple regions, separate them by spaces.
  * @default 0
-  *
+ *
  * @param All Restrict
- * @desc 这个区域ID将限制玩家和事件。
-  若要使用多个区域，请用空格分隔它们。
+ * @desc This region ID will restrict players and events.
+ * To use multiple regions, separate them by spaces.
  * @default 0
  *
  * @param Player Allow
- * @desc 这个区域ID将始终允许玩家通行。
-  若要使用多个区域，请用空格分隔它们。
+ * @desc This region ID will always allow player passability.
+ * To use multiple regions, separate them by spaces.
  * @default 0
  *
  * @param Event Allow
- * @desc 这个区域ID将始终允许玩家通行。
-  若要使用多个区域，请用空格分隔它们。
+ * @desc This region ID will always allow events passability.
+ * To use multiple regions, separate them by spaces.
  * @default 0
  *
  * @param All Allow
- * @desc 这个区域ID将始终允许事件通行。
- * 若要使用多个区域，请用空格分隔它们。
+ * @desc This region ID will always allow both passability.
+ * To use multiple regions, separate them by spaces.
  * @default 0
  *
  * @help
@@ -50,54 +50,61 @@ Yanfly.RR = Yanfly.RR || {};
  * Introduction and Instructions
  * ============================================================================
  *
- * 并非每个人都希望NPC到处走动。使用这个插件，
-  您可以设置NPC无法通过标记为指定区域ID的瓦片。只需绘制出您希望NPC被限制在的区域，
-  它们将无法穿越该区域，除非它们启用了“Through”功能。同样，您还可以设置区域，阻止玩家进入这些区域！
- * *
- * 从RPG Maker VX Ace版本以来的一个新变化是，现在存在可以允许玩家和事件始终通过的区域。
-  *
+ * Not everybody wants NPC's to travel all over the place. With this plugin,
+ * you can set NPC's to be unable to move pass tiles marked by a specified
+ * Region ID. Simply draw out the area you want to enclose NPC's in on and
+ * they'll be unable to move past it unless they have Through on. Likewise,
+ * there are regions that you can prevent the player from moving onto, too!
+ *
+ * A new change from the RPG Maker VX Ace version is that now there exist
+ * Regions that can allow players and events to always travel through.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 你可以在你的地图中使用这个标签。
+ * You can use this notetag inside of your maps.
  *
  * Map Notetags:
  *
  *   <Player Restrict Region: x>
  *   <Player Restrict Region: x, x, x>
  *   <Player Restrict Region: x to y>
- * 限制该特定地图上所有事件的区域 x。使用多个 x
-  可以标记更多区域。从 x 到 y，你可以标记多个区域。
- *    *
+ *   Restricts region x for the player on this particular map. Use multiple x
+ *   to mark more regions. From x to y, you can mark a multitude of regions.
+ *
  *   <Event Restrict Region: x>
  *   <Event Restrict Region: x, x, x>
  *   <Event Restrict Region: x to y>
- * 限制该特定地图上所有事件的区域 x。使用多个 x
-  可以标记更多区域。从 x 到 y，你可以标记多个区域。
- *    *
+ *   Restricts region x for all events on this particular map. Use multiple x
+ *   to mark more regions. From x to y, you can mark a multitude of regions.
+ *
  *   <All Restrict Region: x>
  *   <All Restrict Region: x, x, x>
  *   <All Restrict Region: x to y>
- * 限制玩家和该特定地图上所有事件的区域 x。
-  使用多个 x 可以标记更多区域。从 x 到 y，你可以标记多个区域。
- *    *
+ *   Restricts region x for the player and all events on this particular map.
+ *   Use multiple x to mark more regions. From x to y, you can mark a multitude
+ *   of regions.
+ *
  *   <Player Allow Region: x>
  *   <Player Allow Region: x, x, x>
  *   <Player Allow Region: x to y>
- * 允许玩家在该特定地图上访问区域 x。使用多个 x 可以标记更多区域。从 x 到 y，你可以标记多个区域。
-   *
+ *   Allows region x for the player on this particular map. Use multiple x
+ *   to mark more regions. From x to y, you can mark a multitude of regions.
+ *
  *   <Event Allow Region: x>
  *   <Event Allow Region: x, x, x>
  *   <Event Allow Region: x to y>
- * 允许所有事件在该特定地图上访问区域 x。使用多个 x 可以标记更多区域。从 x 到 y，你可以标记多个区域。
-   *
+ *   Allows region x for all events on this particular map. Use multiple x
+ *   to mark more regions. From x to y, you can mark a multitude of regions.
+ *
  *   <All Allow Region: x>
  *   <All Allow Region: x, x, x>
  *   <All Allow Region: x to y>
- * 允许玩家和所有事件在该特定地图上访问区域 x。
-  使用多个 x 可以标记更多区域。从 x 到 y，你可以标记多个区域。
- *    *
+ *   Allows region x for the player and all events on this particular map.
+ *   Use multiple x to mark more regions. From x to y, you can mark a multitude
+ *   of regions.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -116,7 +123,7 @@ Yanfly.RR = Yanfly.RR || {};
  * Version 1.00:
  * - Finished plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables

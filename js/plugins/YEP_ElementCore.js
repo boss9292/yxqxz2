@@ -11,12 +11,12 @@ Yanfly.Ele = Yanfly.Ele || {};
 
 //=============================================================================
  /*:
-
- * @plugindesc v1.02 管理游戏中元素的运作方式，包括吸收元素、反射元素等！
+ * @plugindesc v1.02 Manage the way elements work in this game from
+ * absorbing elements, reflecting elements, and more!
  * @author Yanfly Engine Plugins
  *
  * @param Multi-Element Rulings
- * @desc 如果一个技能/物品具有多个元素，则使用以下规则：
+ * @desc If a skill/item has multiple elements, then use these rules:
  * 0 - Lowest; 1 - Add; 2 - Multiply; 3 - Highest; 4 - Average
  * @default 2
  *
@@ -25,13 +25,17 @@ Yanfly.Ele = Yanfly.Ele || {};
  * Introduction
  * ============================================================================
  *
- * 在 RPG Maker MV 中，元素控制相当不足。如何处理多个元素的计算不够明确，也不太直观，尤其在某些方面。这个插件还允许技能和物品拥有多个元素，战斗者能够吸收、反射、放大元素伤害等功能！
-  *
- * * Note: 如果你正在使用 Battle Engine Core，将这个插件放在它的下方。
- * 将 Battle Engine Core 放在插件列表中，以启用更多功能。
+ * Elemental control in RPG Maker MV is pretty lacking. The calculation of how
+ * multiple elements are handled aren't very clear nor are they too intuitive
+ * when it comes to certain aspects. This plugin also gives way to skills and
+ * items having more than one element, battlers being able to absorb, reflect,
+ * amplify elemental damage, and more!
  *
- * * Note: 如果你正在使用 Damage Core，将这个插件放在其下方。
- * 将 Damage Core 插件放在列表中的最底部，以确保最大兼容性。
+ * * Note: If you are using the Battle Engine Core, place this plugin under the
+ * Battle Engine Core in the plugin list for additional features.
+ *
+ * * Note: If you are using the Damage Core, place this plugin underneath the
+ * Damage Core plugin in the list for maximum compatibility.
  *
  * ============================================================================
  * Notetags
@@ -43,68 +47,97 @@ Yanfly.Ele = Yanfly.Ele || {};
  * Skill and Item Notetags
  *
  *   <Bypass Element Reflect>
- * - 允许此技能/物品忽略元素反射属性。但这并不意味着完全绕过反射属性。
-     *
+ *   - Allows this skill/item to ignore elemental reflect properties. This will
+ *   not bypass reflect properties as a whole, however.
+ *
  *   <Multiple Elements: x>
  *   <Multiple Elements: x to y>
  *   <Multiple Elements: x, x, x>
  *   <Multiple Elements: name, name, name>
- * - 此操作将元素 x（或名称）添加到技能/物品中，除了技能/物品当前的元素外。具有多个元素的技能和物品在计算伤害率时将遵循多元素规则。插入更多此类标签以添加更多元素。
-     *
+ *   - This adds elements x (or name) to the skill/item in addition to the
+ *   skill/item's current element. Skills and items with multiple elements will
+ *   follow the Multi-Element Rule when calculating damage rate. Insert more of
+ *   this notetag to insert more elements.
+ *
  *   <Multi-Element Rule: Lowest>
  *   <Multi-Element Rule: Add>
  *   <Multi-Element Rule: Multiply>
  *   <Multi-Element Rule: Highest>
  *   <Multi-Element Rule: Average>
- * - 这允许你设置此技能/物品在拥有多个元素时的规则。可以使用最低的伤害率、所有伤害率的加和、所有伤害率的乘积，或者最高的伤害率。如果使用平均值，则将是所有元素伤害率的平均值。
-     *
+ *   - This allows you to set the rule for this skill/item if it has multiple
+ *   elements. Either the lowest rate, the additive sum of all rates, the
+ *   multiplicative product of all rates, or the highest rate will be used. If
+ *   average is used, it will be the average of all element rates.
+ *
  * Actor, Class, Enemy, Weapon, Armor, and State Notetags:
  *
  *   <Element Absorb: x>
  *   <Element Absorb: x, x, x>
  *   <Element Absorb: name>
  *   <Element Absorb: name, name, name>
- * - 使元素x被吸收并治疗战斗者。当元素被吸收时，伤害率下降200%，而不仅仅是反向。这是为了让原本对该元素有抗性的战斗者吸收更多该元素，而原本对该元素易受攻击的战斗者吸收较少。最小吸收量为0.01%。
-     *
+ *   - Causes element x to be absorbed and heals the battler. When an element
+ *   is absorbed, the rate goes down by 200% instead of being just an inverse.
+ *   This is so that battlers that are originally resistant to the element will
+ *   absorb more of the element while battlers that are originally vulnerable
+ *   to the element will absorb less of the element. The minimum amount
+ *   absorbed is 0.01%.
+ *
  *   <Element Reflect x: +y%>
  *   <Element Reflect x: -y%>
  *   <Element Reflect name: +y%>
  *   <Element Reflect name: -y%>
- * - 增加或减少反射元素x的比率，比例为y%。如果一个技能或物品有多个元素，则每个元素的反射比率会相加。
-     *
+ *   - Increases or decreases the rate to reflect element x by y%. If a skill
+ *   or item has multiple elements, the reflect rate is added for each element
+ *   used by the skill/item.
+ *
  *   <Element Magnify x: +y%>
  *   <Element Magnify x: -y%>
  *   <Element Magnify name: +y%>
  *   <Element Magnify name: -y%>
- * - 如果用户使用了一个包含元素x（或名称）的技能或物品，将其伤害增加或减少y%。如果一个技能或物品有多个元素，则每个元素的比率会按加法计算，并与基础比率按加法调整。
-     *
+ *   - If the user performs a skill or item that utilizes element x (or name),
+ *   increase or decrease its damage by y%. If a skill or item has multiple
+ *   elements, the rate is increased additively for each element and adjusted
+ *   multiplicatively with base rate. This bottoms out at 0%.
+ *
  *   <Element Amplify x: +y%>
  *   <Element Amplify x: -y%>
  *   <Element Amplify name: +y%>
  *   <Element Amplify name: -y%>
- * - 如果用户使用了一个包含元素x（或名称）的技能或物品，将其伤害增加或减少y%。如果一个技能或物品有多个元素，那么每个元素的增幅是按加法累积的，并且基础比率也按加法调整。
-     *
+ *   - If the user performs a skill or item that utilizes element x (or name),
+ *   increase or decrease its damage by y%. If a skill or item has multiple
+ *   elements, the rate is increased additively for each element and adjusted
+ *   additively for base rate.
+ *
  *   <Element Null>
- * - 这将导致战斗者在使用技能和物品时没有元素攻击。然而，这不会绕过“强制元素”动作序列效果。
-     *
+ *   - This will cause the battler to not have elemental attacks when using
+ *   skills and items. However, this will not bypass the 'Force Element' action
+ *   sequence effect.
+ *
  *   <Force Element x Rate: y%>
  *   <Force Element name Rate: y%>
- * - 这会强制战斗者的x（或指定）元素率为y%。在多个标签用于相同元素的情况下，优先顺序为状态（从高到低）、装备（从先到后）、然后是职业，最后是角色/敌人。如果y为负值，则该元素会被吸收。
-     *
+ *   - This forces the battler's elemental rate for x (or named) to be y%. This
+ *   will work in a priority setting of states (highest priority to lowest),
+ *   equips (first to last), then class, then actor/enemy if more than one
+ *   notetag is used for the same element. If y is negative, the element is
+ *   absorbed.
+ *
  * ============================================================================
  * Yanfly Engine Plugins - Battle Engine Extension - Action Sequence Commands
  * ============================================================================
  *
- * 如果你安装了YEP_BattleEngineCore.js插件，并且该插件位于插件管理器中的此插件下面，你可以使用这些额外的与伤害相关的动作序列。
-  *
-   *=============================================================================
+ * If you have YEP_BattleEngineCore.js installed with this plugin located
+ * underneath it in the Plugin Manager, you can make use of these extra
+ * damage related action sequences.
+ *
+ *=============================================================================
  * ADD ELEMENT: X
  * ADD ELEMENT: X, X, X
  * ADD ELEMENT: NAME
  * ADD ELEMENT: NAME, NAME, NAME
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 这将为当前已有的元素添加更多元素。此操作不包括强制元素。
-  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * This will add more elements to the currently existing elements. This will
+ * not include forced elements.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: add element: 4
  *                add element: 5, 6, 7
  *                add element: fire
@@ -114,19 +147,22 @@ Yanfly.Ele = Yanfly.Ele || {};
  *=============================================================================
  * CLEAR ELEMENT
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 这将清除任何___元素的动作序列设置，并将元素计算恢复到正常状态。
-  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * This will clear any ___ Element action sequence settings and revert element
+ * calculation back to normal.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: clear element
  *=============================================================================
-  *
-  *=============================================================================
+ *
+ *=============================================================================
  * FORCE ELEMENT: X
  * FORCE ELEMENT: X, X, X
  * FORCE ELEMENT: NAME
  * FORCE ELEMENT: NAME, NAME, NAME
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 这将覆盖元素伤害率计算的元素设置，但不包括针对特定元素的自定义计算。 这将忽略所有其他元素。
-  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * This will override elemental settings for elemental damage rate calculations
+ * except for customized calculations that aim at specific elements.  This will
+ * ignore all other elements.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: force element: 4
  *                force element: 5, 6, 7
  *                force element: fire
@@ -136,11 +172,13 @@ Yanfly.Ele = Yanfly.Ele || {};
  *=============================================================================
  * NULL ELEMENT
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 这将强制将元素设置为无效。计算的元素伤害将始终返回中性伤害率。使用此功能将清除强制元素动作序列效果。
-  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * This will force the elements to null. Calculated elemental damage will
+ * always return neutral rate. Using this will clear the Force Element action
+ * sequence effect.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: null element
  *=============================================================================
-  *
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -158,7 +196,7 @@ Yanfly.Ele = Yanfly.Ele || {};
   * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -189,7 +227,7 @@ DataManager.isDatabaseLoaded = function() {
     this.processElementNotetags2($dataStates);
     Yanfly._loaded_YEP_ElementCore = true;
   }
-
+  
   return true;
 };
 
@@ -213,7 +251,7 @@ DataManager.processElementNotetags1 = function(group) {
     obj.elementMultiRule = Yanfly.Param.EleMultiRule;
     obj.multipleElements = [];
     obj.bypassElementReflect = false;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<MULTI-ELEMENT RULE:[ ]LOWEST>/i)) {
@@ -275,7 +313,7 @@ DataManager.processElementNotetags2 = function(group) {
     obj.elementMagnify = {};
     obj.elementNull = false;
     obj.elementForcedRate = {};
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:ELEMENT ABSORB):[ ]*(\d+(?:\s*,\s*\d+)*)>/i)) {

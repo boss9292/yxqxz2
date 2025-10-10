@@ -18,12 +18,12 @@ Yanfly.PCE = Yanfly.PCE || {};
  * @default
  *
  * @param Enable Touch Move
- * @desc 触摸移动是否默认启用？
+ * @desc Is touch movement enabled by default?
  * NO - false   YES - true   Default: true
  * @default true
  *
  * @param Hide Message
- * @desc 在消息中隐藏带有常见事件的图片？
+ * @desc Hide Pictures with common events during messages?
  * NO - false   YES - true   Default: true
  * @default true
  *
@@ -31,19 +31,23 @@ Yanfly.PCE = Yanfly.PCE || {};
  * @default
  *
  * @param Picture 1 Click
- * @desc 点击此ID的图片时，将运行此公共事件。若不需要公共事件，请将此值保持为0。
+ * @desc Runs this common event when a picture with this ID is
+ * clicked. Leave this value at 0 for no common event.
  * @default 0
  *
  * @param Picture 1 Repeat
- * @desc 每隔6帧，当按住此ID的图片时，将运行此公共事件。若不需要公共事件，请将此值保持为0。
+ * @desc Runs this common event when a picture with this ID is held
+ * every 6 frames. Leave this value at 0 for no common event.
  * @default 0
  *
  * @param Picture 1 Hold
- * @desc 当点击并按住此ID的图片时，将运行此公共事件。若不需要公共事件，请将此值保持为0。
+ * @desc Runs this common event when a picture with this ID is
+ * clicked and held. Leave this value at 0 for no common event.
  * @default 0
  *
  * @param Picture 1 Release
- * @desc 当释放此ID的图片时，将运行此公共事件。若不需要公共事件，请将此值保持为0。
+ * @desc Runs this common event when a picture with this ID is
+ * released. Leave this value at 0 for no common event.
  * @default 0
  *
  * @param ---Picture 2---
@@ -2328,58 +2332,86 @@ Yanfly.PCE = Yanfly.PCE || {};
  * Introduction
  * ============================================================================
  *
- * 图片不仅仅可以作为游戏的视觉元素，它们有时还可以充当UI元素或更多功能！然而，图片本身没有内建的功能来在被鼠标点击时调用公共事件。通过这个插件，绑定到公共事件的图片在被点击或触摸时将变得可用！
-  *
+ * Pictures can function as something other than just a visual for your game.
+ * They can sometimes serve as UI elements or more! However, what they don't
+ * have the ability to inherently do is to call upon common events when clicked
+ * on by the mouse. With this plugin, the pictures bound to a common event will
+ * become usable when clicked or touched!
+ *
  * ============================================================================
  * Instructions
  * ============================================================================
  *
- * 在插件的参数中，你可以为每个图片ID（从1到100）设置公共事件ID（RPG Maker MV中最多使用100张图片）。 
-  如果图片的透明度值至少为1，该图片就可以用于公共事件。共有四种条件类型可以与公共事件绑定：
- * *
+ * In the plugin's parameters, you can set common event ID's to each picture ID
+ * listed from 1 to 100 (max number of pictures used in RPG Maker MV is 100).
+ * If the picture is has even a value of 1 opacity, that picture can be used
+ * for a common event. There are four condition types that can be bound with
+ * the common events:
+ *
  * ---
  *
  * - CLICK -
- * 如果点击了图片，当公共事件值大于0时，将触发公共事件。该事件只会触发一次，直到玩家松开鼠标（或停止触摸屏幕）。
-  *
+ * If the picture is clicked upon, this will prompt the common event to trigger
+ * if the common event value listed is above 0. This will trigger only once
+ * until the player releases the mouse (or stops touching the screen).
+ *
  * - REPEAT -
- * 如果鼠标被点击并保持按住（或者触摸屏被按住并保持），只要鼠标位于图片区域上方，并且列出的公共事件值大于0，那么每隔6帧将触发一次，直到玩家松开鼠标（或停止触摸屏幕）或将鼠标移出图片边界。
-  *
+ * If the mouse is clicked and then held (or if the touch screen is pushed and
+ * held), as long as the mouse is above the picture area and the common event
+ * value listed is above 0, then this will trigger once every 6 frames until
+ * the player releases the mouse (or stops touching the screen) or moves the
+ * mouse outside of the picture boundaries.
+ *
  * - HOLD -
- * 如果鼠标被点击并保持按住（或者触摸屏被按住并保持），只要鼠标位于图片区域上方，并且列出的公共事件值大于0，那么每一帧都会触发，直到玩家松开鼠标（或停止触摸屏幕）或将鼠标移出图片边界。
-  *
+ * If the mouse is clicked and then held (or if the touch screen is pushed and
+ * held), as long as the mouse is above the picture area and the common event
+ * value listed is above 0, then this will trigger every frame until the player
+ * releases the mouse (or stops touching the screen) or moves the mouse outside
+ * of the picture boundaries.
+ *
  * - RELEASE -
- * 在释放点击的鼠标（或玩家停止触摸屏幕的瞬间）并且鼠标释放时位于图片上方，并且该图片的公共事件值大于0时，释放时将触发此事件。
-  *
+ * Upon releasing the clicked mouse (or the moment the player stops touching
+ * the screen) and releases the mouse above this picture and if the picture's
+ * common event value listed is above 0, then this will trigger upon release.
+ *
  * ---
  * 
- * 请注意，关于绑定到公共事件的图片存在一些行为变化。任何绑定到公共事件的图片将与地图的精灵集分开，而是绑定到场景上。这是为了确保在屏幕滚动、缩放、震动等情况下，绑定的图片不会受到影响。
-  
- * *
- * 这是因为这些图片通常作为UI元素使用，而UI元素最好在不改变位置的情况下工作。
-  *
+ * Note that there are some behavioral changes in regards to pictures bound to
+ * that of common events. Any picture that's bound to a common event will be
+ * separate from the map's spriteset, and instead, bound to the scene. This is
+ * so that in the event the screen is scrolled, zoomed in, shakes, etc., it
+ * will NOT affect the bound pictures.
+ *
+ * This is because the pictures are generally to be used as UI elements and UI
+ * elements best work under the practice that they do not change position.
+ *
  * ============================================================================
  * Plugin Commands
  * ============================================================================
  *
- * 以下是一些插件命令，您可以使用它们来对图片公共事件进行一些控制。
-  *
+ * The following are some plugin commands you can use should you want to add a
+ * bit of control with the Picture Common Events.
+ *
  * Plugin Command
  *
  *   EnableTouchMove
  *   DisableTouchMove
- *   - 允许玩家点击屏幕上的目标并移动到该位置，或者禁用玩家使用触摸移动。
+ *   - Allows the player to press a destination on the screen and move there or
+ *   disables the player from using touch movement.
  *   
  *   HidePictureCommonEvents
  *   ShowPictureCommonEvents
- * - 手 -动 手隐藏动与隐藏公共所有事件绑定绑定到的公共所有事件图片的或图片显示，它或者们显示。如果它显示们，。如果图片显示将图片恢复，它到们之前将的恢复透明到度之前值的。透明隐藏度值的。图片被无法隐藏触的发图片公共事件无法的触激发活公共。事件。
-     *
+ *   - Manually hide all pictures bound to common events or show them. If shown
+ *   then pictures will return to their previous opacity value. Hidden pictures
+ *   cannot be triggered to activate common events.
+ *
  *   MovePlayer Down
  *   MovePlayer Left
  *   MovePlayer Right
  *   MovePlayer Up
- * - 将导致玩家角色像使用4方向输入（通过键盘或控制器）一样移动。最好与“按下”一起使用。
-     *
+ *   - Will cause the player character to move as if moving by using a 4-dir
+ *   input (either via keyboard or controller). This is best used with 'Press'.
+ *
  *   TriggerButton Ok
  *   TriggerButton Cancel
  *   TriggerButton Dash
@@ -2389,8 +2421,10 @@ Yanfly.PCE = Yanfly.PCE || {};
  *   TriggerButton Up
  *   TriggerButton Right
  *   TriggerButton Down
- * - 这将导致游戏模拟触发其中一个原始功能的按钮命令，即使该原始功能的所有键都绑定了公共事件。
-     *
+ *   - This will cause the game to simulate triggering the button command of
+ *   one of those original functions even if there is a common event bound to
+ *   all of the keys of that original function.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -2413,7 +2447,7 @@ Yanfly.PCE = Yanfly.PCE || {};
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables

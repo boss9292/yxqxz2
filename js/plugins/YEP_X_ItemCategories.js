@@ -12,7 +12,8 @@ Yanfly.ItemCat.version = 1.01;
 
 //=============================================================================
  /*:
- * @plugindesc v1.01 (Requires YEP_ItemCore.js) 将物品分配到物品菜单下的不同类别。
+ * @plugindesc v1.01 (Requires YEP_ItemCore.js) Assign items to various
+ * categories under the item menu.
  * @author Yanfly Engine Plugins + Sylvester Collaboration
  *
  * @param ---General---
@@ -20,7 +21,8 @@ Yanfly.ItemCat.version = 1.01;
  *
  * @param Category Order
  * @parent ---General---
- * @desc 这是物品菜单中所有类别的顺序。有关更多信息，请查阅插件的帮助文件。
+ * @desc Here is the order of all the categories shown in the item
+ * menu. Look in the plugin's help file for more information.
  * @default Items, Weapons, Armors, KeyItems
  *
  * @param ---Naming---
@@ -28,42 +30,42 @@ Yanfly.ItemCat.version = 1.01;
  *
  * @param Hidden Item A
  * @parent ---Naming---
- * @desc 这个类别在物品菜单中是怎么命名的？
+ * @desc How this category is named in the Item Menu
  * @default Special Items
  *
  * @param Hidden Item B
  * @parent ---Naming---
- * @desc 这个类别在物品菜单中是怎么命名的？
+ * @desc How this category is named in the Item Menu
  * @default Unique Items
  *
  * @param Consumable
  * @parent ---Naming---
- * @desc 这个类别在物品菜单中是怎么命名的？
+ * @desc How this category is named in the Item Menu
  * @default Consumable
-  *
+ *
  * @param Nonconsumable
  * @parent ---Naming---
- * @desc 这个类别在物品菜单中怎么命名的？
+ * @desc How this category is named in the Item Menu
  * @default Nonconsumable
  *
  * @param Always Usable
  * @parent ---Naming---
- * @desc 这个类别在物品菜单中是如何命名的？
+ * @desc How this category is named in the Item Menu
  * @default Usable
  *
  * @param Battle Usable
  * @parent ---Naming---
- * @desc 这个类别在物品菜单中是怎么命名的？
+ * @desc How this category is named in the Item Menu
  * @default Battle
  *
  * @param Field Usable
  * @parent ---Naming---
- * @desc 这个类别在物品菜单中是怎么命名的？
+ * @desc How this category is named in the Item Menu
  * @default Field
  *
  * @param Never Usable
  * @parent ---Naming---
- * @desc 这个类别在物品菜单中是怎么命名的？
+ * @desc How this category is named in the Item Menu
  * @default Misc
  *
  * @help
@@ -71,47 +73,56 @@ Yanfly.ItemCat.version = 1.01;
  * Introduction
  * ============================================================================
  *
- * 该插件需要 YEPItemCore。请确保该插件位于插件列表中的 YEPItemCore 之下。
-  *
- * 在 RPG Maker MV 中，物品菜单中只存在四个类别：物品、武器、防具和钥匙物品。没有插件的帮助，无法添加额外的类别。这个插件通过 Item Core 的支持，允许您添加更多类别，此外，还会根据武器类型、防具类型、装备类型、物品使用方式等自动添加许多预设的类别！
-  *
- * 这是 Sylvester 和 Yanfly 的合作插件，旨在确保与 Yanfly 引擎插件库的兼容性。
-  *
+ * This plugin requires YEP_ItemCore. Make sure this plugin is located under
+ * YEP_ItemCore in the plugin list.
+ *
+ * In RPG Maker MV, there exists only four categories seen in the item menu:
+ * Items, Weapons, Armors, and Key Items. Adding extra categories wouldn't be
+ * possible without plugins. This plugin, through the help of Item Core, will
+ * allow you to add in many more categories in addition to many premade ones
+ * that are automatically added based on weapon types, armor types, equipment
+ * types, item usage, and more!
+ *
+ * This is a collaboration plugin by Sylvester and Yanfly to ensure
+ * compatibility with the Yanfly Engine Plugins library.
+ *
  * ============================================================================
  * Instructions
  * ============================================================================
  *
- * 1.要更改物品菜单中出现的物品类别，请进入插件参数并修改列表。使用逗号 (,) 分隔每个类别。每个类别必须正确拼写，并使用以下格式：
-  *
+ * To change the item categories that appear in the item menu, go to the plugin
+ * parameters and alter the list. Separate each category with a comma (,). Each
+ * category must be spelled correctly using the following formats:
+ *
  * -----------------------   --------------------------------------------------
  * Plugin Parameter Syntax   Description
  * -----------------------   --------------------------------------------------
- * Items                     仅列出常规物品类型
- * AllItems                  所有具有关键物品的物品在数据库中
+ * Items                     Lists only Regular Item types
+ * AllItems                  All items in the items database with Key Items
  *
- * RegularItems              仅列出常规物品类型
- * KeyItems                  仅列出关键物品类型
- * HiddenItemA               仅列出隐藏物品A类型
- * HiddenItemB               仅列出隐藏物品B类型
- * Consumable                仅列出消耗品。
- * Nonconsumable             仅列出非消耗品。
- * AlwaysUsable              仅列出始终可用的物品。
- * BattleUsable              仅列出战斗可用的物品。
- * FieldUsable               仅列出可在野外使用的物品。
- * NeverUsable               仅列出从不可以使用的物品。
+ * RegularItems              Lists only Regular Item types
+ * KeyItems                  Lists only Key Item types
+ * HiddenItemA               Lists only Hidden Item A types
+ * HiddenItemB               Lists only Hidden Item B types
+ * Consumable                Lists only consumable items
+ * Nonconsumable             Lists only nonconsumeable items
+ * AlwaysUsable              Lists only always usable items
+ * BattleUsable              Lists only battle usable items
+ * FieldUsable               Lists only field usable items
+ * NeverUsable               Lists only never usable items
  *
- * Weapons                   列出所有武器。
- * WType:x                   列出类型为x（将x替换为ID）的武器。
+ * Weapons                   Lists all weapons
+ * WType:x                   Lists weapons of type x (replace x with ID)
  *
- * Armors                    列出所有盔甲。
- * AType:x                   列出盔甲类型x的所有盔甲。
+ * Armors                    Lists all armors
+ * AType:x                   Lists armors of armor type x (replace x with ID)
  *
- * EType:x                   列出装备类型x的所有物品。
+ * EType:x                   Lists items of equip type x (replace x with ID)
  *
- * Category:x                列出类别x的所有物品。
+ * Category:x                Lists items of category x (replace x with text)
  *
- * 一个显示类似内容的列表示例：
- * Items
+ * An example of a list that would display something like:
+ *   Items
  *   Key Items
  *   Dagger
  *   Sword
@@ -119,17 +130,17 @@ Yanfly.ItemCat.version = 1.01;
  *   Accessory
  *   Herbs
  * 
- * 将会像这样显示插件参数：
- * *
+ * Would look like this for the plugin parameters:
+ *
  *   Items, KeyItems, WType:1, WType2, AType1, AType2, Category:Herbs
  *
- * 这些类别按列出的顺序排列，因此请相应地进行规划。
+ * The categories go in the order they're listed so plan them out accordingly.
  *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 要为项目添加自定义类别，请使用以下标签：
+ * To add custom categories to items, use the following notetag:
  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  *
@@ -137,27 +148,28 @@ Yanfly.ItemCat.version = 1.01;
  *
  *   <Menu Category: x>
  *   <Menu Category: x, x, x>
- * - 将'x'替换为您希望为项目指定的类别名称。
-    插入多个此标签以添加更多类别。
-    这些类别将与Category:x插件参数语法关键字一起使用。
-  -  *
+ *   - Replace 'x' with the category name you wish to give the item. Insert
+ *   multiples of this tag to insert more categories. These categories will be
+ *   used in combination with the Category:x plugin parameter syntax keyword.
+ *
  *   For Example:
  *
  *     <Menu Category: Herbs>
  *
- *   需要在插件参数中使用此语法关键字：
+ *   Would require this syntax keyword in the plugin parameters:
  *
  *     Category:Herbs
  *
- * 如果您使用带有多个类别的标签版本，它的工作方式类似于这样：
-   *
+ *   If you use the version of the notetag with multiple categories, it would
+ *   work something like this:
+ *
  *     <Menu Category: Herbs, Potions, Elixirs>
  *
  *   Plugin Parameter:
  *
  *     Category:Herbs, Category:Potions, Category:Elixirs
  *
- *   注意 该标签不适用于任何预设的类别。
+ *   **Note** The notetag does not apply for any of the pre-made categories.
  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  *
@@ -171,7 +183,7 @@ Yanfly.ItemCat.version = 1.01;
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_ItemCore) {
 
@@ -219,7 +231,7 @@ DataManager.isDatabaseLoaded = function() {
     this.processItemCategoriesNotetags1($dataArmors);
     Yanfly._loaded_YEP_X_ItemCategories = true;
   }
-
+  
   return true;
 };
 
@@ -229,7 +241,7 @@ DataManager.processItemCategoriesNotetags1 = function(group) {
     var notedata = obj.note.split(/[\r\n]+/);
 
     obj.itemCategory = [];
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<MENU[ ](?:CATEGORY|CATEGORIES):[ ](.*)>/i)) {

@@ -2425,18 +2425,9 @@ function KWKK(){
 
 Graphics._makeErrorHtml = function(name, message) {
         KWKK();
-        // 安全获取游戏变量值，避免null错误
-        var gameVar293 = ($gameVariables && $gameVariables.value) ? $gameVariables.value(293) : 'N/A';
-        var localVs = (typeof LocalData !== 'undefined' && LocalData.localvs) ? LocalData.localvs : 'N/A';
-        var openGame = (typeof SessionData !== 'undefined' && SessionData.opengame) ? SessionData.opengame : 'N/A';
-        var device = (typeof LocalData !== 'undefined' && LocalData.device) ? LocalData.device : 'N/A';
-        var heroVip = (typeof LocalData !== 'undefined' && LocalData.HEROIIVIP) ? LocalData.HEROIIVIP : 'N/A';
-        var kwkk = (typeof SessionData !== 'undefined' && SessionData.KWKK) ? SessionData.KWKK : 'N/A';
-        var moneyAll = (typeof LocalData !== 'undefined' && LocalData.IImoneyALL) ? LocalData.IImoneyALL : 'N/A';
-        
         return ('<font color="yellow" style="font-size: 31px;font-family: GameFont"><b>' +"进入武林时发生错误"+ '</b></font><br>' +
         '<font color="white" style="font-size: 14px;font-family: GameFont">' +"["+name+"]："+ message +'</font><br>' +
-        '<font color="white" style="font-size: 14px;font-family: GameFont">'+"建档:" +"["+gameVar293+"]·"+"版本:"+"["+localVs+"]·"+"网络:"+"["+openGame+"]·"+"设备:"+"["+device+"]·"+"状态:"+"["+heroVip+"]·"+"["+kwkk+" KB"+"]·"+"["+moneyAll+"]"+'</font><br>');
+        '<font color="white" style="font-size: 14px;font-family: GameFont">'+"建档:" +"["+$gameVariables.value(293)+"]·"+"版本:"+"["+LocalData.localvs+"]·"+"网络:"+"["+SessionData.opengame+"]·"+"设备:"+"["+LocalData.device+"]·"+"状态:"+"["+LocalData.HEROIIVIP+"]·"+"["+SessionData.KWKK+" KB"+"]·"+"["+LocalData.IImoneyALL+"]"+'</font><br>');
 };//报错反馈[xiaorui]
 
 /**

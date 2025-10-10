@@ -2,31 +2,31 @@
 // MOG_MenuCursor.js
 //=============================================================================
 /*:
- * @plugindesc (v1.6) 在菜单中添加一个动画光标。
+ * @plugindesc (v1.6) Adiciona um cursor animado no menu.
  * @author Moghunter
-    *
+ *
  * @param Slide Animation
- * @desc 启用横向移动动画。
+ * @desc Ativar animação de movimento lateral.
  * @default true 
  *
  * @param Cursor X-axis
- * @desc 定义X轴位置以进行调整。
+ * @desc Definição da posição X-axis para ajustes.
  * @default 0
  *
  * @param Cursor Y-axis
- * @desc 定义Y轴位置以进行调整。
+ * @desc Definição da posição Y-axis para ajustes.
  * @default 0
  *
  * @param Frames Animation
- * @desc 按图像帧启用动画。
+ * @desc Ativar animação por frames de imagem.
  * @default false
-    *
+ *
  * @param Max Frames
- * @desc 动画的帧数。
+ * @desc Quantidade de frames de animação.
  * @default 4
  *
  * @param Animation Speed
- * @desc 定义动画的速度。
+ * @desc Definição da velocidade da animação.
  * @default 7
  *
  * @help  
@@ -35,9 +35,9 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在菜单中添加一个动画光标。
-    需要将文件 Menu_Cursor.png 保存在文件夹 (img/system/) 中。
- * *
+ * Adiciona um cursor animado no menu.
+ * Será necessário o arquivo Menu_Cursor.png gravado na pasta. (img/system/)
+ *
  * =============================================================================
  * HISTÓTICO
  * =============================================================================
@@ -51,8 +51,8 @@
  * (v1.1) - Correção do glitch de não ocultar o cursor durante o fade da cena.
  *        - Melhoria da animação inicial do cursor.
  *
-  */
-
+ */
+ 
 //=============================================================================
 // ** PLUGIN PARAMETERS
 //=============================================================================
@@ -263,4 +263,5 @@ Window_Selectable.prototype.updateScrollRoll = function() {
         };
     };
 };
+
 

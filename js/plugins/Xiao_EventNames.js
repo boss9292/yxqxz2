@@ -7,50 +7,50 @@
 * @author 萧遥小熊
 *
 * @param Default Range
-* @desc 玩家需要离事件多近才能在图块中看到事件的名称。
+* @desc How close player has to be to see event's name in tiles.
 * Default: 5
 * @default 5
 *
 * @param Font Size
-* @desc 事件名称的字体大小。
+* @desc Font size for event's name.
 * Default: 24
 * @default 24
 *
 * @param Fade
-* @desc 事件名称/图片/图标是否应该有渐变效果？ 对/错
+* @desc Should event names/pictures/icons have a fade effect? True/False
 * Default: True
 * @default True
 *
 * @param Fade Timer
-* @desc 渐变效果应该多快发生？以帧为单位。60帧 = 1秒。
+* @desc How quickly should fade happen? In frames. 60 = 1s
 * Default: 30
 * @default 30
 * 
 * @help 
 * --------------------------------------------------------------------------------
-* 非商业用途免费。
+* Free for non commercial use.
 * Version 1.5
 * --------------------------------------------------------------------------------
 *
 * --------------------------------------------------------------------------------
-* 事件评论命令或事件备注字段
+* Event Comment Commands or Event Note Field
 * --------------------------------------------------------------------------------
-* - 如果标签在评论中，它将根据事件页面显示。
-    对于这些标签，请在流程控制下使用“评论…”命令。
+* - If tag is in comment, it'll display according to event's page.
+* Use "Comment..." command under Flow Control for those tags.
 * 
-* - 如果标签在事件备注字段中，它将永久保留在该位置，无论页面如何。
+* - If tag is in Event Note Field, it'll be permanent there no matter the page.
 *
 * <Name: NAME, RANGE>
-* NAME - 事件名称
-* RANGE - 玩家需要多接近才能看到上方的事件名称。
+* NAME - Event Name
+* RANGE - How close player has to be to see the event name above it.
 *
 * <Picture: NAME, RANGE>
-* NAME - 图片名称（图片位于img\system文件夹中）。
-* RANGE - 玩家必须靠近事件上方的图片，才能看到该事件的图片。
+* NAME - Picture Name (Picture located in img\system)
+* RANGE - How close player has to be to see the event's picture above it.
 *
 * <Icon: ID, RANGE>
-* ID - 图标索引（你可以在数据库中选择图标时查看）
-* RANGE - 玩家需要多接近才能看到事件图标在其上方显示？
+* ID - Icon Index (You can check that in database when selecting icons)
+* RANGE - How close player has to be to see the event's icon above it.
 * --------------------------------------------------------------------------------
 * Version History
 * --------------------------------------------------------------------------------
@@ -70,20 +70,20 @@
 	// Parameters
 	// 
 	var parameters = PluginManager.parameters('MrTS_EventNames');
-	
+
 	var paramDefaultRange 	= Number(parameters['Default Range'] || 5);
 	var paramFontSize		= Number(parameters['Font Size'] || 24);
 	var paramFade		= Boolean(parameters['Fade'] && parameters['Fade'].toLowerCase() !== "false" || true);
 	var paramFadeTimer		= Number(parameters['Fade Timer'] || 30);
-	
+
 	var regexEventName = /<(name):[ ]*(.*),[ ]*(\d+)>/i;
 	var regexPictureName = /<(picture):[ ]*(.*),[ ]*(\d+)>/i;
 	var regexIconName = /<(icon):[ ]*(.*),[ ]*(\d+)>/i
-	
+
 	//-----------------------------------------------------------------------------
 	// Game_Event
 	// 
-	
+
 	var _GameEvent_initialize = Game_Event.prototype.initialize;
 	Game_Event.prototype.initialize = function(mapId, eventId) {
 		_GameEvent_initialize.call(this, mapId, eventId);
@@ -110,15 +110,15 @@
 	    }
 	    this.updateOverheadData();
 	};
-	
+
 	Game_Event.prototype.updateOverheadData = function() {
 		this._overheadPageIndex = this._pageIndex;
 		if (!this.page() || this.event().meta.Name || this.event().meta.Picture || this.event().meta.Icon) return;
-	
+
 		var overheadType = null;
 		var overheadName = "";
 		var overheadRange = 0;
-	
+
 		if (this.list())
 	    {
 	    	for (action of this.list())
@@ -141,7 +141,7 @@
 	    this._displayOverheadName = overheadName;
 	    this._displayOverheadRange = overheadRange;
 	};
-	
+
 	var _GameEvent_update = Game_Event.prototype.update;
 	Game_Event.prototype.update = function()
 	{
@@ -149,18 +149,18 @@
 	    if (this._pageIndex != this._overheadPageIndex)
 	    	this.updateOverheadData();
 	};
-	
+
 	//-----------------------------------------------------------------------------
 	// Sprite_Character
 	// 
-	
+
 	var _SpriteCharacter_initialize = Sprite_Character.prototype.initialize;
 	Sprite_Character.prototype.initialize = function(character) {
 		_SpriteCharacter_initialize.call(this, character);
-	
-		this._npAdded = false;
+
+    	this._npAdded = false;
 	};
-	
+
 	Sprite_Character.prototype.updateOverhead = function() {
 		this._currentOverheadType = this._character._displayOverheadType;
 		this._currentOverheadName = this._character._displayOverheadName;
@@ -198,26 +198,26 @@
 			}
 		}
 	};
-	
+
 	Sprite_Character.prototype.removeOverhead = function() {
 		if (this._spriteOverhead.bitmap) this._spriteOverhead.bitmap.clear();
 	};
-	
+
 	var _SpriteCharacter_update = Sprite_Character.prototype.update;
 	Sprite_Character.prototype.update = function() {
 		_SpriteCharacter_update.call(this);
 		this.updateOverheadData();
 		this.updateOverheadPosition();
 	};
-	
+
 	Sprite_Character.prototype.updateOverheadPosition = function() {
 	    if (this._spriteOverhead) {
 		    this._spriteOverhead.x = this.x -this._spriteOverhead.width/2;
 		    this._spriteOverhead.y = this.y -this._spriteOverhead.height/2 - 12 - this._frame.height;
-			if (this._character._displayOverheadRange < Math.abs(($gamePlayer.x - this._character.x)) + Math.abs(($gamePlayer.y - this._character.y)))
-			{
-				if (paramFade)
-				{
+    		if (this._character._displayOverheadRange < Math.abs(($gamePlayer.x - this._character.x)) + Math.abs(($gamePlayer.y - this._character.y)))
+    		{
+    			if (paramFade)
+    			{
 	    			if (this._spriteOverhead.opacity !== 0)
 	    			{
 	    				this._spriteOverhead.opacity -= 255/paramFadeTimer;
@@ -225,10 +225,10 @@
 	    			}
 	    		}
 	    		else this._spriteOverhead.visible = false;
-			}
-			else {
-				if (paramFade)
-				{
+    		}
+    		else {
+    			if (paramFade)
+    			{
 	    			if (this._spriteOverhead.opacity !== 255)
 	    			{
 	    				this._spriteOverhead.opacity += 255/paramFadeTimer;
@@ -236,27 +236,27 @@
 	    			}
 	    		}
 	    		else this._spriteOverhead.visible = true;
-			}
+    		}
 	    }
 	};
-	
+
 	Sprite_Character.prototype.updateOverheadData = function() {
 		if (!this._npAdded)
 		{
 			this._npAdded = true;
 			this._spriteOverhead = new Sprite();
-	
+
 	    	this._spriteOverhead.z = 7;
-	
+
 	        this.updateOverhead();
 	        this.parent.addChild(this._spriteOverhead);
 		}
-	
+
 		if ((this._character._displayOverheadType && this._character._displayOverheadType != this._currentOverheadType) || 
 			(this._character._displayOverheadName && this._character._displayOverheadName != this._currentOverheadName) || 
 			(this._character._displayOverheadRange && this._character._displayOverheadRange != this._currentOverheadRange))
 			this.updateOverhead();
 	};
-
+		
 
 })();

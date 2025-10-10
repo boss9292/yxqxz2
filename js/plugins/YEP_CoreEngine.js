@@ -18,42 +18,42 @@ Yanfly.Core = Yanfly.Core || {};
  * @default
  *
  * @param Screen Width
- * @desc 调整屏幕的宽度。
+ * @desc Adjusts the width of the screen.
  * Default: 816
  * @default 816
  *
  * @param Screen Height
- * @desc 调整屏幕的高度。
+ * @desc Adjusts the height of the screen.
  * Default: 624
  * @default 624
  *
  * @param Scale Battlebacks
- * @desc 您是否希望将战斗背景调整到分辨率？
+ * @desc Do you wish to scale battlebacks to resolution?
  * NO - false     YES - true
  * @default true
  *
  * @param Scale Title
- * @desc 您是否希望将标题画面调整到分辨率？
+ * @desc Do you wish to scale the title screen to resolution?
  * NO - false     YES - true
  * @default true
  *
  * @param Scale Game Over
- * @desc 您是否希望将游戏结束画面调整到分辨率？
+ * @desc Do you wish to scale the game over screen to resolution?
  * NO - false     YES - true
  * @default true
  *
  * @param Open Console
- * @desc 出于测试和调试目的，这将打开控制台.
+ * @desc For testing and debug purposes, this opens up the console.
  * Don't Open - false     Open - true
  * @default false
  *
  * @param Reposition Battlers
- * @desc 是否允许插件将战斗角色重新定位到分辨率？
+ * @desc Allow the plugin to reposition battlers to resolution?
  * NO - false     YES - true
  * @default true
  *
  * @param GameFont Load Timer
- * @desc 这允许你设置加载 GameFont 的计时器。
+ * @desc This allows you to set the timer for loading the GameFont.
  * Set to 0 for unlimited time. Default: 20000
  * @default 0
  *
@@ -61,34 +61,35 @@ Yanfly.Core = Yanfly.Core || {};
  * @desc
  *
  * @param Gold Max
- * @desc 玩家可以拥有的最大金币数量。
+ * @desc The maximum amount of gold the player can have.
  * Default: 99999999
  * @default 99999999
  *
  * @param Gold Font Size
- * @desc 显示金币时使用的字体大小。
+ * @desc The font size used to display gold.
  * Default: 28
  * @default 20
  *
  * @param Gold Icon
- * @desc 这将是用于代表金币的图标。
- *  If left at 0, no icon will be displayed.
+ * @desc This will be the icon used to represent gold in the gold
+ * window. If left at 0, no icon will be displayed.
  * @default 313
  *
  * @param Gold Overlap
- * @desc 当金币数量超过分配区域的内容大小时，将显示此内容。
+ * @desc This will be what's displayed when the gold number
+ * exceeds the allocated area's content size.
  * @default A lotta
  *
  * @param ---Items---
  * @desc
  *
  * @param Default Max
- * @desc 这是玩家可以持有的最大物品数量。
+ * @desc This is the maximum number of items a player can hold.
  * Default: 99
  * @default 99
  *
  * @param Quantity Text Size
- * @desc 这是用于物品数量的文本字体大小。
+ * @desc This is the text's font size used for the item quantity.
  * Default: 28
  * @default 20
  *
@@ -96,37 +97,37 @@ Yanfly.Core = Yanfly.Core || {};
  * @default
  *
  * @param Max Level
- * @desc 调整角色的最大等级限制。
+ * @desc Adjusts the maximum level limit for actors.
  * Default: 99
  * @default 99
  *
  * @param Actor MaxHP
- * @desc 调整角色的最大生命值限制。
+ * @desc Adjusts the maximum HP limit for actors.
  * Default: 9999
  * @default 9999
  *
  * @param Actor MaxMP
- * @desc 调整角色的最大魔法值限制。
+ * @desc Adjusts the maximum MP limit for actors.
  * Default: 9999
  * @default 9999
  *
  * @param Actor Parameter
- * @desc 调整角色的最大属性值限制。
+ * @desc Adjusts the maximum parameter limit for actors.
  * Default: 999
  * @default 999
  *
  * @param Enemy MaxHP
- * @desc 1.调整敌人的最大生命值限制。
+ * @desc Adjusts the maximum HP limit for enemies.
  * Default: 999999
  * @default 999999
  *
  * @param Enemy MaxMP
- * @desc 调整敌人的最大魔法值限制。
+ * @desc Adjusts the maximum MP limit for enemies.
  * Default: 9999
  * @default 9999
  *
  * @param Enemy Parameter
- * @desc 调整敌人的最大属性值限制。
+ * @desc Adjusts the maximum parameter limit for enemies.
  * Default: 999
  * @default 999
  *
@@ -134,12 +135,12 @@ Yanfly.Core = Yanfly.Core || {};
  * @desc
  *
  * @param Animation Rate
- * @desc 调整战斗动画的播放速度。数值越低，动画越快。
+ * @desc Adjusts the rate of battle animations. Lower for faster.
  * Default: 4
  * @default 4
  *
  * @param Flash Target
- * @desc 如果敌人被选中，它会闪烁或变白。
+ * @desc If an enemy is targeted, it flashes or it can whiten.
  * OFF - false     ON - true
  * @default false
  *
@@ -147,27 +148,27 @@ Yanfly.Core = Yanfly.Core || {};
  * @desc
  *
  * @param Chinese Font
- * @desc 中文默认字体。
+ * @desc Default font(s) used for a Chinese RPG.
  * Default: SimHei, Heiti TC, sans-serif
  * @default SimHei, Heiti TC, sans-serif
  *
  * @param Korean Font
- * @desc 韩文默认字体。
+ * @desc Default font(s) used for a Korean RPG.
  * Default: Dotum, AppleGothic, sans-serif
  * @default Dotum, AppleGothic, sans-serif
  *
  * @param Default Font
- * @desc 用于其他所有内容的默认字体。
+ * @desc Default font(s) used for everything else.
  * Default: GameFont
  * @default GameFont, Verdana, Arial, Courier New
  *
  * @param Font Size
- * @desc 用于窗口的默认字体大小。
+ * @desc Default font size used for windows.
  * Default: 28
  * @default 28
  *
  * @param Text Align
- * @desc 如何对命令窗口中的文本进行对齐
+ * @desc How to align the text for command windows.
  * left     center     right
  * @default left
  *
@@ -175,62 +176,62 @@ Yanfly.Core = Yanfly.Core || {};
  * @default
  *
  * @param Digit Grouping
- * @desc 将数字分组并用逗号分隔。
+ * @desc Groups together digits with a comma.
  * false - OFF     true - ON
  * @default true
  *
  * @param Line Height
- * @desc 调整窗口中使用的通用行高。
+ * @desc Adjusts universal line height used in Windows.
  * Default: 36
  * @default 36
  *
  * @param Icon Width
- * @desc 调整图标的宽度。
+ * @desc Adjusts the width of your icons.
  * Default: 32
  * @default 32
  *
  * @param Icon Height
- * @desc 调整图标的高度。
+ * @desc Adjusts the height of your icons.
  * Default: 32
  * @default 32
  *
  * @param Face Width
- * @desc 调整角色头像的宽度。
+ * @desc Adjusts the width of actors' faces.
  * Default: 144
  * @default 144
  *
  * @param Face Height
- * @desc 调整角色头像的高度。
+ * @desc Adjusts the height of actors' faces.
  * Default: 144
  * @default 144
  *
  * @param Window Padding
- * @desc 调整所有标准窗口的内边距。
+ * @desc Adjusts the padding for all standard windows.
  * Default: 18
  * @default 18
  *
  * @param Text Padding
- * @desc 调整窗口内文本的内边距。
+ * @desc Adjusts the padding for text inside of windows.
  * Default: 6
  * @default 6
  *
  * @param Window Opacity
- * @desc 调整窗口的背景透明度。
+ * @desc Adjusts the background opacity for windows.
  * Default: 192
  * @default 192
  *
  * @param Gauge Outline
- * @desc 启用能量条的轮廓。
+ * @desc Enable outlines for gauges.
  * false - OFF     true - ON
  * @default true
  *
  * @param Gauge Height
- * @desc 设置能量条的高度。
+ * @desc Sets the height for gauges.
  * Default: 6
  * @default 18
  *
  * @param Menu TP Bar
- * @desc 在菜单状态中为角色绘制TP条。
+ * @desc Draws a TP bar in the menu status for actors.
  * false - OFF     true - ON
  * @default true
  *
@@ -238,77 +239,77 @@ Yanfly.Core = Yanfly.Core || {};
  * @default
  *
  * @param Color: Normal
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 0
  * @default 0
  *
  * @param Color: System
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 16
  * @default 16
  *
  * @param Color: Crisis
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 17
  * @default 17
  *
  * @param Color: Death
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 18
  * @default 18
  *
  * @param Color: Gauge Back
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 19
  * @default 19
  *
  * @param Color: HP Gauge 1
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 20
  * @default 20
  *
  * @param Color: HP Gauge 2
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 21
  * @default 21
  *
  * @param Color: MP Gauge 1
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 22
  * @default 22
  *
  * @param Color: MP Gauge 2
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 23
  * @default 23
  *
  * @param Color: MP Cost
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 23
  * @default 23
  *
  * @param Color: Power Up
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 24
  * @default 24
  *
  * @param Color: Power Down
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 25
  * @default 25
  *
  * @param Color: TP Gauge 1
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 28
  * @default 28
  *
  * @param Color: TP Gauge 2
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 29
  * @default 29
  *
  * @param Color: TP Cost Color
- * @desc 更改窗口的文本颜色。
+ * @desc Changes the text color for Windows.
  * Default: 29
  * @default 29
  *
@@ -317,105 +318,133 @@ Yanfly.Core = Yanfly.Core || {};
  * Introduction and Instructions
  * ============================================================================
  *
- * Yanfly Engine插件 - 核心引擎是为RPG Maker MV制作的。这个插件
-  主要用于修复错误，并允许用户对RPG Maker MV的各种功能进行更多控制，
-  如屏幕分辨率、字体、窗口颜色等。
- * *
- * 只需将此插件放置在所有其他Yanfly Engine插件的上方。
-  根据需要调整任何参数。
- * *
+ * Yanfly Engine Plugins - Core Engine is made for RPG Maker MV. This plugin
+ * functions primarily to fix bugs and to allow the user more control over RPG
+ * Maker MV's various features, such as the screen resolution, font, window
+ * colors, and more.
+ *
+ * Just place this on top of all the other Yanfly Engine Plugins.
+ * Adjust any parameters as you see fit.
+ *
  * ============================================================================
  * Bug Fixes
  * ============================================================================
  *
- * 这个插件修复了RPG Maker MV中发现的一些错误。修复的包括以下内容：
-  *
+ * This plugin fixes a few bugs found present within RPG Maker MV. Of them are
+ * the following:
+ *
  * Animation Overlay
- * 动画覆盖
-  当使用全屏动画的技能/物品一次性对多个敌人施放时，会出现动画叠加多次，导致图像因一系列叠加效果而失真。该插件通过只对整个敌群播放一个动画来修复此问题，而不是对每个敌人播放一次动画。
- *    *
+ *   When a skill/item that targets multiple enemies at once using a fullscreen
+ *   animation, it will overlay multiple times causing the image to look
+ *   distorted by a series of overlayed effects. The plugin fixes this issue by
+ *   having only one animation played over the group instead of every one.
+ *
  * Event Movement Speed
- * 事件移动速度 
-  由于源 代码由于中的源一个代码小中的错误一个，小事件错误的，移动事件速度的比移动应速度有比的应速度有稍的慢速度。稍该慢插件。修该复插件了修此复问题了，使这个它问题们，使以事件正确按的正确速度的移动速移动。
- *    *
+ *   The movement speed of events are slightly slower than what they should be
+ *   due a small error in the source code. The plugin fixes this issue and they
+ *   move at the properly speed.
+ *
  * Event Movement Queue
- * 事件移动队列
-  如果一个事件通过事件命令移动，改变一个条件
-  该条件会使事件切换到不同的页面，这会导致事件的移动路线停止。插件修复了这个问题，
-  事件的移动路线将会完成。
- *    *
+ *   If an event were to move through an event command, changing a condition
+ *   that would set the event to change to a different page would cause that
+ *   event's move route to halt in its tracks. The plugin fixes this issue and
+ *   the event's move route will finish.
+ *
  * Event Colliding
- * 事件碰撞
-  事件无法穿越其他设置为“在玩家下方”的事件。这
-  使得某些类型的谜题或事件难以存在。这个插件通过修复该问题，确保碰撞检查仅应用于优先级为“与角色相同”的事件。
-  任何位于角色上方或下方的事件将不再与其他事件发生碰撞。
- *    *
+ *   Events cannot move over other events with a Below Player setting. This
+ *   makes it difficult for certain types of puzzles or events to exist. This
+ *   plugin fixes this issue by making the collision check only apply to events
+ *   of "Same as Characters" priority. Any event that's above or below the
+ *   characters will no longer collide with other events.
+ *
  * Screen Tearing
- * 屏幕撕裂
-  当移动速度较慢时，屏幕上的瓦片会发生撕裂。虽然在所有系统上都不明显，但较慢的计算机肯定会显示出这个问题。这个插件将修复这个问题，并同步瓦片，以确保其与屏幕摄像头的移动保持一致。
- *    *
- *   Sprite Distortion
- * 精灵扭曲
-  由于JavaScript奇怪的数学行为，有时带有小数的值会导致精灵表看起来扭曲。这个插件将去掉小数部分，确保精灵表只使用整数值，从而正确地提取帧。
- *  *
+ *   When moving slowly, the tiles on the screen tear. While it's not
+ *   noticeable on all systems, slower computers will definitely show it. The
+ *   plugin will fix this issue and synch the tiles to keep up to pace with
+ *   the screen's camera movement properly.
+ *
+ * Sprite Distortion
+ *   Because of JavaScript's strange mathematical behavior, sometimes values
+ *   with decimal places cause spritesheets to end up looking distorted. The
+ *   plugin will get rid of the decimal places and have sprite sheets take out
+ *   frames properly by using integer values only.
+ *
  * ============================================================================
  * Gold
  * ============================================================================
  *
- * 你可以使用插件命令来添加或移除超过编辑器9,999,999的金币限制。你还可以在物品、武器和盔甲中放置备注标签，以突破999,999的成本限制。
-  *
+ * You can use the plugin commands to add or remove gold more than the
+ * editor's 9,999,999 limit. You can also place notetags into items, weapons,
+ * and armors to over the 999,999 cost limit.
+ *
  * Plugin Command:
  *   GainGold 1234567890       # Party gains 1234567890 gold.
  *   LoseGold 9876543210       # Party loses 9876543210 gold.
  *
  * Item, Weapon, Armor Notetags
  *   <Price: x>
- * 将物品的价格更改为x。这个备注标签允许你绕过编辑器999,999金币的成本限制。
-   *
+ *   Changes the price of the item to x. This notetag allows you to bypass the
+ *   editor's 999,999 gold cost limit.
+ *
  * Enemy Notetag
  *   <Gold: x>
- * 将敌人的金币掉落值更改为x。这个备注标签允许你绕过编辑器9,999,999金币掉落的限制。
-   *
+ *   Changes the gold drop value of enemies to x. This notetag allows you to
+ *   bypass the editor's 9,999,999 gold drop limit.
+ *
  * ============================================================================
  * Items
  * ============================================================================
  *
- * 更改参数以反映玩家每个物品可以持有的最大数量。如果你希望每个物品有不同的最大数量，请使用以下备注标签：
-  *
+ * Change the parameters to reflect the maximum number of items a player can
+ * hold per item. If you wish to make individual items have different max
+ * values, use the following notetag:
+ *
  * Item, Weapon, Armor Notetag:
  *   <Max Item: x>
- *   这将物品的最大数量更改为x。
+ *   This changes the maximum amount of the item to x.
  *
  * ============================================================================
  * Stats
  * ============================================================================
  *
- * 即使提升了参数限制，编辑器仍然受到 RPG Maker MV 默认限制的约束。要突破这些限制，可以使用以下备注标签，以便对参数的各个方面进行更进一步的控制。
-  *
+ * Even with the parameter limits raised, the editor is still confined to RPG
+ * Maker MV's default limits. To break past them, use the following notetags
+ * to allow further control over the individual aspects for the parameters.
+ *
  * Actor Notetag
  *   <Initial Level: x>
- * 将角色的初始等级更改为 x。这样可以绕过编辑器的 99 级限制。
-   *
+ *   Changes the actor's initial level to x. This allows you to bypass the
+ *   editor's level 99 limit.
+ *
  *   <Max Level: x>
- * 将角色的最大等级更改为 x。这样可以绕过编辑器的 99 级限制。
-   *
+ *   Changes the actor's max level to x. This allows you to bypass the editor's
+ *   level 99 limit.
+ *
  * Class Skill Learn Notetag
  *   <Learn at Level: x>
- * 当放置在类的“技能学习”标签内时，这将导致该类以 x 级学习该技能。
-   *
+ *   When placed inside a class's "Skills to Learn" notetag, this will cause
+ *   the class to learn the skill at level x.
+ *
  * Weapon and Armor Notetags
  *   <stat: +x>
  *   <stat: -x>
- * 允许武器或盔甲获得或失去 x 数量的属性。
-  将“stat”替换为“hp”、“mp”、“atk”、“def”、“mat”、“mdf”、“agi”或“luk”以更改该特定属性。这使得该装备可以超越编辑器的默认限制，只要最大值允许的话。
- *    *
+ *   Allows the piece of weapon or armor to gain or lose x amount of stat.
+ *   Replace "stat" with "hp", "mp", "atk", "def", "mat", "mdf", "agi", or
+ *   "luk" to alter that specific stat. This allows the piece of equipment
+ *   to go past the editor's default limitation so long as the maximum value
+ *   allows for it.
+ *
  * Enemy Notetags
  *   <stat: x>
- * 这将改变敌人的属性为 x 数量。将“stat”替换为“hp”、“mp”、“atk”、“def”、“mat”、“mdf”、“agi”或“luk”以更改该特定属性。这使得该装备可以超越编辑器的默认限制。
-   *
+ *   This changes the enemy's stat to x amount. Replace "stat" with "hp",
+ *   "mp", "atk", "def", "mat", "mdf", "agi", or "luk" to alter that
+ *   specific stat. This allows the piece of equipment to go past the
+ *   editor's default limitation.
+ *
  *   <exp: x>
- * 这将改变敌人掉落的经验值为 x 数量。这样可以让敌人掉落的经验超过编辑器默认的 9,999,999 限制。
-   *
+ *   This changes the enemy's exp given out to x amount. This allows the
+ *   enemy give out more exp than the editor's default 9,999,999 limit.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -495,7 +524,7 @@ Yanfly.Core = Yanfly.Core || {};
  * Version 1.00:
  * - Finished plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -675,7 +704,7 @@ DataManager.processCORENotetags1 = function(group) {
     var notedata = obj.note.split(/[\r\n]+/);
 
     obj.maxItem = Yanfly.Param.MaxItem;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:PRICE):[ ](\d+)>/i)) {
@@ -796,7 +825,7 @@ DataManager.processCORENotetags3 = function(group) {
     var notedata = obj.note.split(/[\r\n]+/);
 
     obj.maxLevel = Yanfly.Param.MaxLevel;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:MAX LEVEL):[ ](\d+)>/i)) {
@@ -1118,11 +1147,11 @@ Game_Actor.prototype.isMaxLevel = function() {
 Game_Actor.prototype.paramMax = function(paramId) {
     if($gameSwitches.value(639)==true){
         if (paramId === 0) {
-            return 990000;//[xiaoruis]Yanfly.Param.ActorMaxHp
+            return 85000+($gameVariables.value(4990)*($gameVariables.value(4991)+20));//[xiaoruis]Yanfly.Param.ActorMaxHp
         } else if (paramId === 1) {
-            return 500000;//Yanfly.Param.ActorMaxMp
+            return 27500+($gameVariables.value(4990)*($gameVariables.value(4991)+10));//Yanfly.Param.ActorMaxMp
         } else {
-            return 5000;//Yanfly.Param.ActorParam
+            return 3850+($gameVariables.value(4990)*($gameVariables.value(4991)+5));//Yanfly.Param.ActorParam
         }
     }else{
         if (paramId === 0) {

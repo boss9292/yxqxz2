@@ -1,50 +1,50 @@
-//=============================================================================
+﻿//=============================================================================
 // MOG_DestinationPointer.js
 //=============================================================================
 
 /*:
- * @plugindesc (v1.0) 允许自定义目标光标的图像。
+ * @plugindesc (v1.0) Permite customizar a imagem do cursor do destino.
  * @author Moghunter
  *
  * @param X-Axis Offset
- * @desc 光标的X轴位置。
+ * @desc Posição X-Axis do cursor.
  * @default 0
  *
  * @param Y-Axis Offset
- * @desc 光标的Y轴位置。
+ * @desc Posição Y-Axis do cursor.
  * @default 0 
  *
  * @param Smooth Movement
- * @desc 启用平滑移动。
+ * @desc Ativar movimento suave.
  * @default true
  *
  * @param Zoom Animation
- * @desc 启用缩放动画。
+ * @desc Ativar a animação de zoom.
  * @default false
  *
  * @param Blink Animation
- * @desc 启用闪烁动画。
+ * @desc Ativar a animação de piscar.
  * @default false
  *
  * @param Float Animation
- * @desc 启用悬浮动画。
+ * @desc Ativar a animação de levitação.
  * @default true
  *
  * @param Blend Mode
- * @desc 混合模式设置（0..2）。
+ * @desc Definição do modo de blend. (0..2)
  * @default 0
  *
  * @param Rotation Speed
- * @desc 图像旋转速度设置。
+ * @desc Definição da velocidade de rotação da imagem.
  * @default 0 
  * 
  * @param Number of Frames
- * @desc 设置图像的帧数。
- *  图像将按帧数划分。
+ * @desc Definição da quantidade de frames da imagem.
+ * A imagem será dividida pela quantidade de frames.
  * @default 1
  *
  * @param Animation Speed
- * @desc 设置帧动画的速度。
+ * @desc Definição da velocidade da animação de frames.
  * @default 4
  *
  * @help  
@@ -53,20 +53,20 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 允许自定义目标光标的图像。
- * - 图像帧动画。
- * - 平滑移动。
- * - 允许启用或禁用缩放或渐变效果。
-  - *
+ * Permite customizar a imagem do cursor do destino.
+ * - Animação por frames de imagens.
+ * - Movimento suave.
+ * - Permiter ativar ou desativar os efeitos de zoom ou fade.
+ *
  * =============================================================================
  * UTILIZAÇÃO
  * ============================================================================= 
- * 需要图像文件。
+ * Serão necessários as imagens.
  *
  * Destination.png
  * Destination_Shadow.png
  *
- * 将图像保存到文件夹（img/system/）中。
+ * Grave a imagem na pasta (img/system/) 
  */
 
 //=============================================================================

@@ -1,5 +1,5 @@
 /*:
- * @plugindesc 允许开发者通过一个新的标题前场景，在运行游戏之前预加载特定的音频和图片。
+ * @plugindesc Allows developers to preload specific audio and images before running the game through a new pre-title scene.
  * @author SumRndmDde
  *
  * @param Custom Background
@@ -378,71 +378,82 @@
  * Version 1.02
  * SumRndmDde
  *
-  *
- * 该插件允许开发者在通过新的标题前场景运行游戏之前，预加载特定的音频和图片。
- * *
-     *
+ *
+ * This plugin allows developers to preload specific audio and images before 
+ * running the game through a new pre-title scene.
+ *
+ *
  * ==============================================================================
  *  Preload Options
  * ==============================================================================
  *
- * 对于所有的音频和图片文件夹，您有四个预加载文件的选项：none、custom、important、all。
- * *
-     *
+ * For all of the audio and img folders, you have four options for preloading
+ * files: none, custom, important, all.
+ *
+ *
  *   none
  *
- * 如果预加载设置为“none”，该文件夹中的文件将不会被预加载。
- * *
-  *
+ * If a preload is set to "none", no files from that folder will be preloaded.
+ *
+ *
  *   custom: f1, f2, ...
  *
- * 如果设置为“custom”，可以选择特定的文件进行预加载。只需输入文件名，不带扩展名，并用逗号分隔每个文件名。例如：custom: Battle1, Battle2, Theme6。
- * *
-     *
+ * If set to "custom", specific files can be selected to be preloaded.
+ * Simply input the filenames, no extensions, and separate each with a comma.
+ * For example - custom: Battle1, Battle2, Theme6
+ *
+ *
  *   important
  *
- * 如果设置为“important”，则被认为“重要”的文件将被预加载。每个文件夹中被认为“重要”的文件不同。例如，重要的BGM包括数据库中指定的文件，重要的动画图片包括所有在动画中使用的图片等。
- * *
-     *
+ * If set to "important", then files that are deemed "important" will be
+ * preloaded. What's considered "important" is different for each folder. For
+ * example, important BGMs include ones specified in the database, important
+ * Animation Images include all images used in animations, etc.
+ *
+ *
  *   all
  *
- * 如果设置为“all”，文件夹中的所有文件都会被预加载。
-* 此功能仅在支持Node.js的平台上可用。*
-     *
+ * All files within the folder will be preloaded.
+ * This feature can only be used on Node.js supported platforms.
+ *
+ *
  * ==============================================================================
  *  Plugin Commands
  * ==============================================================================
  *
- * 如果您希望手动预加载游戏中的音频或图片，可以使用以下插件命令：
- * *
-     *
+ * If you wish to manually preload audio or images in game, the following
+ * Plugin Commands can be used:
+ *
+ *
  *   PreloadAudio [folder] [name]
  *
- * 将“folder”替换为音频文件夹之一，将“name”替换为该文件夹中的文件名。
-* 例如 - PreloadAudio bgm Theme6。
+ * Replace "folder" with one of the audio folders, and replace "name" with one of
+ * the file names within that folder.
  * For example - PreloadAudio bgm Theme6
  *
-  *
+ *
  *   PreloadImage [folder] [name] [hue]
  *
- * 将“folder”替换为图片文件夹之一，将“name”替换为该文件夹中的文件名。您还可以使用可选的“hue”参数，使预加载的图片预加载特定的色调。
- * 例如 - PreloadImage titles1 Book 0。
- * *
-  *
+ * Replace "folder" with one of the img folders, and replace "name" with one of
+ * the file names within that folder. You can also use the optional "hue"
+ * argument to have the preloaded image preload a specific hue.
+ * For example - PreloadImage titles1 Book 0
+ *
+ *
  * ==============================================================================
  *  End of Help File
  * ==============================================================================
  * 
  * Welcome to the bottom of the Help file.
  *
-  *
+ *
  * Thanks for reading!
  * If you have questions, or if you enjoyed this Plugin, please check
  * out my YouTube channel!
  *
  * https://www.youtube.com/c/SumRndmDde
  *
-  *
+ *
  * Until next time,
  *   ~ SumRndmDde
  *

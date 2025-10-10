@@ -29,7 +29,6 @@ function customSkillNames(id){
 $dataSkills[id].name = a;
 }
 
-
 /*-------------------------------修改装备位置------------------------------------------*/
 
 Window_EquipSlot.prototype.itemRect = function(index) {

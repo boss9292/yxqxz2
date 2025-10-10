@@ -3,7 +3,7 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v2.0) 在标题屏幕上添加粒子。
+ * @plugindesc (v2.0) Adiciona partículas na tela de título.
  * @author Moghunter
  *
  * @param P1 Visible
@@ -286,9 +286,9 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在标题屏幕上添加粒子。
+ * Adiciona partículas na tela de título.
  *
- * 将图片保存到文件夹中。
+ * Grave as imagens na pasta.
  *
  * img/titles2/
  *
@@ -359,7 +359,7 @@ Scene_Title.prototype.createTitleField = function() {
     this._titleField = new Sprite();
 	this.addChild(this._titleField);
 };
-
+  
 //==============================
 // * Create Background
 //==============================
@@ -368,7 +368,7 @@ Scene_Title.prototype.createForeground = function() {
 	this.createParticles();
     _mog_titleparticles_createForeground.call(this);
 };  
-
+  
 //==============================
 // * Create Particles
 //==============================
@@ -420,7 +420,7 @@ TitleParticles.prototype.getData = function() {
 	 this._img._ch2 = this._img._ch * 3;
 	 this.createParticles();
 };	
-
+ 
 //==============================
 // * create Particles
 //==============================

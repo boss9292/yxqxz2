@@ -1529,6 +1529,7 @@ Window_ObjectInfo.prototype.initialize = function(windowSet) {
 	this.opacity = Number(this._windowSet.WindowOpacity);
 };
 
+
 Window_ObjectInfo.prototype.loadWindowskin = function () {
 	this.windowskin = ImageManager.loadSystem(String(this._windowSet.WindowSkin));
 };
@@ -2899,7 +2900,6 @@ Scene_STS.prototype.refreshActor = function () {
 		this._objInfoWindow.setActor(this.actor());
 	}
 };
-
 }//Imported.FTKR_STS
 
 //=============================================================================

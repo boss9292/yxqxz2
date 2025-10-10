@@ -11,28 +11,29 @@ Yanfly.IS = Yanfly.IS || {};
 
 //=============================================================================
  /*:
- * @plugindesc v1.06 玩家现在可以通过物品合成系统在游戏中制作自己的物品。
+ * @plugindesc v1.06 Players can now craft their own items in-game
+ * through an item synthesis system.
  * @author Yanfly Engine Plugins
  *
  * @param ---General---
  * @default
  *
  * @param Synthesis Command
- * @desc 这是用于进入物品合成菜单的文本。
+ * @desc This is the text used for going to the item synthesis menu.
  * @default Synthesis
  *
  * @param Show Command
- * @desc 默认情况下在主菜单中显示合成命令吗？
+ * @desc Show the Synthesis command in the main menu by default?
  * NO - false     YES - true
  * @default true
  *
  * @param Enable Command
- * @desc 默认情况下启用主菜单中的合成命令吗？
+ * @desc Enable the Synthesis command in the main menu by default?
  * NO - false     YES - true
  * @default true
  *
  * @param Auto Place Command
- * @desc 允许该插件决定菜单的位置吗？
+ * @desc Allow this plugin to decide the menu placement position?
  * NO - false     YES - true
  * @default true
  *
@@ -40,23 +41,23 @@ Yanfly.IS = Yanfly.IS || {};
  * @default
  *
  * @param Item Command
- * @desc 用于合成物品的命令文本。
+ * @desc The command text used for synthesizing items.
  * @default Craft Item
  *
  * @param Weapon Command
- * @desc 用于合成武器的命令文本。
+ * @desc The command text used for synthesizing weapons.
  * @default Craft Weapon
  *
  * @param Armor Command
- * @desc 用于合成盔甲的命令文本。
+ * @desc The command text used for synthesizing armors.
  * @default Craft Armor
  *
  * @param Finish Command
- * @desc 退出合成场景的命令文本。
+ * @desc The command text used for exiting the synthesis scene.
  * @default Finish
  *
  * @param Text Alignment
- * @desc 如何对命令窗口中的文本进行对齐。
+ * @desc How to align the text for the command window.
  * left     center     right
  * @default center
  *
@@ -64,60 +65,62 @@ Yanfly.IS = Yanfly.IS || {};
  * @default
  *
  * @param Collected Recipes
- * @desc 用于表示收集的总配方的文本。
-  如果不想显示此内容，请留空。
+ * @desc Text used to represent total recipes collected.
+ * Leave this blank if you don't wish to show this.
  * @default Collected Recipes
  *
  * @param Crafted Items
- * @desc 用于表示收集的食谱总数的文本。
-  如果不想显示此内容，请留空。
+ * @desc Text used to represent total items crafted.
+ * Leave this blank if you don't wish to show this.
  * @default Crafted Items
  *
  * @param Crafted Weapons
- * @desc 用于表示制作的武器总数的文本。
-  如果不想显示此内容，请留空。
+ * @desc Text used to represent total weapons crafted.
+ * Leave this blank if you don't wish to show this.
  * @default Crafted Weapons
  *
  * @param Crafted Armors
- * @desc 用于表示制作的盔甲总数的文本。
-  如果不想显示此内容，请留空。
+ * @desc Text used to represent total armors crafted.
+ * Leave this blank if you don't wish to show this.
  * @default Crafted Armors
  *
  * @param ---List Window---
  * @default
  *
  * @param Equipped Recipes
- * @desc 检查装备物品中的配方？
+ * @desc Check recipes from equipped items?
  * NO - false     YES - true
  * @default true
  *
  * @param Mask Unknown
- * @desc 遮罩尚未创建的物品名称？
+ * @desc Mask the names of items that haven't been created yet?
  * NO - false     YES - true
  * @default true
  *
  * @param Mask Text
- * @desc 这将用于遮罩尚未创建的物品名称中的每个字母，以便合成。
+ * @desc This will be used to mask over each letter for unknown item
+ * names that are to be synthesized.
  * @default ?
  *
  * @param Mask Italic
- * @desc 导致未知物品的名称以斜体显示。
+ * @desc Causes the name for unknown items to appear in italic.
  * @default true
-  *
+ *
  * @param Mask Help Text
- * @desc 如果该项目被屏蔽，以下文本将显示在帮助窗口中。
+ * @desc This is the text that will be displayed in the help window
+ * if the item is masked.
  * @default This item has not been synthesized yet.
  *
  * @param Ingredients Text
- * @desc 这是用来描述成分列表的文本。
+ * @desc This is the text used to describe the Ingredients list.
  * @default Ingredients
  *
  * @param Amount Text
- * @desc 这是用来描述合成量的文本。
+ * @desc This is the text used for the amount to synthesize.
  * @default Quantity
  *
  * @param Quantity Text Size
- * @desc 这是用于物品数量的文本大小。
+ * @desc This is the text size used for the item quantity.
  * Default: 28
  * @default 20
  *
@@ -125,56 +128,71 @@ Yanfly.IS = Yanfly.IS || {};
  * @default
  *
  * @param Default SE
- * @desc 这是在合成物品时播放的默认声音效果（SE）。
-  这是区分大小写的。不要包含扩展名。
+ * @desc This is the default SE played when synthesizing an item.
+ * This is case sensitive. Do not include the extension.
  * @default Twine
-  *
+ *
  * @param Default Volume
- * @desc 这是合成物品时的默认音量。
+ * @desc This is the default volume when synthesizing an item.
  * @default 100
  *
  * @param Default Pitch
- * @desc 这是合成物品时的默认音高。
+ * @desc This is the default pitch when synthesizing an item.
  * @default 100
-  *
+ *
  * @param Default Pan
- * @desc 这是合成物品时的默认平衡。
+ * @desc This is the default pan when synthesizing an item.
  * @default 0
-  *
+ *
  * @help
  * ============================================================================
  * Introduction
  * ============================================================================
  *
- * 物品合成现在是大多数RPG中相当常见的一个方面，玩家在获得配方后可以制作自己的物品。这个插件使得玩家在获得这些配方后能够进行物品合成。配方可以以物品、武器和/或盔甲的形式出现，配方中记录了他们可以制作的物品、武器和/或盔甲。这些物品可以通过主菜单和/或合成地点进行制作！
-  *
+ * Item synthesis is now a pretty common aspect of most RPG's where the player
+ * can craft their own items after acquiring recipes. This plugin enables your
+ * players to be able to do that after acquiring the said recipes. Recipes can
+ * come in the form of items, weapons, and/or armors and transcribed in them
+ * are what items, weapons, and/or armors they can make. These items can be
+ * made from the main menu and/or synthesis locations!
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 为了让玩家能够制作某个物品，该物品必须包含在玩家拥有的物品的配方标签中。
-  *
+ * To allow the player the ability to craft a certain item, that item must be
+ * included in a recipe notetag in an item that the player possesses.
+ *
  * Item, Weapon, and Armor Notetags:
  *   <Item Recipe: x>
  *   <Item Recipe: x, x, x>
  *   <Item Recipe: x to y>
- *   这将把该物品转变为x物品的配方。只要整个队伍拥有该物品，玩家只要具备适当数量的材料，就可以合成x物品。
- *   * Note: 没有名称的条目将不会被包括在内。没有同时具备两个条件的条目也不会被包括。
- *   没有成分列表和合成成本的条目将不会被包括在内。
+ *   This will change this item into a recipe for x item(s). As long as this
+ *   item is in possession by the party as a whole, item(s) x can be
+ *   synthesized by the player provided that the player has the proper quantity
+ *   of ingredients.
+ *   * Note: Entries without names will not be included. Entries without both a
+ *   synthesis cost and without an ingredient list will not be included.
  *
  *   <Weapon Recipe: x>
  *   <Weapon Recipe: x, x, x>
  *   <Weapon Recipe: x to y>
- *   这将把该物品转换为 x 武器的配方。只要该物品由整个队伍拥有，玩家只要拥有足够的材料数量，就可以合成 x 武器。
- *   * Note: 没有名称的条目将不会被包含。没有完整信息的条目也不会被包括。
- *   没有合成成本和配料清单的条目将不会被包含。
+ *   This will change this item into a recipe for x weapon(s). As long as this
+ *   item is in possession by the party as a whole, weapon(s) x can be
+ *   synthesized by the player provided that the player has the proper quantity
+ *   of ingredients.
+ *   * Note: Entries without names will not be included. Entries without both a
+ *   synthesis cost and without an ingredient list will not be included.
  *
  *   <Armor Recipe: x>
  *   <Armor Recipe: x, x, x>
  *   <Armor Recipe: x to y>
- *   这将把该物品转变为x护甲的配方。只要该物品由整个队伍拥有，玩家只要拥有足够的材料，就可以合成x护甲。
- *   * Note: 没有名称的条目将不会被包括在内。没有同时包含两个…的条目也将不会被包括。
- *   没有合成成本和成分清单的条目将不会被包括在内。
+ *   This will change this item into a recipe for x armor(s). As long as this
+ *   item is in possession by the party as a whole, armor(s) x can be
+ *   synthesized by the player provided that the player has the proper quantity
+ *   of ingredients.
+ *   * Note: Entries without names will not be included. Entries without both a
+ *   synthesis cost and without an ingredient list will not be included.
  *
  *   <Synthesis Ingredients>
  *     item id
@@ -187,16 +205,25 @@ Yanfly.IS = Yanfly.IS || {};
  *     named item
  *     named item: x
  *   </Synthesis Ingredients>
- * 使用上述标签将把这些物品设置为玩家合成所需的材料。
-  将“id”替换为正确的物品、武器或盔甲ID。如果没有使用“:x”，则数据库将注册为仅需要该物品的1个作为材料。如果使用“gold: x”，则表示合成该物品所需的金币数量。
- *    *
- * 如果您使用的是命名条目，将优先考虑物品、武器和盔甲中的最高ID。
-   *
- * * Note: 如果您使用的是物品核心，独立物品不能成为配方的原料，因此将自动被忽略。
-     *
+ *   Using the above tag in an item will set those items as the ingredients
+ *   required for the player to synthesize. Replace "id" with the proper item,
+ *   weapon, or armor ID's. If no ":x" is used, the database will register that
+ *   as only needing 1 of that item as an ingredient. If "gold: x" is used,
+ *   that will be the cost required to synthesize the item.
+ *
+ *   If you are using named entries, priority will be given to the highest ID
+ *   in the order of items, weapons, then armors.
+ *
+ *   * Note: If you are using Item Core, Independent Items cannot become an
+ *   ingredient for a recipe and will therefore be automatically omitted.
+ *
  *   <Mask Name: x>
- * 如果您正在隐藏未知物品的名称，您可以使用x更改显示的未知物品文本。这将导致游戏使用掩码名称，而不是通常的???（如果您正在使用的话）来隐藏该物品。这可以让玩家大致了解他们可能在合成的物品，比如“奇怪的液体”或“奇异的水晶”。
-   *
+ *   If you are masking unknown items' names, you can change the text shown for
+ *   the unknown item with x. This will cause the game to use the mask name
+ *   instead of the usual ??? (if that's what you're using) to mask the item.
+ *   This can give a player a general idea of what they may be synthesizing
+ *   such as "Strange Liquid" or "Weird Crystal".
+ *
  * ============================================================================
  * Plugin Commands
  * ============================================================================
@@ -204,23 +231,25 @@ Yanfly.IS = Yanfly.IS || {};
  * The following are Plugin Commands you may use with events.
  *
  * Plugin Command:
- *   OpenSynthesis          从现场打开合成场景。
- *   ShowSynthesis          从主菜单显示合成命令。
- *   HideSynthesis          从主菜单隐藏合成命令。
- *   EnableSynthesis        启用主菜单中的合成命令。
- *   DisableSynthesis      禁用主菜单中的合成命令。
+ *   OpenSynthesis          Opens up the Synthesis Scene from the field.
+ *   ShowSynthesis          Shows the Synthesis command from the main menu.
+ *   HideSynthesis          Hides the Synthesis command from the main menu.
+ *   EnableSynthesis        Enables the Synthesis command from the main menu.
+ *   DisableSynthesis       Disables the Synthesis command from the main menu.
  *
- * 对于那些希望让玩家只合成特定配方的人，
-  可以使用以下命令。
- * *
+ * For those who wish to make the player synthesize only specific recipes, you
+ * can use the following command.
+ *
  *   OpenSynthesis Item 15 Recipe
  *   - or -
  *   OpenSynthesis Weapon 20 Recipe
  *   - or -
  *   OpenSynthesis Armor 30 Recipe
  *
- * 这将使得合成菜单在打开时，只允许合成物品15、武器20或护甲30的配方，而不需要这些物品，并且不会显示玩家库存中的任何配方物品。
-  *
+ * This will make the synthesis menu, when opened up, only allow the recipes of
+ * the Item 15, Weapon 20, or Armor 30 without needing it and not showing the
+ * recipes of any recipe items within the player's inventory.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -253,7 +282,7 @@ Yanfly.IS = Yanfly.IS || {};
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -371,7 +400,7 @@ DataManager.processISNotetags1 = function(group, type) {
     obj.synthSeVol = Yanfly.Param.ISDefVol;
     obj.synthSePitch = Yanfly.Param.ISDefPitch;
     obj.synthSePan = Yanfly.Param.ISDefPan;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -816,7 +845,7 @@ Window_SynthesisStatus.prototype.drawCraftedItems = function(dy) {
     var fmt = '%1/%2'
     text = fmt.format($gameSystem.synthedItems().length,
       Yanfly.IS.SynthesisItemTotal);
-    this.drawText(text, 0, dy, dw-30, 'right');//ͼ������
+    this.drawText(text, 0, dy, dw-30, 'right');//ͼ������
     return dy + this.lineHeight();
 };
 
@@ -872,16 +901,16 @@ Window_SynthesisList.prototype.initialize = function(commandWindow) {
     var wy = commandWindow.y + commandWindow.height;
     var ww = this.windowWidth();
     var wh = Graphics.boxHeight - wy;
-    Window_Selectable.prototype.initialize.call(this, 0, wy, ww, wh);//����б���
+    Window_Selectable.prototype.initialize.call(this, 0, wy, ww, wh);//����б���
     this.refresh();
 };
 
 Window_SynthesisList.prototype.maxCols = function() {
-  return 3;//�б�����
+  return 3;//�б�����
 };
 
 Window_SynthesisList.prototype.windowWidth = function() {
-    return Graphics.boxWidth / 1.4;//�б�ռ��
+    return Graphics.boxWidth / 1.4;//�б�ռ��
 };
 
 
@@ -963,7 +992,7 @@ Window_SynthesisList.prototype.drawItem = function(index) {
 Window_SynthesisList.prototype.drawItemName = function(item, x, y, width) {
     if (!item) return;
     if ($gameSystem.hasSynthed(item)) {
-      Window_Base.prototype.drawItemName.call(this, item, x, y, width);//�����ú�����
+      Window_Base.prototype.drawItemName.call(this, item, x, y, width);//�����ú�����
       return;
     }
     var iconBoxWidth = Window_Base._iconWidth + 4;
@@ -978,7 +1007,7 @@ Window_SynthesisList.prototype.drawItemName = function(item, x, y, width) {
         text = Yanfly.Util.maskString(text, Yanfly.Param.ISMaskText);
       }
     }
-    this.drawText(text, x + iconBoxWidth+5, y, width - iconBoxWidth);//�б��ʺ�
+    this.drawText(text, x + iconBoxWidth+5, y, width - iconBoxWidth);//�б��ʺ�
     this.contents.fontItalic = false;
 };
 
@@ -1010,7 +1039,7 @@ Window_SynthesisIngredients.prototype = Object.create(Window_Base.prototype);
 Window_SynthesisIngredients.prototype.constructor = Window_SynthesisIngredients;
 
 Window_SynthesisIngredients.prototype.initialize = function(wx, wy, ww, wh) {
-    Window_Base.prototype.initialize.call(this, wx, wy, ww, wh+70);//�ұ��б�
+    Window_Base.prototype.initialize.call(this, wx, wy, ww, wh+70);//�ұ��б�
 };
 
 Window_SynthesisIngredients.prototype.refresh = function(item) {
@@ -1060,7 +1089,7 @@ Window_SynthesisIngredients.prototype.drawItemQuantity = function(index, wy) {
       this.changeTextColor(this.powerDownColor());
     }
     var text = String(Yanfly.Util.toGroup(quantity));
-    this.drawText(text, -10, wy, ww, 'right');//�������
+    this.drawText(text, -10, wy, ww, 'right');//�������
 }
 
 Window_SynthesisIngredients.prototype.drawItemSynthCost = function(item, wy) {
@@ -1240,7 +1269,7 @@ Window_SynthesisNumber.prototype.drawItemQuantity = function(index, wy) {
       this.changeTextColor(this.powerDownColor());
     }
     var text = String(Yanfly.Util.toGroup(quantity));
-    this.drawText(text, -10, wy, ww, 'right');//����������
+    this.drawText(text, -10, wy, ww, 'right');//����������
 }
 
 Window_SynthesisNumber.prototype.drawItemSynthCost = function(item, wy) {

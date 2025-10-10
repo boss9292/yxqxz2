@@ -11,37 +11,37 @@ Yanfly.AVar = Yanfly.AVar || {};
 
 //=============================================================================
  /*:
-
  * @plugindesc v1.03 好感度系统，放在YEP_StatusMenuCore.js之后
  * @author Yanfly Engine Plugins
  *
  * @param Command Name
- * @desc 这是在状态菜单命令列表中使用的命令名称文本。
+ * @desc This is the text used for the command name in the Status
+ * Menu command List
  * @default Variables
  *
  * @param Global Column 1
- * @desc 这是对所有角色显示的变量列表。
-  - 用空格分隔每个变量ID。
+ * @desc This is a list of variables that appear for all actors.
+ * Separate each variable ID with a space.
  * @default 1 2 3 4
  *
  * @param Global Column 2
- * @desc 这是对所有角色显示的变量列表。
-  - 用空格分隔每个变量ID。
+ * @desc This is a list of variables that appear for all actors.
+ * Separate each variable ID with a space.
  * @default 5 6 7 8
  *
  * @param Global Column 3
- * @desc 这是对所有角色显示的变量列表。
-  - 用空格分隔每个变量ID。
+ * @desc This is a list of variables that appear for all actors.
+ * Separate each variable ID with a space.
  * @default
  *
  * @param Global Column 4
- * @desc 这是对所有角色显示的变量列表。
-  - 用空格分隔每个变量ID。
+ * @desc This is a list of variables that appear for all actors.
+ * Separate each variable ID with a space.
  * @default
  *
  * @param Hidden Variables
- * @desc 在游戏开始时从状态菜单中隐藏这些变量。
-  - 用空格分隔每个变量ID。
+ * @desc Hide these variables from the status menu at the start
+ * of the game. Separate each variable ID with a space.
  * @default
  *
  * @help
@@ -49,58 +49,64 @@ Yanfly.AVar = Yanfly.AVar || {};
  * Introduction
  * ============================================================================
  *
- * 这个插件需要 YEP_StatusMenuCore.js。
- * 将此插件放置在插件管理器中的 YEP_StatusMenuCore.js 下方。
- * *
- * 这个插件允许你将变量放入状态菜单核心，在一个独特的页面中显示为角色数据。这些变量可以来自全局或每个角色的单独来源。
-  - 在参数中找到的全局列中的变量将显示在所有角色中。
-  - 在角色的备注框中定义的变量将在显示时为该角色列出。
- * *
- * 如果你希望将角色变量标签放置在状态菜单中的特定位置，
-  - 请在状态菜单核心的命令顺序参数中输入“Variables”（不带引号）。
-  - 如果没有在其中找到，它会自动排序到“Custom”标签中。
- * *
+ * This plugin requires YEP_StatusMenuCore.js.
+ * Place this plugin under YEP_StatusMenuCore.js in the Plugin Manager.
+ *
+ * This plugin lets you place variables into the Status Menu Core in a unique
+ * page for display as actor data. These variables can come from a global or
+ * individual source per actor. Variables listed in the Global Columns found in
+ * the parameters will be listed for all actors. Variables defined in the actor
+ * noteboxes will be listed for that actor when displayed.
+ *
+ * If you wish to place the Actor Variables tab in the Status Menu in a
+ * specific spot, place 'Variables' without the quotes in the Status Menu
+ * Core's Command Order parameter. If it's not present there, it will
+ * automatically order itself in the 'Custom' tab.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 使用以下备注标签在状态菜单中显示变量。
+ * Use the following notetags to display variables in your Status Menu.
  *
- * 角色备注标签：
+ * Actor Notetags:
  *   <Column x Variables: y>
  *   <Column x Variables: y, y, y>
  *   <Column x Variables: y to z>
- *   这将在第 x 列（第 1 到第 4 列）显示变量 y。如果使用 y 到 z 的备注标签，这将显示从 y 到 z 的所有变量。
- *    *
+ *   This will display in column x (1 through 4) the variable(s) y. If using
+ *   the y to z notetag, this will display all the variables from y to z.
+ *
  * ============================================================================
  * Variable Icons and Display
  * ============================================================================
  *
- * 要显示图标并更改变量的显示方式，可以在变量编辑器中像文本代码一样写变量名称。
-  *
- * 例如，像这样 \i[42]变量名称 会显示一个图标。
+ * To display icons and change the display of your variables, write the name
+ * of your variables like text codes in the variable editor.
  *
- * 然而，如果你希望添加不显示的备注，可以将备注放在 << 和 >> 之间。
- *  For example:
-  *
+ * A variable name like this \i[42]Variable Name will show up with an icon.
+ *
+ * However, if you wish to make notes that do not appear, you can place the
+ * notes between << and >>. For example:
+ *
  * Hello <<You can't see me>>World!
  *
- * 会显示为 'Hello World!'，因为有 << 和 >> 标记。
+ * will show up as 'Hello World!' because of the << and >> markers.
  *
  * ============================================================================
  * Plugin Commands
  * ============================================================================
  *
- * 这些是插件命令，用于在游戏中隐藏/显示特定的变量。
- * *
+ * These are plugin commands to allow you to hide/show specific variables
+ * throughout your game.
+ *
  * Plugin Command:
  *
  * HideActorVariable 1
- * 隐藏变量1，使其不在角色状态菜单中显示。
- * *
+ * Hides variable 1 from being shown in the actor status menu.
+ *
  * ShowActorVariable 2
- * 禁用变量2在角色状态菜单中的任何隐藏属性。
- * *
+ * Disables any hidden properties for variable 2 in the actor status menu.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -119,7 +125,7 @@ Yanfly.AVar = Yanfly.AVar || {};
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_StatusMenuCore) {
 
@@ -168,7 +174,7 @@ DataManager.processAVarNotetags = function(group) {
     obj.varColumn2 = JsonEx.makeDeepCopy(Yanfly.Param.AVarColumn2);
     obj.varColumn3 = JsonEx.makeDeepCopy(Yanfly.Param.AVarColumn3);
     obj.varColumn4 = JsonEx.makeDeepCopy(Yanfly.Param.AVarColumn4);
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1a)) {

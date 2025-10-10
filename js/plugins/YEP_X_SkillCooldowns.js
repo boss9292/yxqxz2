@@ -12,7 +12,8 @@ Yanfly.SCD.version = 1.12;
 
 //=============================================================================
  /*:
- * @plugindesc v1.12 (Requires YEP_SkillCore.js) 冷却时间可以应用于技能，以防止技能被连续使用。
+ * @plugindesc v1.12 (Requires YEP_SkillCore.js) Cooldowns can be applied
+ * to skills to prevent them from being used continuously.
  * @author Yanfly Engine Plugins
  *
  * @param ---Cooldown---
@@ -20,7 +21,7 @@ Yanfly.SCD.version = 1.12;
  *
  * @param Cooldown Format
  * @parent ---Cooldown---
- * @desc 这是用于冷却时间的文本格式。
+ * @desc This is the text format used for cooldowns.
  * %1 - Turns Remaining
  * @default %1CD
  *
@@ -28,7 +29,7 @@ Yanfly.SCD.version = 1.12;
  * @parent ---Cooldown---
  * @type number
  * @min 0
- * @desc 这是用于冷却时间的字体大小。
+ * @desc This is the font size used for cooldowns.
  * Default: 28
  * @default 20
  *
@@ -37,39 +38,42 @@ Yanfly.SCD.version = 1.12;
  * @type number
  * @min 0
  * @max 31
- * @desc 调整用于冷却时间的文本颜色。
+ * @desc Adjusts the text color used for cooldowns.
  * @default 6
  *
  * @param Cooldown Icon
  * @parent ---Cooldown---
  * @type number
  * @min 0
- * @desc 用于冷却时间的图标
+ * @desc What icon to be used for cooldowns.
  * Use 0 for no icon.
  * @default 75
  *
  * @param Cooldown After Battle
  * @parent ---Cooldown---
  * @type number
- * @desc 战斗后冷却时间是如何处理的？
+ * @desc How are cooldowns handled after battle?
  * @default -10
  *
  * @param Cooldown Steps
  * @parent ---Cooldown---
  * @type number
  * @min 0
- * @desc 在战斗外，玩家必须在地图上行走多少步才能使每个冷却时间减少 1。
+ * @desc Outside of battle, this is how many steps on the map the
+ * player must walk to drop each cooldown by 1.
  * @default 5
  *
  * @param Cooldown Bypass
  * @parent ---Cooldown---
- * @desc 这是一个技能列表，这些技能不能处于冷却状态，例如攻击、守卫等技能。
+ * @desc This is a list of skills that cannot be on cooldown so that
+ * way, skills like Attack, Guard.
  * @default 1 2 3 4 5 6 7
  *
  * @param Cooldown Bypass List
  * @parent ---Cooldown---
  * @type skill[]
- * @desc 这是一个技能列表，这些技能不能处于冷却状态，例如攻击、守卫等技能。需要RPG Maker MV 1.5.0及以上版本。
+ * @desc This is a list of skills that cannot be on cooldown so that
+ * way, skills like Attack, Guard. Requires RPG Maker MV 1.5.0+
  * @default []
  *
  * @param ---Warmup---
@@ -77,7 +81,7 @@ Yanfly.SCD.version = 1.12;
  *
  * @param Warmup Format
  * @parent ---Warmup---
- * @desc 这是热身使用的文本格式。
+ * @desc This is the text format used for warmups.
  * %1 - Turns Remaining
  * @default %1WU
  *
@@ -85,7 +89,7 @@ Yanfly.SCD.version = 1.12;
  * @parent ---Warmup---
  * @type number
  * @min 1
- * @desc 这是热身使用的字体大小。
+ * @desc This is the font size used for warmups.
  * Default: 28
  * @default 20
  *
@@ -94,14 +98,14 @@ Yanfly.SCD.version = 1.12;
  * @type number
  * @min 0
  * @max 31
- * @desc 调整热身使用的文本颜色。
+ * @desc Adjusts the text color used for warmups.
  * @default 4
  *
  * @param Warmup Icon
  * @parent ---Warmup---
  * @type number
  * @min 0
- * @desc 应该使用什么图标来表示热身。
+ * @desc What icon to be used for warmups.
  * Use 0 for no icon.
  * @default 75
  *
@@ -113,15 +117,15 @@ Yanfly.SCD.version = 1.12;
  * @type boolean
  * @on Time-Based
  * @off Turn-Based
- * @desc 如果战斗系统是基于回合的，那么是否使用时间来代替回合来计算冷却时间。
- *  NO - false   YES - true
+ * @desc If a battle system is Tick-based, use time instead
+ * of turns for cooldowns? NO - false   YES - true
  * @default false
  *
  * @param Turn Time
  * @parent ---Battle Core---
  * @type number
  * @min 1
- * @desc 多少个刻钟（ticks）必须经过才能等于1个冷却回合？
+ * @desc How many ticks must pass to equal 1 cooldown turn?
  * @default 100
  *
  * @help
@@ -129,169 +133,244 @@ Yanfly.SCD.version = 1.12;
  * Introduction
  * ============================================================================
  *
- * 此插件需要 YEP_SkillCore 插件。请确保此插件位于插件列表中的 YEP_SkillCore 插件下方。
- * *
- * 此插件允许您为技能设置冷却时间。冷却时间是对技能的限制，用以防止技能被频繁使用。
- * *
+ * This plugin requires YEP_SkillCore.
+ * Make sure this plugin is located under YEP_SkillCore in the plugin list.
+ *
+ * This plugin allows you to give your skills cooldowns. Cooldowns are a limit
+ * enforced on a skill to prevent them from being used constantly.
+ *
  * ============================================================================
  * Cooldown Types
  * ============================================================================
  *
  * Cooldown (Standard)
- * 标准冷却时间仅在技能有需要支付的冷却时间时生效。当技能被使用时，按照冷却时间的指示，技能在接下来的x回合内无法再次使用。
-    有多种方式可以缩短冷却时间。首先，最基本的方式是等待。在战斗中，每回合的等待都会使冷却时间减少1回合。技能等可以用来加速这一过程。
-    其次，完成战斗也会减少冷却时间。结束战斗后，所有技能的冷却时间将减少一定量（可以在参数中定义）。
-    第三，在地图上行走也能减少冷却时间。每走一定步数，技能的冷却时间就会减少。
- * *
+ * The standard cooldown only occurs if the skill has a cooldown to pay. When
+ * used, the skill cannot be used for x turns as indicated by the cooldown.
+ * There are a number of things that contribute to cooldowns going down. The
+ * first would be simply waiting. Each turn in battle causes a cooldown to
+ * drop by 1 turn. Skills and the such can be used to speed up this process.
+ * The second would be to finish battles. Finishing a battle will cause all
+ * cooldowns to drop by a certain amount (can be defined in the parameters).
+ * And the third would be walking on the field map. Every certain amount of
+ * steps allow a skill's cooldown to decrease.
+ *
  * Warmups
- * 就大多数情况而言，预热和冷却时间的作用相同：它们都防止技能在计时结束前被使用。然而，二者的区别在于，预热只会在战斗开始时出现一次。如果技能有预热计时器，它会在进入战斗时触发，并在战斗结束后立即消失。预热不会叠加在已有的冷却时间上。如果技能处于预热阶段时，已有冷却时间正在进行，预热和冷却时间会同时更新。
-    *
+ * As far as most things go, Warmups do the same thing as Cooldowns: prevent
+ * skills from being used until their timer is up. The difference, however, is
+ * that warmups only occur once during battle: at the very start of it. If a
+ * skill has a warmup timer, it will trigger the moment it goes into battle
+ * and instantly disappear after battle. Warmups do not stack on top of any
+ * existing cooldowns. If a cooldown is already occurring when a skill is in
+ * the warmup phase, both the warmup and cooldown simultaneously update.
+ *
  * Linked Cooldowns
- * 链接冷却时间发生在一个技能的使用导致所有者技能库中的另一个技能进入冷却状态时。此冷却类型的所有其他属性与标准冷却时间相同。如果定义了此值，链接冷却时间将优先于技能类型冷却时间和全局冷却时间。
-    *
+ * A linked cooldown occurs when a skill that's used causes another skill in
+ * the owner's skill library to have a cooldown. All other attributes of this
+ * cooldown are the same as a standard cooldown's. This cooldown type will take
+ * priority over Skill Type Cooldowns and Global Cooldowns if this value is
+ * defined.
+ *
  * Skill Type Cooldowns
- * 当技能类型冷却时间发生时，所有在战斗者技能库中与匹配的技能类型相同的技能都将进入冷却状态。此冷却类型的所有其他属性与标准冷却时间相同。如果定义了此值，技能类型冷却时间将优先于全局冷却时间。
-    *
- * 当一个已经有冷却时间的技能应用新的冷却时间时，冷却时间将被调整为较大的值。这意味着，如果一个技能的冷却时间是3回合，而技能类型冷却时间设置为1回合，则冷却时间仍然保持为3回合。相反，如果该技能的冷却时间是3回合，而技能类型冷却时间设置为5回合，则冷却时间将改为5回合。
-    *
+ * When a Skill Type Cooldown occurs, all skills currently in the battler's
+ * skill library with the matching Skill Type will be on cooldown. All other
+ * attributes of this cooldown are the same as a standard cooldown's. This
+ * cooldown type will take priority over Global Cooldowns if this value is
+ * defined.
+ *
+ * When a cooldown is applied for a skill that already has a cooldown, the
+ * cooldown will change to whatever is the largest value. This means if a
+ * skill has 3 turns for a cooldown and a Skill Type Cooldown would set for
+ * 1 turn, the 3 turns would remain. On the flip side, if the skill has 3 turns
+ * and the Skill Type Cooldown would set for 5 turns, then the cooldown would
+ * be changed to 5 turns instead.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 使用以下注释标签来改变技能的冷却属性。
+ * Use the following notetags to alter the cooldown properties of a skill.
  *
  * Skill Notetags:
  *   <Cooldown: x>
- * 将技能的预热时间设置为 X 回合。在进入新战斗时，技能将处于预热阶段，直到预热阶段结束后才能使用该技能。
-   *
+ *   Sets the cooldown for the skill to X turns. This cooldown only affects
+ *   this skill alone. This value will take priority over Skill Type Cooldowns
+ *   and Global Cooldowns.
+ *
  *   <Warmup: x>
- * 将技能的预热时间设置为 X 回合。在进入新战斗时，技能将处于预热阶段，直到预热阶段结束后才能使用该技能。
-   *
+ *   Sets the warmup for the skill to X turns. When entering a new battle, the
+ *   skill will be on a warmup phase and cannot be used until the warmup phase
+ *   is over.
+ *
  *   <After Battle Cooldown: +x>
  *   <After Battle Cooldown: -x>
- * 在战斗结束后（胜利、失败或逃脱），将该技能的冷却时间增加或减少 X 回合。
-   *
+ *   After a battle ends (victory, loss, or escape), change the cooldown for
+ *   this skill by +x turns or -x turns.
+ *
  *   <Cooldown Steps: x>
- * 在战斗外，每当玩家迈出 X 步，该技能的冷却时间将减少 1。
-   *
+ *   Outside of battle, every x steps that the Player takes, this skill's
+ *   cooldown will drop by 1.
+ *
  *   <Skill x Cooldown: y>
  *   <Skill name Cooldown: y>
- * 使用此技能时，在支付技能消耗后，技能 x 将有一个持续 y 回合的联动冷却时间。此值将优先于技能类型冷却时间和全局冷却时间。
-   *
+ *   When using this skill, after paying the skill cost, skill x will have a
+ *   linked cooldown of y turns. This value will take priority over Skill Type
+ *   Cooldowns and Global Cooldowns.
+ *
  *   <SType x Cooldown: y>
- * 使用此技能时，在支付技能消耗后，所有与技能类型 x 匹配的技能将进入 y 回合的冷却时间。此值将优先于全局冷却时间。
-   *
+ *   When using this skill, after paying the skill cost, all skills with the
+ *   matching Skill Type x to have a cooldown of y. This value will take
+ *   priority over Global Cooldowns.
+ *
  *   <Global Cooldown: x>
- * 使用此技能时，战斗者技能库区域内的所有技能将进入 x 回合的冷却时间。此值优先级低于个人冷却时间和技能类型冷却时间。
-   *
+ *   When using this skill, all skills within the battler's skill library area
+ *   set to be on cooldown for x turns. This value has less priority than
+ *   Individual Cooldowns and Skill Type Cooldowns.
+ *
  *   <Bypass Cooldown>
- * 这使得技能无视冷却时间，无论如何都可以使用。应将此设置用于像攻击、防御、逃跑等不应分配冷却时间的技能。
-   *
+ *   This causes the skill to bypass cooldowns, no matter what. This should be
+ *   used for skills like Attack, Guard, Escape, etc. that should not have a
+ *   cooldown assigned to them.
+ *
  * Skill and Item Notetags:
  *   <Skill x Cooldown: +y>
  *   <Skill x Cooldown: -y>
  *   <Skill name Cooldown: +y>
  *   <Skill name Cooldown: -y>
- * 被此技能击中的目标，将使技能x的冷却时间调整为y。
-    这不适用于使用者，仅适用于目标。
- *    *
+ *   Targets hit by this skill will have skill x's cooldown adjusted by y.
+ *   This does not apply to the user and applies only to the targets.
+ *
  *   <SType x Cooldown: +y>
  *   <SType x Cooldown: -y>
- * 被此技能击中的目标，将使其技能库中所有技能类型为x的技能冷却时间调整为y。
-    这不适用于使用者，仅适用于目标。
- *    *
+ *   Targets hit by this skill will have all skills in their skill library with
+ *   Skill Type x to have their cooldowns adjusted by y. This does not apply to
+ *   the user and applies only to the targets.
+ *
  *   <Global Cooldown: +x>
  *   <Global Cooldown: -x>
- * 被此技能击中的目标，其技能库中的所有技能将使冷却时间调整为y。
-    这不适用于使用者，仅适用于目标。
- *    *
+ *   Targets hit by this skill will have all skills in their skill library to
+ *   have their cooldowns adjusted by y. This does not apply to the user and
+ *   applies only to the targets.
+ *
  * Actor, Class, Enemy, Weapon, Armor, and State Notetags:
  *
  *   <Skill x Cooldown Duration: y%>
  *   <Skill name Cooldown Duration: y%>
- * 在应用冷却费用时，将技能x的冷却时间调整为y%。此效果仅适用于技能x。
-   *
+ *   Alters the cooldown duration of skill x to y% when the cooldown cost is
+ *   applied. This effect only applies to skill x.
+ *
  *   <SType x Cooldown Duration: y%>
- * 在应用冷却费用时，将技能类型x的技能冷却时间调整为y%。此效果仅适用于技能类型x。
-   *
+ *   Alters the cooldown duration of skills with Skill Type x to y% when the
+ *   cooldown cost is applied. This effect only applies to Skill Type x.
+ *
  *   <Global Cooldown Duration: x%>
- * 在应用冷却费用时，将所有技能的冷却时间调整为x%。
-   *
+ *   Alters the cooldown duration of all skills to x% when the cooldown cost
+ *   is applied.
+ *
  *   <Skill x Cooldown Rate: y%>
  *   <Skill name Cooldown Rate: y%>
- * 当冷却计时器下降时，将技能x的冷却速率设置为y%。此效果仅适用于技能x。
-   *
+ *   Sets the cooldown rate for skill x to y% when the cooldown counter goes
+ *   down. This effect only applies to skill x.
+ *
  *   <SType x Cooldown Rate: y%>
- * 当冷却计时器下降时，将技能类型x的技能冷却速率设置为y%。此效果仅适用于技能类型x的技能。
-   *
+ *   Sets the cooldown rate for Skill Type x skills to y% when the cooldown
+ *   counter goes down. This effect only applies to Skill Type x skills.
+ *
  *   <Global Cooldown Rate: x%>
- * 当冷却计时器下降时，将所有技能的冷却速率设置为x%。
-   *
+ *   Sets the cooldown rate for all skills to x% when the cooldown counter
+ *   goes down.
+ *
  *   <Skill x Cooldown: +y>
  *   <Skill x Cooldown: -y>
  *   <Skill name Cooldown: +y>
  *   <Skill name Cooldown: -y>
- * 如果用户执行技能x，只要用户是演员、职业、敌人，或者装备了该武器或盔甲，或受到此状态的影响，则技能的冷却值会增加或减少。.这些固定的冷却修改将在冷却速率和持续时间修饰符计算后应用。
- *    *
+ *   If the user performs skill x, it will have an increased or decreased
+ *   cooldown value as long as the user is the actor, class, enemy, or has the
+ *   weapon or armor equipped, or is affected by the state with this notetag.
+ *   These flat cooldown modifications are applied after the rates and duration
+ *   modifiers have been calculated.
+ *
  *   <SType x Cooldown: +y>
  *   <SType x Cooldown: -y>
- * 如果用户使用技能类型x的技能，只要用户是演员、职业、敌人，或者装备了该武器或盔甲，或受到此状态的影响，技能的冷却值将会增加或减少。
-    这些固定的冷却修改将在冷却速率和持续时间修饰符计算后应用。
- *    *
+ *   If the user performs skill with skill type x, it will have an increased or
+ *   decreased cooldown value as long as the user is the actor, class, enemy,
+ *   or has the weapon or armor equipped, or is affected by the state with this
+ *   notetag. These flat cooldown modifications are applied after the rates and
+ *   duration modifiers have been calculated.
+ *
  *   <Global Cooldown: +x>
  *   <Global Cooldown: -x>
- * 如果用户使用任何技能，只要用户是演员、职业、敌人，或者装备了该武器或盔甲，或受到此状态的影响，技能的冷却值将会增加或减少。
-    这些固定的冷却修改将在冷却速率和持续时间修饰符计算后应用。
- *    *
+ *   If the user performs any skill, it will have an increased or decreased
+ *   cooldown value as long as the user is the actor, class, enemy, or has the
+ *   weapon or armor equipped, or is affected by the state with this notetag.
+ *   These flat cooldown modifications are applied after the rates and duration
+ *   modifiers have been calculated.
+ *
  *   <Skill x Warmup: +y>
  *   <Skill x Warmup: -y>
  *   <Skill name Warmup: +y>
  *   <Skill name Warmup: -y>
- * 在战斗开始时，只要用户是演员、职业、敌人，或者装备了该武器或盔甲，或受到此状态的影响，所有技能类型为x的技能将会有增加或减少的预热值。
-    这些固定的预热修改将在速率和持续时间修饰符计算后应用。
- *    *
+ *   At the start of battle, skill x will have an increased or decreased warmup
+ *   value as long as the user is the actor, class, enemy, or has the weapon or
+ *   armor equipped, or is affected by the state with this notetag. These flat
+ *   warmup modifications are applied after the rates and duration modifiers
+ *   have been calculated.
+ *
  *   <SType x Warmup: +y>
  *   <SType x Warmup: -y>
- * 在战斗开始时，只要用户是演员、职业、敌人，或者装备了该武器或盔甲，或受到此状态的影响，所有技能类型为x的技能将会有增加或减少的预热值。
-    这些固定的预热修改将在速率和持续时间修饰符计算后应用。
- *    *
+ *   At the start of battle, all skills with skill type x it will have an
+ *   increased or decreased warmup value as long as the user is the actor,
+ *   class, enemy, or has the weapon or armor equipped, or is affected by the
+ *   state with this notetag. These flat warmup modifications are applied after
+ *   the rates and duration modifiers have been calculated.
+ *
  *   <Global Warmup: +x>
  *   <Global Warmup: -x>
- * 在战斗开始时，只要用户是演员、职业、敌人，或者装备了该武器或盔甲，或受到此状态的影响，所有技能将会有增加或减少的预热值。
-    这些固定的预热修改将在速率和持续时间修饰符计算后应用。
- *    *
+ *   At the start of battle, all skills will have an increased or decreased
+ *   warmup value as long as the user is the actor, class, enemy, or has the
+ *   weapon or armor equipped, or is affected by the state with this notetag.
+ *   These flat warmup modifications are applied after the rates and duration
+ *   modifiers have been calculated.
+ *
  * ============================================================================
  * Lunatic Mode - Specialized Cooldowns
  * ============================================================================
  *
- * 对于技能，您可以设置冷却时间，使其在技能使用时通过特殊代码来确定其值。
-    *
+ * For skills, you can set cooldowns to have a special code determine its value
+ * when the skill is used.
+ *
  * Skill Notetag
  *   <Cooldown Eval>
  *   cooldown = x;
  *   cooldown += x;
  *   </Cooldown Eval>
- * 将这两个标签插入技能的备注框中，以便为其提供一种独特的方式来确定冷却时间的值。'cooldown'变量决定冷却时间的回合数。
-   *
+ *   Insert these two tags into the skill's notebox to give it a unique way to
+ *   determine the cooldown's value. The 'cooldown' variable determines the
+ *   amount of turns for the cooldown.
+ *
  *   <Warmup Eval>
  *   warmup = x;
  *   warmup += x;
  *   </Warmup Eval>
- * 将这两个标签插入技能的备注框中，以便为其提供一种独特的方式来确定预热时间的值。'warmup'变量决定预热的回合数。
-   *
+ *   Insert these two tags into the skill's notebox to give it a unique way to
+ *   determine the warmup's value. The 'warmup' variable determines the amount
+ *   of turns for the warmup.
+ *
  * ============================================================================
  * Yanfly Engine Plugins - Battle Engine Extension - Action Sequence Commands
  * ============================================================================
  *
- * 如果你在插件管理器中安装了YEP_BattleEngineCore.js，并且此插件位于它的下方，你可以使用这些额外与冷却时间相关的动作序列。
-    *
-   *=============================================================================
+ * If you have YEP_BattleEngineCore.js installed with this plugin located
+ * underneath it in the Plugin Manager, you can make use of these extra
+ * cooldown related action sequences.
+ *
+ *=============================================================================
  * GLOBAL COOLDOWN: targets, +X
  * GLOBAL COOLDOWN: targets, -X
  * GLOBAL COOLDOWN: targets, X
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 将所有目标的冷却时间调整为X值。此设置适用于所有不会绕过冷却时间的技能。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Sets the cooldown for all of the targets to be adjusted by X value. This
+ * applies to every skill that doesn't bypass cooldowns.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: global cooldown: target, +5
  *                global cooldown: user, -3
  *                global cooldown: enemies, 10
@@ -302,8 +381,9 @@ Yanfly.SCD.version = 1.12;
  * SKILL X COOLDOWN: targets, -Y
  * SKILL X COOLDOWN: targets, Y
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 使技能X的冷却时间根据Y值进行调整。这仅适用于特定技能X的冷却时间。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Causes skill X to be adjusted by Y value for the targets. This only applies
+ * the specific skill x's cooldown.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: skill 10 cooldown: target, +5
  *                skill 12 cooldown: user, -3
  *                skill 15 cooldown: enemies, 10
@@ -314,8 +394,9 @@ Yanfly.SCD.version = 1.12;
  * SKILL TYPE X COOLDOWN: targets, -Y
  * SKILL TYPE X COOLDOWN: targets, Y
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 使技能类型X的技能根据Y值对目标进行调整。这仅适用于特定技能类型X技能的冷却时间。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Causes skill type X skills to be adjusted by Y value for the targets. This
+ * only applies the specific skill type x skill's cooldown.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: skill type 1 cooldown: target, +5
  *                skill type 2 cooldown: user, -3
  *                skill type 5 cooldown: enemies, 10
@@ -374,7 +455,7 @@ Yanfly.SCD.version = 1.12;
  * Version 1.00:
  * - Finished plugin!
  */
-  //=============================================================================
+//=============================================================================
 
 
 if (Imported.YEP_SkillCore) {
@@ -471,7 +552,7 @@ DataManager.processSCDNotetags1 = function(group) {
     obj.cooldownEval = '';
     obj.warmupEval = '';
     var evalMode = 'none';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:COOLDOWN):[ ](\d+)>/i)) {
@@ -535,7 +616,7 @@ DataManager.processSCDNotetags2 = function(group) {
     obj.warmupChange = {};
     obj.stypeWarmupChange = {};
     obj.globalWarmupChange = 0;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -590,7 +671,7 @@ DataManager.processSCDNotetags3 = function(group) {
     obj.cooldownRate = {};
     obj.stypeCooldownRate = {};
     obj.globalCooldownRate = 1.0;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -823,7 +904,7 @@ Game_BattlerBase.prototype.startWarmups = function() {
       var skill = this.allSkills()[i];
       if (!skill) continue;
       var warmup = skill.warmup;
-      if (skill.warmupEval && skill.warmupEval.length > 0) {
+      if (skill.warmupEval.length > 0) {
         var item = skill;
         var a = this;
         var user = this;
@@ -943,7 +1024,7 @@ Game_BattlerBase.prototype.payCooldownCost = function(skill) {
       if (!$dataSkills[skillId]) continue;
       var cooldown = skill.cooldown[skillId];
       if (skill.id === skillId) {
-        if (skill.cooldownEval && skill.cooldownEval.length > 0) {
+        if (skill.cooldownEval.length > 0) {
           var item = skill;
           var a = this;
           var user = this;

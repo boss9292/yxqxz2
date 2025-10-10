@@ -1,14 +1,4 @@
-/*:*
-
-* @plugindesc 游戏内部NPC拜见功能
-* @author 作者名
-* 
-* @help 
-* 
-
-*/
-
-/*-------------------------------NPC查看------------------------------------------*/
+﻿/*-------------------------------NPC查看------------------------------------------*/
 //--------------陌生人随机对话----------------
 function NPC_msdhid_Xiao() {
 
@@ -46,7 +36,7 @@ function NPC_msdhid_Xiao() {
             break;
         default:
             $gameVariables.setValue(107, "我忘记我想说什么了。");
-    
+
     }
 
 }
@@ -159,7 +149,7 @@ function NPC_ptdhid_Xiao() {
             break;
         default:
             $gameVariables.setValue(108, "我忘记我想说什么了。");
-    
+
     }
 
 }
@@ -194,7 +184,7 @@ function NPC_wjdhid_Xiao() {
             break;
         default:
             $gameVariables.setValue(107, "我忘记我想说什么了。");
-    
+
     }
 
 }
@@ -346,7 +336,7 @@ function NPC_bjid_Xiao() {
             break;
         default:
             $gameVariables.setValue(224, "无名氏："+Npc_bjID);
-    
+
     }
 
 }
@@ -447,7 +437,7 @@ function NPC_txid_Xiao() {
             break;
         default:
             $gameVariables.setValue(226, "无名氏："+Npc_txID);
-    
+
     }
 
 }
@@ -503,7 +493,7 @@ function NPC_fzid_Xiao() {
             break;
         default:
             $gameVariables.setValue(226, "无名氏："+Npc_fzdID);
-    
+
     }
 
 }
@@ -622,7 +612,7 @@ function NPC_ddid_Xiao() {
             break;
         default:
             $gameVariables.setValue(229, "未知地点："+Npc_didID);
-    
+
     }
 
 }
@@ -681,7 +671,7 @@ function NPC_xwid_Xiao() {
             break;
         default:
             $gameVariables.setValue(231, "未知物品："+Npc_xwdID);
-    
+
     }
 
 }
@@ -800,7 +790,7 @@ function NPC_xwdid_Xiao() {
             break;
         default:
             $gameVariables.setValue(232, "未知地点："+Npc_xwaID);
-    
+
     }
 
 }
@@ -838,7 +828,7 @@ function NPC_jsnid_Xiao() {
             break;
         default:
             $gameVariables.setValue(411, "无名经："+Npc_jsdID);
-    
+
     }
 
 }
@@ -913,7 +903,7 @@ function NPC_jsdid_Xiao() {
             break;
         default:
             $gameVariables.setValue(412, "未知地点："+Npc_jsdID);
-    
+
     }
 
 }

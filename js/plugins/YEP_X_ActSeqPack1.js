@@ -12,1039 +12,762 @@ Yanfly.ASP1.version = 1.13;
 
 //=============================================================================
  /*:
- * @plugindesc v1.13 (Requires YEP_BattleEngineCore.js) 战斗序列扩展插件。基本功能已添加到战斗引擎核心的动作序列中。
-
+ * @plugindesc v1.13 (Requires YEP_BattleEngineCore.js) Basic functions are
+ * added to the Battle Engine Core's action sequences.
  * @author Yanfly Engine Plugins
  *
-
  * @param Default Volume
-
- * @desc 这将是播放的背景音乐（BGM）的音量
-
+ * @desc This will be the volume of the BGM played.
  * @type number
-
  * @min 0
-
  * @max 100
-
  * @default 90
  *
-
  * @param Default Pitch
-
  * @type number
-
  * @min 0
-
  * @max 100
-
- * @desc 这将是播放的背景音乐（BGM）的音调.
-
+ * @desc This will be the pitch of the BGM played.
  * @default 100
  *
-
  * @param Default Pan
-
  * @type number
-
  * @min 0
-
  * @max 100
-
- * @desc 这将是播放的背景音乐（BGM）的声道平移.
-
+ * @desc This will be the pan of the BGM played.
  * @default 0
  *
-
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
-
- * Action Sequence Pack 1 插件是Yanfly引擎插件的战斗引擎核心（Battle Engine Core）的扩展插件。此扩展插件必须依赖主插件（Battle Engine Core）才能运行，单独使用将无法工作。
-    *
-
- * 此扩展插件包含用于在技术层面上定制动作序列的较基础功能。在这里，你可以更改开关、操作变量、添加状态、改变伤害倍率，以及进行更多其他操作。
-    *
-
+ * The Action Sequence Pack 1 plugin is an extension plugin for Yanfly Engine
+ * Plugins' Battle Engine Core. This extension plugin will not work without the
+ * main plugin.
+ *
+ * This extension plugin contains the more basic functions used for customized
+ * action sequences on a technical scale. Here, you are able to change switches,
+ * operate variables, add states, change damage rates, and more.
+ *
  * ============================================================================
-
  * Action Sequences - ala Melody
-
  * ============================================================================
  *
-
- * 战斗引擎核心包含了Yanfly Engine Melody的战斗引擎系统，在该系统中，技能和道具效果的每个单独方面都可以被一定程度地控制。这些被称为动作序列，其中动作序列中的每个命令都会使游戏执行一个独特的单独动作。
-    *
-
- * 每个技能和道具都包含五个不同的动作序列。它们分别是如下所示：:
-    *
-
+ * Battle Engine Core includes Yanfly Engine Melody's Battle Engine system,
+ * where each individual aspect of the skill and item effects can be controlled
+ * to a degree. These are called Action Sequences, where each command in the
+ * action sequence causes the game to perform a distinct individual action.
+ *
+ * Each skill and item consists of five different action sequences. They are as
+ * follows:
+ *
  * 1. Setup Actions
-
- * 它们在执行主要动作及其个别效果之前，为当前战斗者做准备。通常在这里你会看到诸如当前战斗者向前移动一点、拔出武器等动作。这个步骤会在当前战斗者消耗技能或道具的费用之前发生。
-    *
-
+ *   They prepare the active battler before carrying out the bulk of the action
+ * and its individual effects. Usually what you see here are things such as the
+ * active battler moving forward a bit, unsheathing their weapon, etc. This step
+ * will occur before the active battler expends their skill or item costs.
+ *
  * 2. Whole Actions
-
- * 这些动作将同时影响所有目标。虽然这个部分不是必须使用的，但大多数动作在这里用于在所有敌人身上显示动画。（全屏动画）这个步骤在技能和道具费用消耗之后发生。
-    *
-
+ *   These actions will affect all of the targets simultaneously. Although this
+ * section does not need to be used, most actions will use this for displaying
+ * animations upon all enemies. This step occurs after skill and item costs.
+ *
  * 3. Target Actions
-
- * 这个部分将单独影响每个目标。主要用于物理攻击，以造成更个性化的伤害形式。这里发生的动作不会影响其他目标，除非特别指定这样做。
-    *
-
+ *   This section will affect all of the targets individually. Used primarily
+ * for physical attacks that will deliver more personal forms of damage. Actions
+ * that occur here will not affect other targets unless specifically ordered to
+ * do so otherwise.
+ *
  * 4. Follow Actions
-
- * 这个部分专注于在单独针对目标的动作之后进行清理工作。在这里，它会执行诸如移除不死标志、启动公共事件等操作。
-    *
-
+ *   This section will dedicate towards cleanup work after the individual
+ * targeting actions. Here, it'll do things such as removing immortal flags,
+ * start up common events, and more.
+ *
  * 5. Finish Actions
-
- * 这个部分将由当前战斗者完成动作序列的收尾工作。通常包括诸如为技能和道具执行最后的等待和保持、返回原位等操作。
-    *
-
- * 现在你已经了解了动作序列的五个步骤，下面是你可以在技能和道具中插入的标签。请注意每个标签的名称。
-    *
-
+ *   This section will have the active battler close up the action sequence.
+ * Usually stuff like running waits and holds at the last minute for skills and
+ * items, moving back to place, and others.
+ *
+ * Now that you know each of the five steps each action sequence goes through,
+ * here's the tags you can insert inside of skills and items. Pay attention to
+ * each tag name.
+ *
  * 1. <setup action>                                5. <finish action>
-
- * action list                                      action list
-
- * action list                                      action list
-
- * </setup action>                                  </finish action>
-   *
-
+ *     action list                                      action list
+ *     action list                                      action list
+ *    </setup action>                                  </finish action>
+ *
  * 2. <whole action>       3. <target action>       4. <follow action>
-
- * action list             action list              action list
-
- * action list             action list              action list
-
- * </whole action>         </target action>         </follow action>
-   *
-
- * 它们将执行各自的动作集合。动作列表的插入方法可以在帮助手册的核心部分找到。
-    *
-
- * 此外，为了避免在数据库中每个项目的备注框中充斥着动作序列列表，你可以使用一个快捷方式，只需一行代码即可复制所有设置动作、整体动作、目标动作、后续动作和结束动作。
-    *
-
+ *     action list             action list              action list
+ *     action list             action list              action list
+ *    </whole action>         </target action>         </follow action>
+ *
+ * They will do their own respective action sets. The methods to insert for the
+ * action list can be found below in the core of the Help Manual.
+ *
+ * Furthermore, to prevent overflooding every single one of your database item's
+ * noteboxes with action sequence lists, there's a shortcut you can take to copy
+ * all of the setup actions, whole actions, target actions, follow actions, and
+ * finish actions with just one line.
+ *
  * <action copy: x:y>
  *
-
- * 将 x 替换为‘item’或‘skill’，以设置动作列表代码直接复制的类型。整数 y 是为该特定对象类型分配的 ID。例如，要复制第 45 个技能的动作序列，代码应为 `<action copy: skill:45>`，适用于任何接受这些动作代码的地方。如果使用了这个备注标签，它将优先于你在备注框中放置的任何自定义内容。
-    *
-
+ * Replace x with "item" or "skill" to set the type for the action list code to
+ * directly copy. The integer y is then the ID assigned for that particular
+ * object type. For example, to copy 45th skill's action sequences, the code
+ * would be <action copy: skill:45> for anything that will accept these action
+ * codes. If you do use this notetag, it will take priority over any custom
+ * that you've placed in the notebox.
+ *
  * ============================================================================
-
  * Target Typing
-
  * ============================================================================
  *
-
- * 你可能会注意到，在下面的一些动作中会提到‘参考目标类型’，这就是本节内容。这里是对你可以选择的不同目标类型的快速概述。
-    *
-
- * **user**: 选择当前正在行动的战斗单位（即使用者）。
-
-* **target, targets**: 选择当前被选中的目标（一个或多个）。
-
-* **actors, existing actors**: 选择所有存活的角色（玩家控制的单位）。
-
-* **all actors**: 选择所有角色，包括死亡的角色。
-
-* **dead actors**: 仅选择死亡的角色。
-
-* **actors not user**: 选择所有存活的角色，但不包括使用者。
-
-* **actor x**: 选择在位置 x 的角色（x 为具体位置编号）。
-
-* **character x**: 选择具有角色 ID x 的特定角色。
-
-* **enemies, existing enemies**: 选择所有存活的敌人。
-
-* **all enemies**: 选择所有敌人，包括死亡的敌人。
-
-* **dead enemies**: 仅选择死亡的敌人。
-
-* **enemies not user**: 选择所有敌人，但不包括使用者。
-
-* **enemy x**: 选择在位置 x 的敌人。
-
-* **friends**: 选择使用者的存活盟友。
-
-* **all friends**: 选择使用者的所有盟友，包括死亡的。
-
-* **dead friends**: 选择使用者的死亡盟友。
-
-* **friends not user**: 选择使用者的盟友，但不包括使用者自身。
-
-* **friend x**: 选择使用者在位置 x 的盟友。
-
-* **opponents**: 选择使用者的存活对手。
-
-* **all opponents**: 选择使用者的所有对手，包括死亡的。
-
-* **dead opponents**: 选择使用者的死亡对手。
-
-* **opponent x**: 选择使用者在位置 x 的对手。
-
-* **all alive**: 选择所有存活的角色和敌人。
-
-* **all members**: 选择所有角色和敌人，包括存活和死亡的。
-
-* **all dead**: 选择所有死亡的角色和敌人。
-
-* **all not user**: 选择所有存活的战斗单位，但不包括使用者。
-
-* **focus**: 选择当前行动的使用者及其目标。
-
-* **not focus**: 选择除当前行动的使用者及其目标外的所有单位。 
-
-* *
-
+ * You may notice that in some of the actions below will say "refer to target
+ * typing" which is this section right here. Here's a quick run down on the
+ * various targets you may select.
+ *
+ *   user; This will select the active battler.
+ *   target, targets; These will select the active targets in question.
+ *   actors, existing actors; These will select all living actors.
+ *   all actors; This will select all actors including dead ones.
+ *   dead actors: This will select only dead actors.
+ *   actors not user; This will select all living actors except for the user.
+ *   actor x; This will select the actor in slot x.
+ *   character x; This will select the specific character with actor ID x.
+ *   enemies, existing enemies; This will select all living enemies.
+ *   all enemies; This will select all enemies, even dead.
+ *   dead enemies: This will select only dead enemies.
+ *   enemies not user; This will select all enemies except for the user.
+ *   enemy x; This will select the enemy in slot x.
+ *   friends; This will select the battler's alive allies.
+ *   all friends; This will select the all of battler's allies, even dead.
+ *   dead friends; This will select the battler's dead allies.
+ *   friends not user; This will select the battler's allies except itself.
+ *   friend x: This will select the battler's ally in slot x.
+ *   opponents; This will select the battler's alive opponents.
+ *   all opponents; This will select the all of the battler's opponents.
+ *   dead opponents; This will select the battler's dead opponents.
+ *   opponent x: This will select the battler's opponent in slot x.
+ *   all alive; Selects all living actors and enemies.
+ *   all members; Selects all living and dead actors and enemies.
+ *   all dead; Selects all dead actors and enemies.
+ *   all not user; This will select all living battlers except user.
+ *   focus; Selects the active battler and its targets.
+ *   not focus; Selects everything but the active battler and its targets.
+ *
  * ============================================================================
-
  * Action Sequences - Action List
-
  * ============================================================================
  *
-
- * 以下是可以在五个动作序列中使用的动作列表。每个动作都有独特的功能，并需要特定的格式才能正常运行。.
-    *
-   *=============================================================================
-
+ * The following contains a list of the actions you can use inside the five
+ * action sequences. Each action has a unique function and requires certain
+ * formats to operate properly.
+ *
+ *=============================================================================
  * ACTION ANIMATION: (target), (mirror)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 播放分配给技能或道具的动画。动画将自动选择技能或道具所指定的目标。如果使用‘target’，则会指定一个目标来播放动画。如果使用‘mirror’，则会将动画镜像显示。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Plays the animation assigned to the skill/item. The animation will
+ * automatically select the skill's/item's assigned targets. If 'target' is
+ * used, it will specify a target to play the animation on. If 'mirror' is
+ * used, it will mirror the animation.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: action animation
-
- * action animation: target
-
- * action animation: user, mirror
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                action animation: target
+ *                action animation: user, mirror
+ *=============================================================================
+ *
+ *=============================================================================
  * ACTION COMMON EVENT
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 播放技能或道具特性列表中找到的公共事件。只会播放列表中的最后一个公共事件，遵循游戏引擎的原始流程。在公共事件完成之前，动作列表中的其他内容不会继续执行（除非是强制动作，在这种情况下，会先等到动作完成）。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Plays the common event found within the skill's/item's traits list. This
+ * will only play the last common event on the list, following the game
+ * engine's original process. Nothing else will continue on the action list
+ * until the common event is finished (unless it is a forced action, in which
+ * case, it will wait until the action is complete first).
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: action common event
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * ACTION EFFECT: target
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 使目标受到技能或道具的伤害/治疗，并触发对目标的任何更改，例如增益效果和状态变化。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Causes the target(s) to take damage/healing from the skill/item and
+ * incurs any changes made to the target(s) such as buffs and states.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: action effect
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * ADD stat BUFF: target, (turns), (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 使目标获得‘stat’增益效果。将‘stat’替换为‘hp’、‘mp’、‘atk’、‘def’、‘mat’、‘mdf’、‘agi’或‘luk’。如果在目标后包含一个数字，则增益效果将持续该回合数。包含‘show’后，会在战斗日志中显示目标获得增益效果的过程。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Affects the target with 'stat' buff. Replace 'stat' with 'hp', 'mp', 'atk',
+ * 'def', 'mat', 'mdf', 'agi', or 'luk'. If you include a number after the
+ * target, it will buff the target by that many turns. Include 'show' and it
+ * will show the target getting the buff applied in the battle log.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: add atk buff: user, 3, show
-
- * add def buff: target, 8
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                add def buff: target, 8
+ *=============================================================================
+ *
+ *=============================================================================
  * ADD stat DEBUFF: target, (turns), (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 使目标受到‘stat’减益效果。将‘stat’替换为‘hp’、‘mp’、‘atk’、‘def’、‘mat’、‘mdf’、‘agi’或‘luk’。如果在目标后包含一个数字，则减益效果将持续该回合数。包含‘show’后，会在战斗日志中显示目标受到减益效果的过程。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Affects the target with 'stat' debuff. Replace 'stat' with 'hp', 'mp',
+ * 'atk', 'def', 'mat', 'mdf', 'agi', or 'luk'. If you include a number after
+ * the target, it will debuff the target by that many turns. Include 'show' and
+ * it will show the target getting the debuff applied in the battle log.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: add atk debuff: user, 3, show
-
- * add def debuff: target, 8
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                add def debuff: target, 8
+ *=============================================================================
+ *
+ *=============================================================================
  * ADD STATE X: target, (show)
-
  * ADD STATE X, Y, Z: target (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 使目标受到X状态的影响（如果使用该格式，还包括Y和Z状态）。如果包含‘show’，则会显示与状态相关的任何消息。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Affects the target with X state (including Y and Z if used in that format).
+ * If 'show' is included, it will display any state related messages.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: add state 5: target
-
- * add state 6, 7, 8: user, show
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                add state 6, 7, 8: user, show
+ *=============================================================================
+ *
+ *=============================================================================
  * ANIMATION X: target, (mirror)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 在目标上播放X动画。‘Mirror’将使动画显示为镜像。请注意，在角色上播放的动画会自动镜像，设置镜像选项会反转它，使其显示为非镜像。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Plays animation X on target. 'Mirror' will cause the animation to appear
+ * mirrored. Keep in mind that animations played on actors will automatically
+ * be mirrored and setting the mirror option will reverse it and have it appear
+ * unmirrored.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: animation 5: user
-
- * animation 6: target, mirror
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                animation 6: target, mirror
+ *=============================================================================
+ *
+ *=============================================================================
  * ANIMATION WAIT: X
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 等待X个动画帧。动画的每一帧并非持续一个游戏帧，而是持续多个帧。为了简化操作，你可以使用这个功能让游戏等待动画播放的X帧。（也就是说不做任何操作的单纯等待）
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Waits x animaiton frames. Each frame for an animation does not last one game
+ * frame, but instead, several. To make life easier, you can use this to have
+ * the game wait x frames played for the animation.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: animation 5: user
-
- * animation 6: target, mirror
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                animation 6: target, mirror
+ *=============================================================================
+ *
+ *=============================================================================
  * BGM: STOP
-
  * BGM: MEMORIZE
-
  * BGM: MEMORY
-
  * BGM: filename, (volume), (pitch), (pan)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 更改当前的背景音乐（BGM）。‘Stop’将停止播放任何背景音乐。‘Memorize’会记住当前的背景音乐。‘Memory’会重播已记住的背景音乐（如果有正在播放的背景音乐）。如果你选择一个文件名（不包括文件扩展名），游戏将播放该背景音乐。使用此选项可以调整音量、音调和声像控制，这些都是可选的。如果没有为音量、音调和声像输入值，游戏将使用插件参数中的设置。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Changes the current background music at hand. 'Stop' will stop any BGM from
+ * playing. 'Memorize' will memorize the current BGM. 'Memory' will replay the
+ * memorized BGM if there is one playing. If you choose a filename (without the
+ * filename extensions), the game will play that BGM instead. Using this
+ * option opens up access to the volume, pitch, and pan control, all of which
+ * are optional to use. If no values are inputed for volume, pitch, and pan,
+ * the game will use the settings in this plugin's parameters.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: bgm: stop
-
- * bgm: memorize
-
- * bgm: memory
-
- * bgm: Battle7
-
- * bgm: Theme2, 80, 100, 0
-   *=============================================================================
-   *
-
-   
-
-   *=============================================================================
-
+ *                bgm: memorize
+ *                bgm: memory
+ *                bgm: Battle7
+ *                bgm: Theme2, 80, 100, 0
+ *=============================================================================
+ *
+ *=============================================================================
+ * BGS: STOP
+ * BGS: MEMORIZE
+ * BGS: MEMORY
+ * BGS: filename, (volume), (pitch), (pan)
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Changes the current background sound at hand. 'Stop' will stop any BGS from
+ * playing. 'Memorize' will memorize the current BGS. 'Memory' will replay the
+ * memorized BGS if there is one playing. If you choose a filename (without the
+ * filename extensions), the game will play that BGS instead. Using this
+ * option opens up access to the volume, pitch, and pan control, all of which
+ * are optional to use. If no values are inputed for volume, pitch, and pan,
+ * the game will use the settings in this plugin's parameters.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Usage Example: bgs: stop
+ *                bgs: memorize
+ *                bgs: memory
+ *                bgs: City
+ *                bgs: Darkness, 80, 100, 0
+ *=============================================================================
+ *
+ *=============================================================================
  * BREAK ACTION
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 这将强制终止技能/物品动作序列的剩余部分，关闭并跳过它们。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * This will force the remainder of the action sequences for the part of the
+ * skill/item to shut down and be skipped.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: break action
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * CAST ANIMATION
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 在技能使用者身上播放一个动画。如果动作是物品或使用者的默认普通攻击，则不会播放动画。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Plays an animation on the skill's user. Will not occur if the action is
+ * an item or the user's default normal attack.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: cast animation
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * CLEAR BATTLE LOG
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 清除屏幕顶部的所有消息。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Clears all the messages at the top of the screen.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: clear battle log
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * CHANGE SWITCH X: on/off/toggle/switch z
-
  * CHANGE SWITCH X..Y: on/off/toggle/switch z
-
  * CHANGE SWITCH X TO Y: on/off/toggle/switch z
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 将游戏开关 X 更改为开启（on）、关闭（off）、切换（在开启和关闭之间切换），或者设置为开关 Y 的值。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Changes Game Switch X to on, off, toggle (switching between on/off), or
+ * to whatever value the switch y is.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: change switch 1: on
-
- * change switch 2..4: off
-
- * change switch 5 to 8: toggle
-
- * change switch 9: switch 5
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                change switch 2..4: off
+ *                change switch 5 to 8: toggle
+ *                change switch 9: switch 5
+ *=============================================================================
+ *
+ *=============================================================================
  * CHANGE VARIABLE X = Y
-
  * CHANGE VARIABLE X += Y
-
  * CHANGE VARIABLE X -= Y
-
  * CHANGE VARIABLE X *= Y
-
  * CHANGE VARIABLE X /= Y
-
  * CHANGE VARIABLE X %= Y
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 在动作序列中间将变量 X 更改为由值 Y 修改。Y 可以是整数或一段代码。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Changes variable X in the middle of the action sequence to be modified
+ * by value Y. Y can be either an integer or a piece of code.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: change variable 1 = 2
-
- * change variable 3 += 4
-
- * change variable 5 -= 6
-
- * change variable 7 *= 8
-
- * change variable 9 /= 10
-
- * change variable 11 %= 12
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                change variable 3 += 4
+ *                change variable 5 -= 6
+ *                change variable 7 *= 8
+ *                change variable 9 /= 10
+ *                change variable 11 %= 12
+ *=============================================================================
+ *
+ *=============================================================================
  * COLLAPSE: target, (force)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 如果此时目标应该死亡，这将是动作序列中可以提示游戏杀死目标的点，前提是目标的生命值（HP）为0。如果想强制目标死亡，请在目标后包含‘force’命令。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * If the target is to be dead at this point, this will be the point in the
+ * action sequence where you can promt the game to kill the target as long
+ * as the target has 0 HP. If you want to force the death of the target,
+ * include the 'force' command after the targets.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: collapse: user
-
- * collapse: target, force
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                collapse: target, force
+ *=============================================================================
+ *
+ *=============================================================================
  * COMMON EVENT: X
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 在动作序列的该点播放公共事件 X。在此期间，除非是强制动作，否则其他内容不会继续进行，直到公共事件完成（如果是强制动作，则会先等待动作完成）。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Plays common event X at that point in the action sequence. Nothing else
+ * will continue until the common event is finished (unless it is a forced
+ * action, in which case, it will wait until the action is complete first).
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: common event: 1
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * DEATH BREAK
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 如果在技能执行过程中，出于任何原因（例如反击或反射）导致使用者死亡，这将强制终止技能/物品的剩余动作序列，并跳过它们
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * If a user were to die for any reason during the middle of the skill
+ * (either via counter attack or reflection), this will force the remainder
+ * of the action sequences for the part of the skill/item to shut down and
+ * be skipped.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: death break
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * DISPLAY ACTION
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 在战斗日志的顶部显示动作的名称。它将一直显示在那里，直到战斗日志被清除。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Displays the action's name at the top of the battle log. It will remain
+ * there until the battle log is cleared.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: display action
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * EVAL: code
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 对于那些希望实现当前战斗引擎不支持的功能的用户，可以使用 eval 函数来执行一段代码。用户需注意，
-    
- * 如果不熟悉 JavaScript，应避免使用此动作序列命令。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * For those who'd like to do something that the current Battle Engine doesn't
+ * support, you can use an eval function to have a piece of code occur. Users
+ * beware, for those unfamiliar with JavaScript should avoid handling this
+ * action sequence command.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: eval: $gameParty.loseItem($dataItems[3], 10)
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * GAIN ITEM X: Y           LOSE ITEM X: Y
-
  * GAIN WEAPON X: Y         LOSE WEAPON X: Y
-
  * GAIN ARMOR X: Y          LOSE ARMOR X: Y
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 你的队伍将获得或失去 y 个物品 x、武器 x 或盔甲 x。如果不指定 y 的数量，默认值为 1。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Your party will gain/lose item x, weapon x, or armor x in the amount of
+ * y. If you choose to omit y, it will default to 1.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: gain item 1: 20
-
- * lose weapon 2
-
- * gain armor 3: 50
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                lose weapon 2
+ *                gain armor 3: 50
+ *=============================================================================
+ *
+ *=============================================================================
  * GOLD +x
-
  * GOLD -x
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 你的队伍将在战斗中获得或失去 x 数量的金币。
+ * Your party will gain/lose gold in the middle of battle by x amount.
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
  * Usage Example: gold +2000
-
- * gold -500
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                gold -500
+ *=============================================================================
+ *
+ *=============================================================================
  * IF ... ELSE STATEMENTS
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 对于熟悉编程的用户，你可以使用 if...else 语句根据不同条件执行不同动作。使用 'if' 来指定当某个条件
-    
- * 为真时执行的代码块。使用 'else' 来指定当相同条件为假时执行的代码块。
-    
- * 使用 'else if' 来指定当第一个条件为假时测试的新条件。使用 'end' 来指定条件判断的结束位置。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * For those familiar with programming, you can use if...else statements to
+ * perform different actions based on different conditions. Use 'if' to
+ * specify a block of code to be executed, if a specified condition is true.
+ * Use 'else'  to specify a block of code to be executed, if the same
+ * condition is false. Use 'else if' to specify a new condition to test, if
+ * the first condition is false. Use 'end' to specify where the conditions
+ * are to end.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example:
-
- * if $gameSwitches.value(1)
-
- * action effect
-
- * else if $gameSwitches.value(2)
-
- * action effect
-
- * action effect
-
- * else
-
- * action effect
-
- * action effect
-
- * action effect
-
- * end
-   *
-
- * *Note: 你不需要在动作序列中缩进代码也能让它正常工作。只是那样缩进会让你的动作序列代码看起来
-    
- * 更美观。
-    *=============================================================================
-   *
-   *=============================================================================
-
+ *     if $gameSwitches.value(1)
+ *         action effect
+ *     else if $gameSwitches.value(2)
+ *         action effect
+ *         action effect
+ *     else
+ *         action effect
+ *         action effect
+ *         action effect
+ *     end
+ *
+ * *Note: You do not have to indent the code in between to work. It just
+ * looks better that way in your action sequences.
+ *=============================================================================
+ *
+ *=============================================================================
  * IMMORTAL: targets, true/false
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 将目标设置为不死状态，以防止他们在攻击过程中死亡。这是为了确保每个动作效果都能顺利执行。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Sets the targets to a state of immortality so that they don't die in the
+ * middle of an attack. This is to ensure every action effect goes through.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: immortal: targets true
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * HP +X: target, (show)
-
  * HP -X: target, (show)
-
  * HP +X%: target, (show)
-
  * HP -X%: target, (show)
-
  * HP +VARIABLE X: target, (show)
-
  * HP -VARIABLE X: target, (show)
-
  * HP +VARIABLE X%: target, (show)
-
  * HP -VARIABLE X%: target, (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 目标（一个或多个）获得等于 X 值的生命值（HP）。如果想显示弹出提示，在动作序列行中目标后面插入 'show'。
-    
- * 包含 'show' 是完全可选的。如果省略 'show'，将不会显示弹出提示。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Target(s) gains HP equal to X values. To show the popup, insert 'show'
+ * after the target in the action sequence line. Including 'show' is
+ * entirely optional. If 'show' is omitted, no popup will be displayed.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: hp +500: user
-
- * hp -variable 5: target
-
- * hp +25%: target
-
- * hp -variable 7: user
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                hp -variable 5: target
+ *                hp +25%: target
+ *                hp -variable 7: user
+ *=============================================================================
+ *
+ *=============================================================================
  * ME: STOP
-
  * ME: filename, (volume), (pitch), (pan)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 使战斗播放一段音乐胜利音效（fanfare）。使用 'Stop' 将停止任何正在播放的音乐效果（ME）。如果
-    
- * 你选择了一个文件名（不包括文件扩展名），游戏将播放该音乐效果。使用此选项可以控制音量（volume）
-    
- * 、音高（pitch）和声像（pan），这些都是可选的。如果没有为音量、音高和声像输入任何值，游戏将使用
-    
- * 该插件参数中的默认设置。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Causes the battle to play a music fanfare. 'Stop' will stop any ME from
+ * playing. If you choose a filename (without the filename extensions), the
+ * game will play that ME instead. Using this option opens up access to the
+ * volume, pitch, and pan control, all of which are optional to use. If no
+ * values are inputed for volume, pitch, and pan, the game will use the
+ * settings in this plugin's parameters.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: me: stop
-
- * me: Victory1
-
- * me: Darkness, 80, 100, 0
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                me: Victory1
+ *                me: Darkness, 80, 100, 0
+ *=============================================================================
+ *
+ *=============================================================================
  * MOTION WAIT: target
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 如果执行动作的目标是角色（actor），游戏将等待12帧。如果目标不是角色，则不会进行任何等待。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Makes the game wait 12 frames if the target(s) performing the action is an
+ * actor. If the target(s) is not an actor, no waiting will be done.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: motion wait: user
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * MP +X: target, (show)
-
  * MP -X: target, (show)
-
  * MP +X%: target, (show)
-
  * MP -X%: target, (show)
-
  * MP +VARIABLE X: target, (show)
-
  * MP -VARIABLE X: target, (show)
-
  * MP +VARIABLE X%: target, (show)
-
  * MP -VARIABLE X%: target, (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 目标（一个或多个）获得等于 X 值的魔法值（MP）。如果想显示弹出提示，在动作序列行中目标后面插入 
-    
- * 'show'。包含 'show' 是完全可选的。如果省略 'show'，将不会显示弹出提示。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Target(s) gains MP equal to X values. To show the popup, insert 'show'
+ * after the target in the action sequence line. Including 'show' is
+ * entirely optional. If 'show' is omitted, no popup will be displayed.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: mp +500: user
-
- * mp -variable 5: target
-
- * mp +25%: target
-
- * mp -variable 7: user
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                mp -variable 5: target
+ *                mp +25%: target
+ *                mp -variable 7: user
+ *=============================================================================
+ *
+ *=============================================================================
  * PERFORM ACTION
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 使角色（actors）向前迈步并挥动武器、刺出武器，或以游戏自动确定的动作方式执行动作。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Causes actors to step forward and swing their weapon, thrust it, however
+ * the motion that is determined will be automatically done by the game.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: perform action
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * PERFORM FINISH
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 使角色（actor）回到其初始位置（home spot）。
+ * Causes actor to move back to its home spot.
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
  * Usage Example: perform finish
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * PERFORM START
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 使角色（actor）返回到它的起始位置（home spot）。
+ * Causes actor to move forward from its home spot.
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
  * Usage Example: perform start
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * REFRESH STATUS
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 在动作序列中刷新状态窗口。
+ * Refreshes the status window in the middle of an action sequence.
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
  * Usage Example: refresh status
  *=============================================================================
-    *
-    *=============================================================================
-
+ *
+ *=============================================================================
  * REMOVE stat BUFF: target, (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 从目标身上移除‘stat’增益效果。将‘stat’替换为‘hp’（生命值）、‘mp’（魔法值）、‘atk’（攻击力）、
-    
- * ‘def’（防御力）、‘mat’（魔法攻击力）、‘mdf’（魔法防御力）、‘agi’（敏捷）或‘luk’（幸运）。如果
-    
- * 包含‘show’，则会在战斗日志中显示目标被移除增益效果的信息。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Removes the 'stat' buff from target. Replace 'stat' with 'hp', 'mp', 'atk',
+ * 'def', 'mat', 'mdf', 'agi', or 'luk'. Include 'show' and it  will show the
+ * target getting the buff removed in the battle log.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: remove atk buff: user, show
-
- * remove def buff: target
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                remove def buff: target
+ *=============================================================================
+ *
+ *=============================================================================
  * REMOVE stat DEBUFF: target, (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 从目标身上移除‘stat’减益效果。将‘stat’替换为‘hp’（生命值）、‘mp’（魔法值）、‘atk’（攻击力）、‘def’（防御力）、
-    
- * ‘mat’（魔法攻击力）、‘mdf’（魔法防御力）、‘agi’（敏捷）或‘luk’（幸运）。如果包含‘show’，则会在战斗日志中
-    
- * 显示目标被移除减益效果的信息。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Removes the 'stat' debuff from target. Replace 'stat' with 'hp', 'mp',
+ * 'atk', 'def', 'mat', 'mdf', 'agi', or 'luk'. Include 'show' and it  will
+ * show the target getting the debuff removed in the battle log.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: remove atk debuff: user, show
-
- * remove def debuff: target
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                remove def debuff: target
+ *=============================================================================
+ *
+ *=============================================================================
  * REMOVE STATE X: target (show)
-
  * REMOVE STATE X, Y, Z: target (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
- * 从目标中移除X状态（如果使用该格式，还包括Y和Z）。如果包含“show”选项，它将显示与状态相关的消息。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Removes X state (including Y and Z if used in that format) from target.
+ * If 'show' is included, it will display any state related messages.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: remove state 5: target
-
- * remove state 6, 7, 8: user, show
-   *=============================================================================
-   *
-   *=============================================================================
-   
+ *                remove state 6, 7, 8: user, show
+ *=============================================================================
+ *
+ *=============================================================================
  * SE: filename, (volume), (pitch), (pan)
-
  * SE: PLAY OK
-
  * SE: PLAY CURSOR
-
  * SE: PLAY CANCEL
-
  * SE: PLAY BUZZER
-
  * SE: PLAY EQUIP
-
  * SE: PLAY SAVE
-
  * SE: PLAY LOAD
-
  * SE: PLAY BATTLE START
-
  * SE: PLAY ESCAPE
-
  * SE: PLAY ENEMY ATTACK
-
  * SE: PLAY ENEMY DAMAGE
-
  * SE: PLAY ENEMY COLLAPSE
-
  * SE: PLAY BOSS COLLAPSE 1
-
  * SE: PLAY BOSS COLLAPSE 2
-
  * SE: PLAY ACTOR DAMAGE
-
  * SE: PLAY ACTOR COLLAPSE
-
  * SE: PLAY RECOVERY
-
  * SE: PLAY MISS
-
  * SE: PLAY EVASION
-
  * SE: PLAY MAGIC EVASION
-
  * SE: PLAY REFLECTION
-
  * SE: PLAY SHOP
-
  * SE: PLAY USE ITEM
-
  * SE: PLAY USE SKILL
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 使战斗播放一个音效。如果选择一个文件名（不包括文件扩展名），游戏将播放那个ME（音乐效果）。
-
- * 使用这个选项可以访问音量、音高和声道控制，所有这些控制都是可选的。如果没有输入音量、音高
-
- * 和声道的值，游戏将使用插件参数中的设置。使用包含“play x”动作序列将导致游戏播放RPG Maker
-
- * 数据库中设置的系统声音。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Causes the battle to play a Sound Effect. If you choose a filename (without
+ * the filename extensions), the game will play that ME instead. Using this
+ * option opens up access to the volume, pitch, and pan control, all of which
+ * are optional to use. If no values are inputed for volume, pitch, and pan,
+ * the game will use the settings in this plugin's parameters. Using the action
+ * sequences with 'play x' in them will cause the game to play a system sound
+ * set within RPG Maker's database.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: se: play enemy attack
-
- * se: Ice1
-
- * se: Laser2, 80, 100, 0
-   *=============================================================================
-   *
-   *=============================================================================
-   
+ *                se: Ice1
+ *                se: Laser2, 80, 100, 0
+ *=============================================================================
+ *
+ *=============================================================================
  * TP +X: target, (show)
-
  * TP -X: target, (show)
-
  * TP +X%: target, (show)
-
  * TP -X%: target, (show)
-
  * TP +VARIABLE X: target, (show)
-
  * TP -VARIABLE X: target, (show)
-
  * TP +VARIABLE X%: target, (show)
-
  * TP -VARIABLE X%: target, (show)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 目标获得与X值相等的TP。要显示弹出窗口，可以在动作序列行中的目标后插入“show”。包括“show”是
-
- * 完全可选的。如果省略“show”，则不会显示弹出窗口。为了让TP实际显示弹出窗口，还需要另一个插件
-
- * 来显示TP弹出窗口。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Target(s) gains TP equal to X values. To show the popup, insert 'show'
+ * after the target in the action sequence line. Including 'show' is
+ * entirely optional. If 'show' is omitted, no popup will be displayed. For
+ * TP to actually show popups, another plugin is needed to display TP popups.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: tp +500: user
-
- * tp -variable 5: target
-
- * tp +25%: target
-
- * tp -variable 7: user
-   *=============================================================================
-   *
-   *=============================================================================
-   
+ *                tp -variable 5: target
+ *                tp +25%: target
+ *                tp -variable 7: user
+ *=============================================================================
+ *
+ *=============================================================================
  * WAIT: frames
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 使游戏在继续执行动作序列中的下一个动作之前，等待一定数量的帧。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Makes the game wait a certain amount of frames before going on to the
+ * next action in the action sequence.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait: 60
  *=============================================================================
-    *
-    *=============================================================================
-    
+ *
+ *=============================================================================
  * WAIT FOR ANIMATION
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 在继续执行动作序列中的下一个动作之前，等待所有动画完成。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Waits for all animations to finish before going on to the next action in
+ * the action sequence.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for animation
  *=============================================================================
-    *
-    *=============================================================================
-    
+ *
+ *=============================================================================
  * WAIT FOR EFFECT
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 在继续进行下一个步骤之前，等待所有特效播放完毕。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Waits for all effects to finish playing before continuing on.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for effect
  *=============================================================================
-    *
-    *=============================================================================
-    
+ *
+ *=============================================================================
  * WAIT FOR MOVEMENT
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 在继续执行动作序列中的下一个动作之前，等待所有战斗角色的移动完成。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Waits for all battler movements to finish before going on to the next
+ * action in the action sequence.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for movement
  *=============================================================================
-    *
-    *=============================================================================
-    
+ *
+ *=============================================================================
  * WAIT FOR NEW LINE
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 在继续执行动作序列中的下一个动作之前，等待日志窗口中出现新的一行。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Waits for a new line to appear in the log window before going on to the
+ * next action in the action sequence.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for new line
  *=============================================================================
-    *
-    *=============================================================================
-    
+ *
+ *=============================================================================
  * WAIT FOR POPUPS
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 在继续执行下一个动作之前，等待所有弹出窗口的播放完成。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Waits for all popups to finish playing before going on to the next action.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for popups
  *=============================================================================
-    *
-    
+ *
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.13:
-
  * - Bypass the isDevToolsOpen() error when bad code is inserted into a script
-
  * call or custom Lunatic Mode code segment due to updating to MV 1.6.1.
  *
- 
  * Version 1.12:
-
  * - Updated for RPG Maker MV version 1.5.0.
-   *
-   
+ *
  * Version 1.11:
-
  * - Lunatic Mode fail safes added.
-   *
-   
+ *
  * Version 1.10a:
-
  * - Changed the 'Change Variable' action sequence to read more effectively.
-
  * - Documentation update for 'Action Common Event' and 'Common Event' to
-
  * indicate that they will not work immediately if used as a forced action
-
  * since another event is already running.
  *
- 
  * Version 1.09:
-
  * - Fixed a bug that didn't allow for HP and MP buff/debuff removal.
-   *
-   
+ *
  * Version 1.08:
-
  * - Added 'Break Action' action sequence effect to completely cancel out all
-
  * of the remaining action effects.
  *
- 
  * Version 1.07:
-
  * - Fixed a bug with the forcing a Collapse action sequence.
-   *
-   
+ *
  * Version 1.06:
-
  * - If using the Add State action sequence to add the Death state, it will
-
  * remove immortality settings.
  *
- 
  * Version 1.05:
-
  * - Optimized status window to refresh at a minimum.
-   *
-   
+ *
  * Version 1.04:
-
  * - Updated help file to include Character X for target typing.
-   *
-   
+ *
  * Version 1.03:
-
  * - Fixed a bug that didn't make the sounds played work properly (again).
-   *
-   
+ *
  * Version 1.02:
-
  * - Fixed a bug that didn't make the sounds played work properly.
-   *
-   
+ *
  * Version 1.01:
-
  * - Fixed a small bug that didn't allow Change Variable to work properly with
-
  * evaluated strings.
  *
- 
  * Version 1.00:
-
  * - Finished plugin!
-   */
-   //=============================================================================
+ */
+//=============================================================================
 
 if (Imported.YEP_BattleEngineCore) {
 

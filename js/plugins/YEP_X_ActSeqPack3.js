@@ -12,621 +12,405 @@ Yanfly.ASP3.version = 1.05;
 
 //=============================================================================
  /*:
- * @plugindesc v1.05 (Requires YEP_BattleEngineCore.js) 相机控制已添加到战斗引擎核心的动作序列中。
-
+ * @plugindesc v1.05 (Requires YEP_BattleEngineCore.js) Camera control is
+ * added to the Battle Engine Core's action sequences.
  * @author Yanfly Engine Plugins
  *
- 
  * @param Camera Option
-
- * @desc 在战斗中显示的用于相机移动的选项文本。
-
+ * @desc Options text used for Camera movement shown in battle.
  * @default Battle Camera
  *
- 
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
- 
- *  Action Sequence Pack 3  插件是 Yanfly 引擎插件的战斗引擎核心的扩展插件。这个扩展插件如果没有主插件是无法工作的。
-  *
-
- * 这个扩展插件包含了用于定制化视觉规模动作序列的基本功能。这个插件专注于相机控制和屏幕缩放。
-
- * *
-
+ * The Action Sequence Pack 3 plugin is an extension plugin for Yanfly Engine
+ * Plugins' Battle Engine Core. This extension plugin will not work without the
+ * main plugin.
+ *
+ * This extension plugin contains the more basic functions used for customized
+ * action sequences on a visual scale. This plugin focuses on camera control
+ * and screen zooming.
+ *
  * ============================================================================
-
  * Action Sequences - ala Melody
-
  * ============================================================================
  *
- 
- * 战斗引擎核心包括 Yanfly 引擎 Melody 的战斗引擎系统，在这个系统中，技能和物品效果的每个单独方面都可以在一定程度上被控制。这些被称为动作序列，其中每个动作序列中的命令都会使游戏执行一个独特的单独动作。
-
- * *
-
- * 每个技能和物品由五个不同的动作序列组成。它们如下：
-
- * *
-
+ * Battle Engine Core includes Yanfly Engine Melody's Battle Engine system,
+ * where each individual aspect of the skill and item effects can be controlled
+ * to a degree. These are called Action Sequences, where each command in the
+ * action sequence causes the game to perform a distinct individual action.
+ *
+ * Each skill and item consists of five different action sequences. They are as
+ * follows:
+ *
  * 1. Setup Actions
-
- * 它们在执行主要动作及其各个效果之前，为主动战斗者做准备。通常在这里看到的是一些动作，比如主动战斗者向前移动一点、拔出武器等。这个步骤会发生在主动战斗者消耗技能或物品的费用之前。
-  *
-
+ *   They prepare the active battler before carrying out the bulk of the action
+ * and its individual effects. Usually what you see here are things such as the
+ * active battler moving forward a bit, unsheathing their weapon, etc. This step
+ * will occur before the active battler expends their skill or item costs.
+ *
  * 2. Whole Actions
-
- * 这些动作会同时影响所有目标。虽然这一部分不一定需要使用，但大多数动作会使用它来在所有敌人身上显示动画。这个步骤发生在技能和物品费用之后。
-
- * *
-
+ *   These actions will affect all of the targets simultaneously. Although this
+ * section does not need to be used, most actions will use this for displaying
+ * animations upon all enemies. This step occurs after skill and item costs.
+ *
  * 3. Target Actions
-
- * 这一部分将单独影响所有目标。主要用于进行物理攻击的动作，这些攻击会造成更具个人化的伤害。除非特别指示，否则在这里发生的动作不会影响其他目标。
-
- * *
-
+ *   This section will affect all of the targets individually. Used primarily
+ * for physical attacks that will deliver more personal forms of damage. Actions
+ * that occur here will not affect other targets unless specifically ordered to
+ * do so otherwise.
+ *
  * 4. Follow Actions
-
- * 这一部分将专门用于在个别目标动作之后进行清理工作。在这里，它会执行一些操作，比如移除不死标志、启动公共事件等。
-
- * *
-
+ *   This section will dedicate towards cleanup work after the individual
+ * targeting actions. Here, it'll do things such as removing immortal flags,
+ * start up common events, and more.
+ *
  * 5. Finish Actions
-
- * 这一部分将让当前的战斗者结束动作序列。通常包括一些在技能和物品使用的最后时刻进行的操作，比如等待、暂停、回到原位等。
-
- * *
-
- * 现在你已经了解了每个动作序列经过的五个步骤，以下是你可以在技能和物品中插入的标签。请注意每个标签的名称。
-
- * *
-
+ *   This section will have the active battler close up the action sequence.
+ * Usually stuff like running waits and holds at the last minute for skills and
+ * items, moving back to place, and others.
+ *
+ * Now that you know each of the five steps each action sequence goes through,
+ * here's the tags you can insert inside of skills and items. Pay attention to
+ * each tag name.
+ *
  * 1. <setup action>                                5. <finish action>
-
- * action list                                      action list
-
- * action list                                      action list
-
- * </setup action>                                  </finish action>
-   *
-
+ *     action list                                      action list
+ *     action list                                      action list
+ *    </setup action>                                  </finish action>
+ *
  * 2. <whole action>       3. <target action>       4. <follow action>
-
- * action list             action list              action list
-
- * action list             action list              action list
-
- * </whole action>         </target action>         </follow action>
-   *
-
- * 它们将执行各自的动作集合。插入动作列表的方法可以在帮助手册的核心部分找到。
-
- * *
-
- * 此外，为了防止将每个数据库项的说明框塞满动作序列列表，你可以使用一种快捷方式，一行代码就能复制所有的设置动作、完整动作、目标动作、跟随动作和结束动作。
-
- * *
-
+ *     action list             action list              action list
+ *     action list             action list              action list
+ *    </whole action>         </target action>         </follow action>
+ *
+ * They will do their own respective action sets. The methods to insert for the
+ * action list can be found below in the core of the Help Manual.
+ *
+ * Furthermore, to prevent overflooding every single one of your database item's
+ * noteboxes with action sequence lists, there's a shortcut you can take to copy
+ * all of the setup actions, whole actions, target actions, follow actions, and
+ * finish actions with just one line.
+ *
  * <action copy: x:y>
  *
- 
- * 将 x 替换为 "item" 或 "skill" 来设置动作列表代码的类型，然后整数 y 是分配给该特定对象类型的 ID。例如，要复制第 45 个技能的动作序列，代码将是 `<action copy: skill:45>`，适用于任何接受这些动作代码的地方。如果你使用了这个说明标签，它将优先于你在说明框中放置的任何自定义内容。
-
- * *
-
+ * Replace x with "item" or "skill" to set the type for the action list code to
+ * directly copy. The integer y is then the ID assigned for that particular
+ * object type. For example, to copy 45th skill's action sequences, the code
+ * would be <action copy: skill:45> for anything that will accept these action
+ * codes. If you do use this notetag, it will take priority over any custom
+ * that you've placed in the notebox.
+ *
  * ============================================================================
-
  * Target Typing
-
  * ============================================================================
  *
- 
- * 你可能会注意到下面的一些动作会说“参考目标类型”，这就是指当前这一部分。这里简要介绍一下你可以选择的各种目标类型。
-
- * *
-
- * **user**: 选择当前活跃的战斗角色（执行动作的角色）。
-
-* **target, targets**: 选择当前的目标角色。
-
-* **actors, existing actors**: 选择所有活着的角色。
-
-* **all actors**: 选择所有角色，包括死去的角色。
-
-* **dead actors**: 只选择死去的角色。
-
-* **actors not user**: 选择所有活着的角色，但不包括执行动作的角色。
-
-* **actor x**: 选择在第 x 位的角色（根据角色在列表中的位置选择）。
-
-* **character x**: 选择具有特定角色 ID x 的角色。
-
-* **enemies, existing enemies**: 选择所有活着的敌人。
-
-* **all enemies**: 选择所有敌人，包括死去的敌人。
-
-* **dead enemies**: 只选择死去的敌人。
-
-* **enemies not user**: 选择所有敌人，但不包括执行动作的角色。
-
-* **enemy x**: 选择在第 x 位的敌人。
-
-* **friends**: 选择活着的盟友（同一阵营的存活角色）。
-
-* **all friends**: 选择所有盟友，包括死去的盟友。
-
-* **dead friends**: 选择死去的盟友。
-
-* **friends not user**: 选择所有盟友，但不包括执行动作的角色。
-
-* **friend x**: 选择在第 x 位的盟友。
-
-* **opponents**: 选择活着的对手（敌对阵营的存活角色）。
-
-* **all opponents**: 选择所有对手，包括死去的对手。
-
-* **dead opponents**: 选择死去的对手。
-
-* **opponent x**: 选择在第 x 位的对手。
-
-* **all alive**: 选择所有活着的角色和敌人。
-
-* **all members**: 选择所有角色和敌人，不管是活着还是死去。
-
-* **all dead**: 选择所有死去的角色和敌人。
-
-* **all not user**: 选择所有活着的战斗角色，但不包括执行动作的角色。
-
-* **focus**: 选择当前活跃的角色和它的目标。
-
-* **not focus**: 选择除了当前活跃角色和它的目标以外的所有角色。 
-
-* *
-
+ * You may notice that in some of the actions below will say "refer to target
+ * typing" which is this section right here. Here's a quick run down on the
+ * various targets you may select.
+ *
+ *   user; This will select the active battler.
+ *   target, targets; These will select the active targets in question.
+ *   actors, existing actors; These will select all living actors.
+ *   all actors; This will select all actors including dead ones.
+ *   dead actors: This will select only dead actors.
+ *   actors not user; This will select all living actors except for the user.
+ *   actor x; This will select the actor in slot x.
+ *   character x; This will select the specific character with actor ID x.
+ *   enemies, existing enemies; This will select all living enemies.
+ *   all enemies; This will select all enemies, even dead.
+ *   dead enemies: This will select only dead enemies.
+ *   enemies not user; This will select all enemies except for the user.
+ *   enemy x; This will select the enemy in slot x.
+ *   friends; This will select the battler's alive allies.
+ *   all friends; This will select the all of battler's allies, even dead.
+ *   dead friends; This will select the battler's dead allies.
+ *   friends not user; This will select the battler's allies except itself.
+ *   friend x: This will select the battler's ally in slot x.
+ *   opponents; This will select the battler's alive opponents.
+ *   all opponents; This will select the all of the battler's opponents.
+ *   dead opponents; This will select the battler's dead opponents.
+ *   opponent x: This will select the battler's opponent in slot x.
+ *   all alive; Selects all living actors and enemies.
+ *   all members; Selects all living and dead actors and enemies.
+ *   all dead; Selects all dead actors and enemies.
+ *   all not user; This will select all living battlers except user.
+ *   focus; Selects the active battler and its targets.
+ *   not focus; Selects everything but the active battler and its targets.
+ *
  * ============================================================================
-
  * Action Sequences - Action List
-
  * ============================================================================
  *
- 
- * 以下是你可以在五个动作序列中使用的动作列表。每个动作都有一个独特的功能，并且需要特定的格式才能正常操作。
-
- * *
-   *=============================================================================
-
+ * The following contains a list of the actions you can use inside the five
+ * action sequences. Each action has a unique function and requires certain
+ * formats to operate properly.
+ *
+ *=============================================================================
  * CAMERA CLAMP ON
-
  * CAMERA CLAMP OFF
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 默认情况下，摄像机夹具是开启的，这会强制摄像机始终保持在战场的边界内，不会超出范围。然而，如果你希望关闭这个功能，可以使用“camera clamp off”命令来关闭夹具。请注意，每次执行“perform finish”动作后，夹具会被重新开启。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * By default, the camera clamp is on, which forces the camera to never pan
+ * outside of the battlefield's boundaries. However, in the event you wish to
+ * turn this off, use 'camera clamp off' to shut off the clamp. The clamp,
+ * however, will be turned back on at the end of each 'perform finish' action.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: camera clamp on
-
- * camera clamp off
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                camera clamp off
+ *=============================================================================
+ *
+ *=============================================================================
  * CAMERA FOCUS: target, (location), (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
  * CAMERA FOCUS: target, FRONT BASE, (frames)
-
  * CAMERA FOCUS: target, BASE, (frames)
-
  * CAMERA FOCUS: target, BACK BASE, (frames)
-
  * CAMERA FOCUS: target, FRONT CENTER, (frames)
-
  * CAMERA FOCUS: target, CENTER, (frames)
-
  * CAMERA FOCUS: target, BACK CENTER, (frames)
-
  * CAMERA FOCUS: target, FRONT HEAD, (frames)
-
  * CAMERA FOCUS: target, HEAD, (frames)
-
  * CAMERA FOCUS: target, BACK HEAD, (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 这将使摄像机聚焦于一个目标（参见目标类型）和一个位置。如果位置被省略，摄像机将聚焦于目标的中心。
-
-* 注意：摄像机不会超出屏幕边界。
-
-* *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * This will focus on a target(s) (refer to target typing) and a location. If
+ * the location is omitted, the camera will focus on the target(s)'s center.
+ * Note: The camera will not shift past screen boundaries.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: camera focus: user
-
- * camera focus: target, front, 40
-
- * camera focus: enemies, center, 30
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                camera focus: target, front, 40
+ *                camera focus: enemies, center, 30
+ *=============================================================================
+ *
+ *=============================================================================
  * CAMERA OFFSET: DIRECTION, DISTANCE
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
  * CAMERA OFFSET: LEFT, distance
-
  * CAMERA OFFSET: RIGHT, distance
-
  * CAMERA OFFSET: UP, distance
-
  * CAMERA OFFSET: DOWN, distance
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 将摄像机在某个方向上偏移（指定的距离）。
- 
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
+ * Offsets the camera a direction by (distance) amount.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: camera offset: left, 200
-
- * camera offset: right, Graphics.boxWidth / 4
-
- * camera offset: up, 300
-
- * camera offset: down, $gameVariables.value(3);
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                camera offset: right, Graphics.boxWidth / 4
+ *                camera offset: up, 300
+ *                camera offset: down, $gameVariables.value(3);
+ *=============================================================================
+ *
+ *=============================================================================
  * CAMERA PAN
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
  * CAMERA PAN: LEFT, distance, (frames)
-
  * CAMERA PAN: RIGHT, distance, (frames)
-
  * CAMERA PAN: UP, distance, (frames)
-
  * CAMERA PAN: DOWN, distance, (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 将摄像机在某个方向上平移指定的像素距离。你可以通过组合左/右和上/下来实现对角线的摄像机平移。
-
-* 使用“frames”参数可以调整摄像机平移的持续时间。如果省略“frames”，则摄像机平移的默认持续时间为30帧。
-
-* 注意：摄像机不会超出屏幕边界。
-
-* *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Pans the camera a direction a certain distance in pixels. You can use a
+ * combination of left/right and up/down to perform a diagonal camera pan.
+ * Using 'frames' will allow you to adjust the duration of the camera pan.
+ * Omitting 'frames' will set the camera pan duration to 30 frames.
+ * Note: The camera will not shift past screen boundaries.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: camera pan: left, 200
-
- * camera pan: up, 250
-
- * camera pan: right, 500, 60
-
- * camera pan: down: 300, 60
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                camera pan: up, 250
+ *                camera pan: right, 500, 60
+ *                camera pan: down: 300, 60
+ *=============================================================================
+ *
+ *=============================================================================
  * CAMERA SCREEN
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
  * CAMERA SCREEN: TOP LEFT, (frames)
-
  * CAMERA SCREEN: FAR LEFT, (frames)
-
  * CAMERA SCREEN: BOTTOM LEFT, (frames)
-
  * CAMERA SCREEN: TOP CENTER, (frames)
-
  * CAMERA SCREEN: CENTER, (frames)
-
  * CAMERA SCREEN: BOTTOM CENTER, (frames)
-
  * CAMERA SCREEN: TOP RIGHT, (frames)
-
  * CAMERA SCREEN: FAR RIGHT, (frames)
-
  * CAMERA SCREEN: BOTTOM RIGHT, (frames)
-
  * CAMERA SCREEN: POINT, x, y, (frames)
-
  * CAMERA SCREEN: target, FRONT, (frames)
-
  * CAMERA SCREEN: target, BASE, (frames)
-
  * CAMERA SCREEN: target, BACK, (frames)
-
  * CAMERA SCREEN: target, FRONT CENTER, (frames)
-
  * CAMERA SCREEN: target, CENTER, (frames)
-
  * CAMERA SCREEN: target, BACK CENTER, (frames)
-
  * CAMERA SCREEN: target, FRONT TOP, (frames)
-
  * CAMERA SCREEN: target, TOP, (frames)
-
  * CAMERA SCREEN: target, BACK TOP, (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 将摄像机移动到屏幕的某个位置。如果选择了一个目标，摄像机将锁定到该目标的某个部分。
-
-* 使用“frames”参数可以确定摄像机移动到目标位置所需的时间。如果省略“frames”，则摄像机移动的默认持续时间为30帧。
-
-* 注意：摄像机不会超出屏幕边界。
-
-* *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Moves the camera to a certain part of the screen. If you choose a target,
+ * the camera will lock to that part of the target. Using (frames) will
+ * determine the duration of the time the camera will move over to the target
+ * location. Omitting (frames) will set the camera pan duration to 30 frames.
+ * Note: The camera will not shift past screen boundaries.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: camera screen: top left
-
- * camera screen: far right, 30
-
- * camera screen: point, 400, 300, 60
-
- * camera screen: user, base
-
- * camera screen: targets, base, 60
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                camera screen: far right, 30
+ *                camera screen: point, 400, 300, 60
+ *                camera screen: user, base
+ *                camera screen: targets, base, 60
+ *=============================================================================
+ *
+ *=============================================================================
  * RESET CAMERA: (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 将摄像机位置重置回默认位置，即战场的中心。
-
-* 使用“frames”参数可以调整摄像机重置所需的时间。如果省略“frames”，则摄像机将默认在30帧内重置。
-
-* 注意：摄像机不会超出屏幕边界。
-
-* *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Resets the camera location back to default location, which is the center of
+ * the battlefield. Using (frames) will allow you to adjust the duration in
+ * which the camera resets. Omitting 'frames' will set the camera to reset in
+ * 30 frames.
+ * Note: The camera will not shift past screen boundaries.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: reset camera
-
- * reset camera: 30
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                reset camera: 30
+ *=============================================================================
+ *
+ *=============================================================================
  * RESET ZOOM: (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 将摄像机的缩放重置回默认缩放级别，即100%。
-
-* 使用“frames”参数可以调整摄像机缩放重置的持续时间。如果省略“frames”，则缩放将默认在30帧内重置。
-
-* 注意：摄像机不会超出屏幕边界。
-
-* 注意：缩放功能仅适用于侧视模式（Sideview）
-
-* *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Resets the camera zoom back to default zoom, which is 100%. Using (frames)
+ * will allow you to adjust the duration in which the zoom resets. Omitting
+ * 'frames' will set the zoom to reset in 30 frames.
+ * Note: The camera will not shift past screen boundaries.
+ * Note: Zooming only works with Sideview.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: reset zoom
-
- * reset zoom: 30
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                reset zoom: 30
+ *=============================================================================
+ *
+ *=============================================================================
  * WAIT FOR CAMERA
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 等待摄像机平移完成后，再执行动作序列中的下一个动作。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Waits for the camera to finish panning before going on to the next action in
+ * the action sequence.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for camera
  *=============================================================================
-  *
-  *=============================================================================
- 
+ *
+ *=============================================================================
  * WAIT FOR ZOOM
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 等待缩放完成后，再执行动作序列中的下一个动作。
-
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Waits for the zoom to finish changing before going on to the next action in
+ * the action sequence.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for zoom
  *=============================================================================
-  *
-  *=============================================================================
- 
+ *
+ *=============================================================================
  * ZOOM: x%, (frames)
-
  * ZOOM: x.y, (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 将缩放调整到x%或x.y的缩放率。
-
-* 使用“frames”参数可以调整缩放发生的持续时间。如果省略“frames”，则缩放的持续时间默认为30帧。*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Zooms to x% or x.y rate. Using (frames) will allow you to adjust the
+ * duration in which the zooming occurs. Omitting 'frames' will set the zoom
+ * duration to 30 frames.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: zoom: 200%
-
- * zoom: 1.5, 45
-   *=============================================================================
-   *
-
+ *                zoom: 1.5, 45
+ *=============================================================================
+ *
  * ============================================================================
-
  * Options Core Settings - Adding the New Options
-
  * ============================================================================
  *
- 
- * 如果你正在使用YEP_OptionsCore.js插件，你可以使用这个插件添加一个新的选项。
-
-* 下面是你可以与之一起使用的代码/参数设置。*
-
+ * If you are using YEP_OptionsCore.js, you can add a new Option using this
+ * plugin. Here's the following code/parameter settings you can use with it.
+ *
  * ---------
-
  * Settings:
-
  * ---------
-
  * 
-
  * Name:
-
  * \i[302]Battle Camera
  *
- 
  * Help Description:
-
- * 如果启用（ON），战斗中的摄像机会四处移动。
-
-* 如果禁用（OFF），战斗中的摄像机会固定在原地。*
-
+ * If ON, the camera in battle will move around.
+ * If OFF, the camera in battle will be locked in place.
+ *
  * Symbol:
-
  * battleCamera
  *
- 
  * Show/Hide:
-
- * show = Imported.YEP_X_ActSeqPack3（标识引用show变量）;
+ * show = Imported.YEP_X_ActSeqPack3;
  *
- 
  * Enable:
-
- * enabled = true（标识启用）;
+ * enabled = true;
  *
- 
  * Ext:
-
- * ext = 0（设置为 `0`，定义扩展功能或额外设置的默认值。`0` 通常表示禁用或默认设置。）;
+ * ext = 0;
  *
- 
  * ----------
-
  * Functions:
-
  * ----------
-
  * 
-
  * Make Option Code:
-
  * this.addCommand(name, symbol, enabled, ext);
  *
- 
  * Draw Option Code:
-
  * var rect = this.itemRectForText(index);
-
  * var statusWidth = this.statusWidth();
-
  * var titleWidth = rect.width - statusWidth;
-
  * this.resetTextColor();
-
  * this.changePaintOpacity(this.isCommandEnabled(index));
-
  * this.drawOptionsName(index);
-
  * this.drawOptionsOnOff(index);
  *
- 
  * Process OK Code:
-
  * var index = this.index();
-
  * var symbol = this.commandSymbol(index);
-
  * var value = this.getConfigValue(symbol);
-
  * this.changeValue(symbol, !value);
  *
- 
  * Cursor Right Code:
-
  * var index = this.index();
-
  * var symbol = this.commandSymbol(index);
-
  * var value = this.getConfigValue(symbol);
-
  * this.changeValue(symbol, true);
-
  * 
-
  * Cursor Left Code:
-
  * var index = this.index();
-
  * var symbol = this.commandSymbol(index);
-
  * var value = this.getConfigValue(symbol);
-
  * this.changeValue(symbol, false);
  *
- 
  * Default Config Code:
-
  * // Empty. Provided by this plugin.
  *
- 
  * Save Config Code:
-
  * // Empty. Provided by this plugin.
  *
- 
  * Load Config Code:
-
  * // Empty. Provided by this plugin.
  *
- 
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.05:
-
  * - Compatibility update with YEP_OptionsCore.js.
-   *
-
+ *
  * Version 1.04:
-
  * - Updated for RPG Maker MV version 1.5.0.
-   *
-
+ *
  * Version 1.03:
-
  * - Restriction on Camera and Zoom action sequences lifted from being Sideview
-
  * only. Use them at your own caution.
  *
- 
  * Version 1.02a:
-
  * - Updated the Game_Screen.startZoom() function from beta to newest version.
-
  * - Decided to separate the methods as it breaks panning.
-
  * - Changed priority of IF action sequences to higher to no longer interfere
-
  * other action sequences.
  *
- 
  * Version 1.01:
-
  * - Updated help file to include Character X for target typing.
-   *
-
+ *
  * Version 1.00:
-
  * - Finished plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_BattleEngineCore) {
 

@@ -1890,11 +1890,6 @@ function NPC_id_Xiao() {
             $gameVariables.setValue(28, "四大名捕");//称号
             $gameVariables.setValue(29, "轻功了得，洞察能力极强，也非常善于使用暗器。");//描述
             break;
-        case 903:
-            $gameVariables.setValue(25, "易天行");//姓名
-            $gameVariables.setValue(28, "八剑齐飞");//称号
-            $gameVariables.setValue(29, "名剑山庄传人，天赋超凡，武林中仅此于张三丰和逍遥王");//描述
-            break;
 //--------------------------------------------无信息----------------------------------------------------
         default:
             $gameVariables.setValue(25, "无名氏");

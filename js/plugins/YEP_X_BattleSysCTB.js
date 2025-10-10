@@ -12,828 +12,530 @@ Yanfly.CTB.version = 1.17;
 
 //=============================================================================
 /*:
- * @plugindesc v1.17 (Requires YEP_BattleEngineCore.js) 使用此插件将 CTB（Charge Turn Battle）模式添加到您的游戏中！
-
+ * @plugindesc v1.17 (Requires YEP_BattleEngineCore.js) Add CTB (Charge
+ * Turn Battle) into your game using this plugin!
  * @author Yanfly Engine Plugins
  *
- 
  * @param ---CTB Settings---
-
  * @default
  *
- 
  * @param Per Tick
-
  * @parent ---CTB Settings---
-
- * @desc 这是每个滴答（tick）所获得的速度。
-
+ * @desc This is how much speed is gained per tick.
  * @default user.agi
  *
- 
  * @param Initial Speed
-
  * @parent ---CTB Settings---
-
- * @desc 战斗开始时战斗者的速度位置。
-  这是一个通过eval处理的公式。
-
+ * @desc The speed position of the battler at the start of battle.
+ * This is a formula processed as an eval.
  * @default 0
  *
- 
  * @param Full Gauge
-
  * @parent ---CTB Settings---
-
- * @desc CTB计量表满的目标速度。
-  这是一个通过eval处理的公式。
-
+ * @desc The target speed for an CTB gauge to be full.
+ * This is a formula processed as an eval.
  * @default Math.max(7000, BattleManager.highestBaseAgi() * 120)
  *
- 
  * @param Pre-Emptive Bonuses
-
  * @parent ---CTB Settings---
-
- * @desc 你希望CTB条填充多少，以获得一个从0到1的CTB预先奖励。
-
+ * @desc How much of the CTB bar do you want filled up for an
+ * CTB pre-emptive bonus from 0 to 1.
  * @default 0.8
  *
- 
  * @param Surprise Bonuses
-
  * @parent ---CTB Settings---
-
- * @desc 你希望CTB条填充多少，以获得一个从0到1的CTB惊喜奖励。
-
+ * @desc How much of the CTB bar do you want filled up for an
+ * CTB surprise bonus from 0 to 1.
  * @default 0.8
  *
- 
  * @param ---Escape---
-
  * @default
  *
- 
  * @param Escape Ratio
-
  * @parent ---Escape---
-
  * @desc How CTB calculates escape ratios.
-
  * Default: 0.5 * $gameParty.agility() / $gameTroop.agility()
-
  * @default 0.125 * $gameParty.agility() / $gameTroop.agility()
  *
- 
  * @param Fail Escape Boost
-
  * @parent ---Escape---
-
  * @type number
-
  * @decimals 3
-
  * @min 0
-
  * @desc Each time the player fails escape, increase the success
-
  * rate by this much. Default: 0.1
-
  * @default 0.025
  *
- 
  * @param ---Turn---
-
  * @default
  *
- 
  * @param Full Turn
-
  * @parent ---Turn---
-
- * @desc 这就是等于一个完整战斗回合的刻度数。
-  这是一个作为 eval 处理的公式。
-
+ * @desc This is how many ticks to equal a full battle turn.
+ * This is a formula processed as an eval.
  * @default Math.min(200, BattleManager.lowestBaseAgi() * 8)
  *
- 
  * @param ---Rubberband---
-
  * @default
  *
- 
  * @param Enable Rubberband
-
  * @parent ---Rubberband---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 这是一个用于 AGI 的自动平衡机制。
-
+ * @desc This is an auto-balance mechanic for AGI.
  * Disable - false     Enable - true
-
  * @default true
  *
- 
  * @param Minimum Speed
-
  * @parent ---Rubberband---
-
- * @desc 如果启用了橡皮带机制，最小的速度增加是多少？这是一个公式。
-
+ * @desc If rubberbanding is enabled, what is the minimum
+ * speed increase? This is a formula.
  * @default 0.5 * BattleManager.highestBaseAgi()
  *
- 
  * @param Maximum Speed
-
  * @parent ---Rubberband---
-
- * @desc 如果启用了橡皮带机制，最大的速度增加是多少？这是一个公式。
-
+ * @desc If rubberbanding is enabled, what is the maximum
+ * speed increase? This is a formula.
  * @default 1.5 * BattleManager.highestBaseAgi()
  *
- 
  * @param ---Sound---
-
  * @default
  *
- 
  * @param Ready Sound
-
  * @parent ---Sound---
-
  * @type file
-
  * @dir audio/se/
-
  * @require 1
-
- * @desc 这是战斗员准备好时播放的声音。
-
+ * @desc This is the sound played when the battler is ready.
  * @default Decision1
  *
- 
  * @param Ready Volume
-
  * @parent ---Sound---
-
  * @type number
-
  * @min 0
-
  * @max 100
-
- * @desc 这是准备好声音的音量。
-
+ * @desc This is the volume of the ready sound.
  * @default 90
  *
- 
  * @param Ready Pitch
-
  * @parent ---Sound---
-
  * @type number
-
  * @min 0
-
- * @desc 这是准备好声音的音高。
-
+ * @desc This is the pitch of the ready sound.
  * @default 120
  *
- 
  * @param Ready Pan
-
  * @parent ---Sound---
-
  * @type number
-
- * @desc 这是准备好声音的声道位置。
-
+ * @desc This is the pan of the ready sound.
  * @default 0
  *
- 
  * @param ---Turn Order---
-
  * @default
  *
- 
  * @param Show Turn Order
-
  * @parent ---Turn Order---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示战斗者的回合顺序？
-
+ * @desc Show the battler turn order?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param Icon Size
-
  * @parent ---Turn Order---
-
  * @type number
-
  * @min 1
-
- * @desc 这是显示回合顺序的图标大小。
-
+ * @desc This is the size of the icons displayed for the turn order.
  * Default: 32
-
  * @default 32
  *
- 
  * @param Position Y
-
  * @parent ---Turn Order---
-
  * @type number
-
- * @desc 你想把Y轴的回合顺序对齐在哪里？
-
+ * @desc Where do you want to align the Y turn order?
  * @default 54
  *
- 
  * @param Position X
-
  * @parent ---Turn Order---
-
  * @type number
-
- * @desc 回合顺序应该出现在屏幕的哪一侧？
-
+ * @desc Which side of the screen should the turn order appear?
  * left     center     right
-
  * @default right
  *
- 
  * @param Turn Direction
-
  * @parent ---Turn Order---
-
  * @type combo
-
  * @option left
-
  * @option right
-
- * @desc 你希望回合图标朝哪个方向排列？
-
+ * @desc Which way do you want the turn icons going?
  * left     right
-
  * @default left
  *
- 
  * @param Ally Border Color
-
  * @parent ---Turn Order---
-
  * @type number
-
  * @min 0
-
  * @max 31
-
- * @desc 用于盟友边框的文本颜色。
-
+ * @desc Text Color used for the borders of allies.
  * @default 4
  *
- 
  * @param Ally Back Color
-
  * @parent ---Turn Order---
-
  * @type number
-
  * @min 0
-
  * @max 31
-
- * @desc 用于盟友背景颜色的文本颜色。
-
+ * @desc Text Color used for the ally background color.
  * @default 22
  *
- 
  * @param Ally Icon
-
  * @parent ---Turn Order---
-
  * @type number
-
  * @min 0
-
- * @desc 用于盟友的默认图标。如果此值为0，图标将是盟友的面部图形。
-
+ * @desc Default icon used for allies. If this value is 0,
+ * the icon will be the ally's face graphic instead.
  * @default 0
  *
- 
  * @param Enemy Border Color
-
  * @parent ---Turn Order---
-
  * @type number
-
  * @min 0
-
  * @max 31
-
- * @desc 用于敌人边框的文本颜色。
-
+ * @desc Text Color used for the borders of enemies.
  * @default 2
  *
- 
  * @param Enemy Back Color
-
  * @parent ---Turn Order---
-
  * @type number
-
  * @min 0
-
  * @max 31
-
- * @desc 用于盟友背景颜色的文本颜色。
-
+ * @desc Text Color used for the ally background color.
  * @default 19
  *
- 
  * @param Enemy Icon
-
  * @parent ---Turn Order---
-
  * @type number
-
  * @min 0
-
- * @desc 敌人默认使用的图标。如果该值为 0，图标将会是敌人绘制的战斗者图像。
-
+ * @desc Default icon used for enemies. If this value is 0,
+ * the icon will be the enemy's drawn battler instead.
  * @default 0
  *
- 
  * @param Enemy SV Battlers
-
  * @parent ---Turn Order---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 如果使用了动画SV敌人，当没有使用图标时，是否绘制他们的战斗者图像？这可能会导致卡顿。 NO - false  YES - true
-
+ * @desc If using Animated SV Enemies, draw their battlers if no icon
+ * is being used? This can become laggy. NO - false  YES - true
  * @default false
  *
- 
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
- 
- * 战斗系统 - 充能回合战斗插件是Yanfly引擎插件的战斗引擎核心插件的扩展插件。此扩展插件在没有主插件的情况下无法工作。
-  *
-
- * 要使用CTB系统，请进入战斗引擎核心插件，并在参数中将“默认系统”设置更改为“ctb”。
-  *
-
- * 充能回合战斗系统通过计算每个战斗者的速度并将它们相对平衡来运作。当轮到某个战斗者时，战斗者将根据技能是否需要充能，选择立即执行一个动作或为稍后执行充能。
-  *
-
- * 这是一个敏捷性在战斗进程中起重要作用的战斗系统，较高的敏捷值让战斗者更具优势，而较低的敏捷值则使战斗者的优势较小。
-  *
-
+ * The Battle System - Charge Turn Battle plugin is an extension plugin for
+ * Yanfly Engine Plugins' Battle Engine Core. This extension plugin will not
+ * work without the main plugin.
+ *
+ * To use the CTB system, go to the Battle Engine Core plugin and change the
+ * 'Default System' setting in the parameters to 'ctb'.
+ *
+ * The Charge Turn Battle system functions by calculating every battlers' speed
+ * and balancing them relative to one another. When it's a battler's turn, the
+ * battler will either choose an action to perform immediately or charge it for
+ * later depending if the skill requires charging.
+ *
+ * This is a battle system where agility plays an important factor in the
+ * progress of battle where higher agility values give battlers more advantage
+ * and lower agility values give battlers less advantage.
+ *
  * ============================================================================
-
  * Plugin Commands
-
  * ============================================================================
  *
- 
- * 如果你的战斗系统不是默认的战斗系统，想要将其更改为充能回合制战斗，可以使用以下插件命令：
-  *
-
+ * To change your battle system to Charge Turn Battle if it isn't the default
+ * battle system, you can use the following Plugin Command:
+ *
  * Plugin Command:
-
- * setBattleSys CTB      将战斗系统设置为充能回合制战斗。
-
- * setBattleSys DTB      将战斗系统设置为默认回合制战斗。
-   *
-
- * 使用上述插件命令，您可以在默认战斗系统之间切换。
-
- * 系统与充能回合战斗！
+ *   setBattleSys CTB      Sets battle system to Charge Turn Battle.
+ *   setBattleSys DTB      Sets battle system to Default Turn Battle.
  *
- 
+ * Using the above Plugin Commands, you can toggle between the Default Battle
+ * System and Charge Turn Battle!
+ *
  * ============================================================================
-
  * Notetags
-
  * ============================================================================
  *
- 
- * 以下是与CTB系统相关并影响其的标记标签。
+ * The following are notetags that pertain to and affect the CTB system.
  *
- 
  * Actor and Enemy Notetags:
-
- * <CTB Icon: x>
-
- * 这将设置角色/敌人使用的图标为x。
-   *
-
- * <CTB Border Color: x>
-
- * 这将设置角色/敌人使用的边框颜色为文本颜色x。
-   *
-
- * <CTB Background Color: x>
-
- * 这将设置角色/敌人使用的背景颜色为文本颜色x。
-   *
-
+ *   <CTB Icon: x>
+ *   This sets the icon used for the actor/enemy to be x.
+ *
+ *   <CTB Border Color: x>
+ *   This sets the border color used for the actor/enemy to text color x.
+ *
+ *   <CTB Background Color: x>
+ *   This sets the background color used for the actor/enemy to text color x.
+ *
  * Actor only Notetags:
-
- * <Class x CTB Icon: y>
-
- * 这将设置为，如果角色是特定的职业，角色将获得用于CTB回合顺序的特定图标。如果角色是职业x，它将收到图标y。
-   *
-
- * <Hero CTB Icon: x>
-
- * <Warrior CTB Icon: x>
-
- * <Mage CTB Icon: x>
-
- * <Priest CTB Icon: x>
-
- * 如果你更喜欢使用名称而不是职业ID，你可以使用上述的备注格式。如果角色是指定名称的职业，它将收到图标x。如果有多个相同名称的职业，将优先使用ID最高的职业。
-   *
-
+ *   <Class x CTB Icon: y>
+ *   This sets it so that if the actor is a specific class, the actor will get
+ *   a specific icon used for the CTB Turn Order. If the actor is class x, it
+ *   will receive icon y.
+ *
+ *   <Hero CTB Icon: x>
+ *   <Warrior CTB Icon: x>
+ *   <Mage CTB Icon: x>
+ *   <Priest CTB Icon: x>
+ *   If you prefer to use names instead of class ID's, you can use the above
+ *   notetag format. If the actor is the named class, it will receive icon x.
+ *   If you have multiple classes with the same name, priority will be given to
+ *   the class with the highest ID.
+ *
  * Skill and Item Notetags:
-
- * <CTB Help>
-
- * text
-
- * text
-
- * </CTB Help>
-
- * 对于计划使用多种战斗系统的玩家，有时你可能希望在使用CTB时技能的表现有所不同。如果是这样，使用这个备注标签将允许技能和物品在启用CTB时显示不同的帮助文本。
-   *
-
- * <CTB Speed: x>
-
- * 仅在CTB期间可用。此功能将目标的当前速度设置为x。
-   *
-
- * <CTB Speed: x%>
-
- * 仅在CTB期间可用。此功能将目标的当前速度设置为CTB回合完成目标的x%。
-   *
-
- * <CTB Speed: +x>
-
- * <CTB Speed: -x>
-
- * 仅在CTB期间可用。此功能将目标的当前速度设置为CTB回合完成目标的x%。
-   *
-
- * <CTB Speed: +x%>
-
- * <CTB Speed: -x%>
-
- * 仅在CTB期间可用。此功能将目标的当前速度或充能量增加或减少x%，以此为CTB回合完成目标的百分比。
-   *
-
- * <CTB Order: +x>
-
- * <CTB Order: -x>
-
- * 在回合顺序中将目标的位置移动+x或-x。+x会让目标在轮到他们之前需要等待更长时间，而-x则会让目标等待更短时间。这个效果是最小的，只会持续到当前回合周期结束。
-
- * * 注意：如果你对多个目标使用此效果，每个目标的回合将单独依次进行调整。
-     *
-
- * <After CTB: x>
-
- * <After CTB: x%>
-
- * 这将把技能/物品使用者的CTB速度值设置为x或x%。如果使用“x”，则会设为精确的CTB值。如果使用“x%”，则会设为CTB回合完成目标的百分比。
-   *
-
+ *   <CTB Help>
+ *   text
+ *   text
+ *   </CTB Help>
+ *   For those planning on using multiple battle systems, sometimes you may
+ *   have your skills perform differently while using CTB. If so, using this
+ *   notetag will allow skills and items to display different help text while
+ *   CTB is enabled.
+ *
+ *   <CTB Speed: x>
+ *   Usable only during CTB. This sets the target's current speed to x.
+ *
+ *   <CTB Speed: x%>
+ *   Usable only during CTB. This sets the target's current speed to x% of
+ *   the CTB turn completion target.
+ *
+ *   <CTB Speed: +x>
+ *   <CTB Speed: -x>
+ *   Usable only during CTB. This increases or decreases the target's current
+ *   speed by x.
+ *
+ *   <CTB Speed: +x%>
+ *   <CTB Speed: -x%>
+ *   Usable only during CTB. This increases or decreases the target's current
+ *   speed or charge by x% of the CTB turn completion target.
+ *
+ *   <CTB Order: +x>
+ *   <CTB Order: -x>
+ *   Moves target's position in the turn order by +x or -x. +x will make the
+ *   target having to wait more before getting their turn while -x will make
+ *   the target having to wait less. The effect is minimal and will only last
+ *   for the current turn cycle.
+ *   * Note: If you use this for multiple targets, each target will shift turns
+ *   individually at a time.
+ *
+ *   <After CTB: x>
+ *   <After CTB: x%>
+ *   This will set the skill/item user's CTB speed value to x or x%. If 'x' is
+ *   used, this will be the exact CTB value. If x% is used, this will be the
+ *   percentage of the CTB turn completion target that it will be at.
+ *
  * Actor, Class, Enemy, Weapon, Armor, and State Notetags:
-
- * <CTB Start: +x>
-
- * <CTB Start: +x%>
-
- * 仅在CTB期间可用。这将给予演员、职业、敌人、武器、盔甲或状态在战斗开始时具有X CTB速度或CTB回合完成目标的X%属性。
-   *
-
- * <CTB Turn: +x>
-
- * <CTB Turn: +x%>
-
- * 仅在CTB期间可用。这将给予演员、职业、敌人、武器、盔甲或状态在开始回合时具有X CTB速度或CTB回合完成目标的X%属性。
-   *
-
+ *   <CTB Start: +x>
+ *   <CTB Start: +x%>
+ *   Usable only during CTB. This will give the actor, class, enemy, weapon,
+ *   armor, or state the property of starting battle with X CTB Speed or X% of
+ *   the CTB turn completion target.
+ *
+ *   <CTB Turn: +x>
+ *   <CTB Turn: +x%>
+ *   Usable only during CTB. This will give the actor, class, enemy, weapon,
+ *   armor, or state the property of starting a turn with X CTB Speed or X% of
+ *   the CTB turn completion target.
+ *
  * ============================================================================
-
  * Lunatic Mode - Conditional CTB Speed and Conditional CTB Charge
-
  * ============================================================================
  *
- 
- * 对于那些有一点JavaScript经验并希望拥有更多独特方式来执行CTB速度和充能变化的用户，您可以使用
-
+ * For those who have a bit of JavaScript experience and would like to have
+ * more unique ways of performing CTB speed and charge changes, you can use the
  * following notetags:
  *
- 
  * Skill and Item Notetags:
-
- * <Target CTB Speed Eval>
-
- * speed = x;
-
- * charge = x;
-
- * </Target CTB Speed Eval>
-
- * 你可以省略速度和/或充能。无论你将“speed”设置为什么，都将改变目标的CTB速度。如果目标正在充能，“charge”将使目标的充能值更改为该值。为了简化，“max”将是满格值。
-   *
-
- * Here is an example:
-   *
-
- * <Target CTB Speed Eval>
-
- * speed = target.hp / target.mhp * max;
-
- * charge = target.hp / target.mhp * max;
-
- * </Target CTB Speed Eval>
-
- * 上述代码将把用户当前的CTB计量表设置为与目标的HP比例相等的位置。如果目标的HP为25%，则目标的CTB计量表将充满25%。
-   *
-
- * --- --- --- --- ---
-   *
-
- * <Target CTB Order Eval>
-
- * order = x;
-
- * </Target CTB Order Eval>
-
- * 将“order”变量设置为您希望调整目标当前轮次顺序的值。如果“order”是正数，则目标需要再等多少轮才能轮到其行动。如果“order”是负数，则目标将在减少的轮次后行动。
-   *
-
- * Here is an example:
-   *
-
- * <Target CTB Order Eval>
-
- * if (target.hp > 1000) {
-
- * order = 3;
-
- * } else {
-
- * order = -1;
-
- * }
-
- * </Target CTB Order Eval>
-
- * 如果目标在被攻击时剩余的生命值超过1000，目标将需要再等3轮才能轮到它的行动。如果目标的生命值为1000或以下，目标实际上会少等待1轮。
-   *
-
- * --- --- --- --- ---
-   *
-
- * <After CTB Eval>
-
- * speed = x;
-
- * </After CTB Eval>
-
- * 这是用户使用技能/物品后设置的CTB，并且是在之后希望用户达到的自定义CTB值。'max' 是完整计量表的值。无论你设置'速度'为何，用户的CTB速度值将会改变到那个值：
-   *
-
- * Here is an example:
-   *
-
- * <After CTB Eval>
-
- * speed = user.mp / user.mmp * max;
-
- * </After CTB Eval>
-
- * 1.上面的代码将在用户使用技能/物品后，将用户的CTB计量表设置为用户的MP比例。如果用户的MP为25%，那么CTB计量表将会填充到25%的水平。
-   *
-
+ *   <Target CTB Speed Eval>
+ *   speed = x;
+ *   charge = x;
+ *   </Target CTB Speed Eval>
+ *   You can omit speed and/or charge. Whatever you set 'speed' to will change
+ *   the CTB speed of the target. If the target is charging, 'charge' will
+ *   cause the target's charge to change to that value. To make things more
+ *   simple, 'max' will be the full gauge value.
+ *
+ *   Here is an example:
+ *
+ *   <Target CTB Speed Eval>
+ *   speed = target.hp / target.mhp * max;
+ *   charge = target.hp / target.mhp * max;
+ *   </Target CTB Speed Eval>
+ *   The above code will set the user's current CTB gauge to position equal to
+ *   the target's HP ratio. If the target has 25% HP, the CTB gauge will go to
+ *   25% full for the target.
+ *
+ *   --- --- --- --- ---
+ *
+ *   <Target CTB Order Eval>
+ *   order = x;
+ *   </Target CTB Order Eval>
+ *   Set the 'order' variable to how much you want to alter the target's
+ *   current turn order by. If 'order' is positive, the order will need to wait
+ *   that many more turns before its turn comes up. If 'order' is negative, it
+ *   will will that amount of turns less before the order comes up.
+ *
+ *   Here is an example:
+ *
+ *   <Target CTB Order Eval>
+ *   if (target.hp > 1000) {
+ *     order = 3;
+ *   } else {
+ *     order = -1;
+ *   }
+ *   </Target CTB Order Eval>
+ *   If the target when attacked has over 1000 HP left, the target will have to
+ *   wait 3 more turns before its turn arrives. If the target has 1000 or less,
+ *   the target actually waits 1 less turn.
+ *
+ *   --- --- --- --- ---
+ *
+ *   <After CTB Eval>
+ *   speed = x;
+ *   </After CTB Eval>
+ *   This is the CTB set after the user has used the skill/item and the custom
+ *   CTB amount you want the user to be at after. 'max' be the value of the
+ *   full gauge value. Whatever you set 'speed', the user's CTB speed value
+ *   will change to that much:
+ *
+ *   Here is an example:
+ *
+ *   <After CTB Eval>
+ *   speed = user.mp / user.mmp * max;
+ *   </After CTB Eval>
+ *   The above code will set the user's CTB gauge after using the skill/item to
+ *   equal the user's MP ratio. If the user has 25% MP, the CTB gauge will go
+ *   to 25% full for the user.
+ *
  * ============================================================================
-
- * Yanfly 引擎插件 - 战斗引擎扩展 - 动作序列命令
-
+ * Yanfly Engine Plugins - Battle Engine Extension - Action Sequence Commands
  * ============================================================================
  *
- 
- * 你可以利用这些额外的与 CTB 相关的动作序列。
+ * You can make use of these extra CTB related action sequences.
  *
-  *=============================================================================
- 
+ *=============================================================================
  * CTB ORDER: target, +X
-
  * CTB ORDER: target, -X
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 仅适用于 CTB。将目标的位置在回合顺序中移动 +x 或 -x。
-  +x 会使目标在下次轮到之前等待更长时间，
-  -x 会使目标在下次轮到之前等待更短时间。该效果是最小的，并且只会持续当前回合周期。
-
- * * Note: 如果对多个目标使用此效果，每个目标将分别调整其回合顺序。
-    *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Usable only for CTB. Moves target's position in the turn order by +x or -x.
+ * +x will make the target having to wait more before getting their turn while
+ * -x will make the target having to wait less. The effect is minimal and will
+ * only last for the current turn cycle.
+ * * Note: If you use this for multiple targets, each target will shift turns
+ * individually at a time.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: ctb order: target, -2
-
- * ctb order: target, +3
-   *=============================================================================
-   *
-   *=============================================================================
-
+ *                ctb order: target, +3
+ *=============================================================================
+ *
+ *=============================================================================
  * CTB SPEED: target, X
-
  * CTB SPEED: target, X%
-
  * CTB SPEED: targets, +X
-
  * CTB SPEED: targets, +X%
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- 
- * 仅可用于CTB。将目标的CTB速度设置为X或X%。仅在目标填充CTB槽时有效。此效果不会影响用户，以防止机械问题。
-  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
+ * Usable only for CTB. Sets the target's CTB speed to X or X%. This only
+ * applies when the target is filling up its CTB gauge. This will not affect
+ * the user to prevent mechanical issues.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: ctb speed: targets, +5000
-
- * ctb speed: target, -50%
-   *=============================================================================
-   *
-
+ *                ctb speed: target, -50%
+ *=============================================================================
+ *
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.17:
-
  * - Bypass the isDevToolsOpen() error when bad code is inserted into a script
-
  * call or custom Lunatic Mode code segment due to updating to MV 1.6.1.
  *
- 
  * Version 1.16:
-
  * - Updated for RPG Maker MV version 1.5.0.
-   *
-
+ *
  * Version 1.15:
-
  * - Lunatic Mode fail safes added.
-   *
-
+ *
  * Version 1.14a:
-
  * - Updated check for CTB Charging. Units in the turn order will not be
-
  * considered 'ready' unless they are in the front of the CTB Turn Order.
  *
- 
  * Version 1.13:
-
  * - Timing has been changed for states that update turns at Turn Start. Now,
-
  * the states will update prior to the actor's command box opening or the enemy
-
  * make a decision on which action it will use.
  *
- 
  * Version 1.12:
-
  * - Updated for RPG Maker MV version 1.1.0.
-   *
-
+ *
  * Version 1.11:
-
  * - Counterattacks no longer cause turn order inconsistencies.
-   *
-
+ *
  * Version 1.10a:
-
  * - Updated plugin to update the AI more accordingly with Battle AI Core.
-
  * - Optimized CTB Turn Order further to reduce lag when there are larger
-
  * quantities of battle members.
  *
- 
  * Version 1.09:
-
  * - Fixed a bug where forced actions clear out an action's effects before the
-
  * turn is over, making post-turn effects to not occur.
  *
- 
  * Version 1.08a:
-
  * - Fixed a bug where changing back and forth between the Fight/Escape window
-
  * would prompt on turn start effects.
-
  * - Made an update where if using Battle Engine Core's "Lower Windows" to
-
  * false, the icons no longer show above the windows.
  *
- 
  * Version 1.07:
-
  * - Made a mechanic change so that turn 0 ends immediately upon battle start
-
  * rather than requiring a full turn to end.
  *
- 
  * Version 1.06:
-
  * - Fixed a bug that would cause a crash when a party member leaves the party.
-   *
-
+ *
  * Version 1.05c:
-
  * - Implemented a Forced Action queue list. This means if a Forced Action
-
  * takes place in the middle of an action, the action will resume after the
-
  * forced action finishes rather than cancels it out like MV does.
-
  * - Fixed a graphical issue where enemies appearing midway don't have letters
-
  * attached to their icons.
-
  * - Added a fail safe for loaded saves that did not have CTB installed before.
-   *
-
+ *
  * Version 1.04:
-
  * - Added a speed position check for Instant Casts to maintain order position.
-   *
-
+ *
  * Version 1.03:
-
  * - Fixed a bug that doesn't update state turns properly.
-
  * - Removed 'Turn Structure parameter' as it goes against the nature of a
-
  * Tick-Based battle system.
  *
- 
  * Version 1.02:
-
  * - Added failsafe for battlers without actions.
-
  * - Added speed rebalance formulas for tick-based systems (innate).
-
  * - Added <Class x CTB Icon: y> and <classname CTB Icon: x> notetags.
-   *
-
+ *
  * Version 1.01:
-
  * - Provided loop breaks to prevent lock-ups with non-Yanfly plugins.
-
  * - Added 'Icon Size' parameter to allow customization of icon sizes.
-   *
-
+ *
  * Version 1.00:
-
  * - It's doooooooooone!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_BattleEngineCore) {
 
@@ -940,7 +642,7 @@ if (Imported.YEP_BattleEngineCore) {
     obj.ctbOrderEval = '';
     obj.ctbAfterEval = '';
     obj.ctbHelp = undefined;
-    
+
     for (var i = 0; i < notedata.length; i++) {
      var line = notedata[i];
      if (line.match(noteA1)) {
@@ -1002,7 +704,7 @@ if (Imported.YEP_BattleEngineCore) {
     obj.ctbTurnRate = 0;
     var evalMode = 'none';
     obj.ctbHelp = undefined;
-    
+
     for (var i = 0; i < notedata.length; i++) {
      var line = notedata[i];
      if (line.match(noteA1)) {
@@ -1037,7 +739,7 @@ if (Imported.YEP_BattleEngineCore) {
     if (!isActor) obj.ctbIcon = Yanfly.Param.CTBEnemyIcon;
     if (!isActor) obj.ctbBorderColor = Yanfly.Param.CTBColorEnemyBr;
     if (!isActor) obj.ctbBackgroundColor = Yanfly.Param.CTBColorEnemyBg;
-    
+
     for (var i = 0; i < notedata.length; i++) {
      var line = notedata[i];
      if (line.match(/<(?:CTB ICON):[ ](\d+)>/i)) {

@@ -3,76 +3,76 @@
 //=============================================================================
 
 /*:
- * @plugindesc 又一个菜单屏幕布局。
+ * @plugindesc Yet Another menu screen layout.
  * @author Sasuke KANNAZUKI, Yoji Ojima
  * 
  * @default 
  * @param bgBitmapMenu
- * @desc 菜单场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at menu scene. put at img/pictures.
  * @default 
  * 
  * @param bgBitmapItem
- * @desc 物品场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at item scene. put at img/pictures.
  * @default 
  *
  * @param bgBitmapShop
- * @desc 商店场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at shop scene. put at img/pictures.
  * @default
  *
  * @param bgBitmapSkill
- * @desc 技能场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at skill scene. put at img/pictures.
  * @default 
  * 
  * @param bgBitmapEquip
- * @desc 装备场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at equip scene. put at img/pictures.
  * @default 
  * 
  * @param bgBitmapStatus
- * @desc 状态场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at status scene. put at img/pictures.
  * @default 
  * 
  * @param bgBitmapOptions
- * @desc 选项场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at option scene. put at img/pictures.
  * @default 
  * 
  * @param bgBitmapFile
- * @desc 保存/加载场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at save/load scene. put at img/pictures.
  * @default 
  * 
  * @param bgBitmapGameEnd
- * @desc 游戏结束场景的背景位图文件放在 img/pictures。
+ * @desc background bitmap file at gameEnd scene. put at img/pictures.
  * @default 
  * 
  * @param maxColsMenu
- * @desc 菜单窗口的最大列数。
+ * @desc max column at menu window
  * @default 4
  * 
  * @param maxColsCommand
- * @desc 命令窗口的最大列数。
+ * @desc max column at command window
  * @default 4
  * 
  * @param commandRows
- * @desc 命令窗口可见行数。
+ * @desc number of visible rows at command window
  * @default 2
  *
  * @param isDisplayStatus
- * @desc 是否显示状态。（1 = 是，0 = 否）。
+ * @desc whether display status or not. (1 = yes, 0 = no)
  * @default 1
  * 
- * @help 该插件不提供插件命令。
-* 与 AltMenuscreen 的区别如下：
-* - 所有菜单场景中的窗口都是透明的。
-* - 可以为菜单中的每个场景设置背景位图。
-* - 图片为演员的原始图片。
- * *
- * 演员的说明：
-* <stand_picture:filename> 设置演员在菜单中的站立图片。
-* 将文件放在 img/pictures 文件夹中。
-*  *
- * 演员图片的推荐尺寸：
-* 宽度：174px（maxColsMenu=4），240px（maxColsMenu=3）
-* 高度：408px（commandRows=2），444px（commandRows=1）
-* */
+ * @help This plugin does not provide plugin commands.
+ *  The differences with AltMenuscreen are follows:
+ *   - windows are transparent at all menu scene.
+ *   - it can set the background bitmap for each scenes at menu.
+ *   - picture is actors' original
+ *
+ * Actor' note:
+ * <stand_picture:filename> set actor's standing picture at menu.
+ *   put file at img/pictures.
+ *
+ * preferred size of actor's picture:
+ * width: 174px(maxColsMenu=4), 240px(maxColsMenu=3)
+ * height: 408px(commandRows=2), 444px(commandRows=1)
+ */
 
 /*:ja
  * @plugindesc レイアウトの異なるメニュー画面
@@ -145,7 +145,7 @@
  * 幅：3列:240px, 4列：174px
  * 高さ： コマンドウィンドウ 1行:444px 2行:408px
  *
-  */
+ */
 
 (function() {
 
@@ -161,7 +161,7 @@
     var bgBitmapFile = parameters['bgBitmapFile'] || '';
     var bgBitmapGameEnd = parameters['bgBitmapGameEnd'] || '';
     var maxColsMenuWnd = Number(parameters['maxColsMenu'] || 4);
-    var maxColsCommandWnd = Number(parameters['maxColsCommand'] || 4);
+	var maxColsCommandWnd = Number(parameters['maxColsCommand'] || 4);
     var rowsCommandWnd = Number(parameters['commandRows'] || 2);
     var isDisplayStatus = !!Number(parameters['isDisplayStatus']);
 
@@ -190,7 +190,7 @@
         this._infoWindow.opacity =0;
         this._statusWindow.opacity =0;
     };
-    
+
     var _Scene_Skill_create = Scene_Skill.prototype.create;
     Scene_Skill.prototype.create = function() {
         _Scene_Skill_create.call(this);
@@ -200,7 +200,7 @@
         this._itemWindow.opacity = 0;
         this._actorWindow.opacity = 0;
     };
-    
+
     var _Scene_Equip_create = Scene_Equip.prototype.create;
     Scene_Equip.prototype.create = function() {
         _Scene_Equip_create.call(this);
@@ -210,7 +210,7 @@
         this._slotWindow.opacity = 0;
         this._itemWindow.opacity = 0;
     };
-    
+
     var _Scene_Status_create = Scene_Status.prototype.create;
     Scene_Status.prototype.create = function() {
         _Scene_Status_create.call(this);
@@ -219,26 +219,26 @@
         this._commandWindow.opacity = 0;
         //this._commandWindow.width = this._commandWindow.width-100;
     };
-    
+
     var _Scene_Options_create = Scene_Options.prototype.create;
     Scene_Options.prototype.create = function() {
         _Scene_Options_create.call(this);
         this._optionsWindow.opacity = 0;
     };
-    
+
     var _Scene_File_create = Scene_File.prototype.create;
     Scene_File.prototype.create = function() {
         _Scene_File_create.call(this);
         this._helpWindow.opacity = 0;
         this._listWindow.opacity = 0;
     };
-    
+
     var _Scene_GameEnd_create = Scene_GameEnd.prototype.create;
     Scene_GameEnd.prototype.create = function() {
         _Scene_GameEnd_create.call(this);
         this._commandWindow.opacity = 0;
     };
-    
+
     //
     // load bitmap that set in plugin parameter
     //
@@ -254,7 +254,7 @@
         // if background file is invalid, it does original process.
         _Scene_Menu_createBackground.call(this);
     };
-    
+
     var _Scene_Item_createBackground = Scene_Item.prototype.createBackground;
     Scene_Item.prototype.createBackground = function(){
         if(bgBitmapItem){
@@ -267,7 +267,7 @@
         // if background file is invalid, it does original process.
         _Scene_Item_createBackground.call(this);
     };
-    
+
     var _Scene_Shop_createBackground = Scene_Shop.prototype.createBackground;
     Scene_Shop.prototype.createBackground = function(){
         if(bgBitmapShop){
@@ -280,7 +280,7 @@
         // if background file is invalid, it does original process.
         _Scene_Shop_createBackground.call(this);
     };
-    
+
     var _Scene_Skill_createBackground = Scene_Skill.prototype.createBackground;
     Scene_Skill.prototype.createBackground = function(){
         if(bgBitmapSkill){
@@ -293,7 +293,7 @@
         // if background file is invalid, it does original process.
         _Scene_Skill_createBackground.call(this);
     };
-    
+
     var _Scene_Equip_createBackground = Scene_Equip.prototype.createBackground;
     Scene_Equip.prototype.createBackground = function(){
         if(bgBitmapEquip){
@@ -306,7 +306,7 @@
         // if background file is invalid, it does original process.
         _Scene_Equip_createBackground.call(this);
     };
-    
+
     var _Scene_Status_createBackground =
      Scene_Status.prototype.createBackground;
     Scene_Status.prototype.createBackground = function(){
@@ -320,7 +320,7 @@
         // if background file is invalid, it does original process.
         _Scene_Status_createBackground.call(this);
     };
-    
+
     var _Scene_Options_createBackground =
      Scene_Options.prototype.createBackground;
     Scene_Options.prototype.createBackground = function(){
@@ -334,7 +334,7 @@
         // if background file is invalid, it does original process.
         _Scene_Options_createBackground.call(this);
     };
-    
+
     var _Scene_File_createBackground = Scene_File.prototype.createBackground;
     Scene_File.prototype.createBackground = function(){
         if(bgBitmapFile){
@@ -347,7 +347,7 @@
         // if background file is invalid, it does original process.
         _Scene_File_createBackground.call(this);
     };
-    
+
     var _Scene_GameEnd_createBackground =
      Scene_GameEnd.prototype.createBackground;
     Scene_GameEnd.prototype.createBackground = function(){
@@ -361,40 +361,40 @@
         // if background file is invalid, it does original process.
         _Scene_GameEnd_createBackground.call(this);
     };
-    
+
     //
     // alt menu screen processes
     //
     Window_MenuCommand.prototype.windowWidth = function() {
        return Graphics.boxWidth;
     };
-    
+
     Window_MenuCommand.prototype.maxCols = function() {
         return maxColsCommandWnd;
     };
-    
+
     Window_MenuCommand.prototype.numVisibleRows = function() {
         return rowsCommandWnd;
     };
-    
+
     Window_MenuStatus.prototype.windowWidth = function() {
         return Graphics.boxWidth;
     };
-    
+
     Window_MenuStatus.prototype.windowHeight = function() {
         var h1 = this.fittingHeight(1);
         var h2 = this.fittingHeight(rowsCommandWnd);
         return Graphics.boxHeight - h1 - h2;
     };
-    
+
     Window_MenuStatus.prototype.maxCols = function() {
         return 3;//maxColsMenuWnd
     };
-    
+
     Window_MenuStatus.prototype.numVisibleRows = function() {
         return 1;//1
     };
-    
+
     Window_MenuStatus.prototype.drawItemImage = function(index) {
         var actor = $gameParty.members()[index];
         var rect = this.itemRectForText(index);
@@ -418,7 +418,7 @@
         }
         this.changePaintOpacity(true);
     };
-    
+
     Window_MenuStatus.prototype.drawItemStatus = function(index) {
         if(!isDisplayStatus){
             return;
@@ -439,7 +439,7 @@
         //this.drawActorIcons(actor, x, y + lineHeight * 1, width);
         this.drawActorTp(actor, x, bottom - lineHeight, width);
     };
-    
+
     var _Window_MenuActor_initialize = Window_MenuActor.prototype.initialize;
     Window_MenuActor.prototype.initialize = function() {
         _Window_MenuActor_initialize.call(this);

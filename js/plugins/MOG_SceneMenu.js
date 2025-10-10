@@ -3,163 +3,163 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.2) 修改主菜单场景。
+ * @plugindesc (v1.2) Modifica a cena de menu principal.
  * @author Moghunter
  *
  * @param Actor Hud X-Axis
- * @desc 角色的Hud位置X轴。
+ * @desc Posição X-Axis da Hud do personagem.
  * @default 0
  *
  * @param Actor Hud Y-Axis
- * @desc 角色的Hud位置Y轴。
+ * @desc Posição Y-Axis da Hud do personagem.
  * @default 0
-    *
+ *
  * @param Char X-Axis
- * @desc 角色图片的X轴位置。
+ * @desc Posição X-Axis da imagem do personagem.
  * @default 20
  *
  * @param Char Y-Axis
- * @desc 角色图片的Y轴位置。
+ * @desc Posição Y-Axis da image do personagem.
  * @default 0
  *
  * @param HP Meter X-Axis
- * @desc HP计量器的X轴位置。
+ * @desc Posição X-Axis do medidor de HP.
  * @default 17
  *
  * @param HP Meter Y-Axis
- * @desc HP计量器的Y轴位置。
+ * @desc Posição Y-Axis do medidor de HP.
  * @default 93
  *
  * @param MP Meter X-Axis
- * @desc MP计量器的X轴位置。
+ * @desc Posição X-Axis do medidor de MP.
  * @default 17
  *
  * @param MP Meter Y-Axis
- * @desc MP计量器的Y轴位置。
+ * @desc Posição Y-Axis do medidor de MP.
  * @default 144
  *
  * @param HP Number X-Axis
- * @desc HP数字的X轴位置。
+ * @desc Posição X-Axis do número de HP.
  * @default 100
  *
  * @param HP Number Y-Axis
- * @desc HP数字的Y轴位置。
+ * @desc Posição Y-Axis do número de HP.
  * @default 73
  *
  * @param HPMax Number X-Axis
- * @desc 最大HP数字的X轴位置。
+ * @desc Posição X-Axis do número de HP maximo.
  * @default 140
  *
  * @param HPMax Number Y-Axis
- * @desc 最大HP数字的Y轴位置。
+ * @desc Posição Y-Axis do número de HP maximo.
  * @default 100
  *
  * @param MP Number X-Axis
- * @desc MP数字的X轴位置。
+ * @desc Posição X-Axis do número de MP.
  * @default 100
  *
  * @param MP Number Y-Axis
- * @desc MP数字的Y轴位置。
+ * @desc Posição Y-Axis do número de MP.
  * @default 124
  *
  * @param MPMax Number X-Axis
- * @desc 最大MP数字的X轴位置。
+ * @desc Posição X-Axis do número de MP maximo.
  * @default 140
  *
  * @param MPMax Number Y-Axis
- * @desc 最大MP数字的Y轴位置。
+ * @desc Posição Y-Axis do número de MP maximo.
  * @default 151
  *
  * @param Commands X-Axis
- * @desc 命令的X轴位置。
+ * @desc Posição X-Axis dos comandos.
  * @default 180
  *
  * @param Commands Y-Axis
- * @desc 命令的Y轴位置。
+ * @desc Posição Y-Axis dos comandos.
  * @default 50
  *
  * @param Command Active X-Axis
- * @desc 选中的命令X轴位置。
+ * @desc Posição X-Axis do comando selecionado.
  * @default 40
  *
  * @param Command Active Y-Axis
- * @desc 选中的命令Y轴位置。
+ * @desc Posição Y-Axis do comando selecionado.
  * @default 148
  *
  * @param Com Name Visible
- * @desc 显示命令的名称。
+ * @desc Apresentar o nome do comando.
  * @default true
-    *
+ *
  * @param Com Name X-Axis
- * @desc 命令名称的X轴位置。
+ * @desc Posição X-Axis do nome do comando.
  * @default 40
  *
  * @param Com Name Y-Axis
- * @desc 命令名称的Y轴位置。
+ * @desc Posição Y-Axis do nome do comando.
  * @default 96
  *
  * @param Com Name FontSize
- * @desc 命令名称的字体大小设置。
+ * @desc Definição do tamanho da fonte do nome do comando.
  * @default 22
  *
  * @param Max Visible Faces
- * @desc 显示的面数设置。
+ * @desc Definição da quantidade de faces apresentadas.
  * @default 5
  *
  * @param Face Sel X-Axis
- * @desc 面部的X轴位置。
+ * @desc Posição X-Axis das faces.
  * @default 240
  *
  * @param Face Sel Y-Axis
- * @desc 面部的Y轴位置。
+ * @desc Posição Y-Axis das faces.
  * @default 128
  *
  * @param Gold X-Axis
- * @desc 金钱的X轴位置。
+ * @desc Posição X-Axis do dinheiro.
  * @default 260
  *
  * @param Gold Y-Axis
- * @desc 金钱的Y轴位置。
+ * @desc Posição Y-Axis do dinheiro.
  * @default 580
  *
  * @param Time X-Axis
- * @desc 时间的X轴位置。
+ * @desc Posição X-Axis do tempo.
  * @default 565
  *
  * @param Time Y-Axis
- * @desc 时间的Y轴位置。
+ * @desc Posição Y-Axis do tempo.
  * @default 60
  *
  * @param Time FontSize
- * @desc 时间的字体大小设置。
+ * @desc Definição do tamanho da fonte do tempo.
  * @default 22
  *
  * @param Location X-Axis
- * @desc 位置的X轴位置。
+ * @desc Posição X-Axis da localização.
  * @default 450
  *
  * @param Location Y-Axis
- * @desc 位置的Y轴位置。
+ * @desc Posição Y-Axis da localização.
  * @default 575
  *
  * @param Time FontSize
- * @desc 位置的字体大小设置。
+ * @desc Definição do tamanho da fonte da localização.
  * @default 26
  *
  * @param Magic Circle Visible
- * @desc 显示魔法圆圈。
+ * @desc Apresentar o circulo mágico.
  * @default true
  *
  * @param Magic Circle X-Axis
- * @desc 魔法圆圈的X轴位置。
+ * @desc Posição X-Axis do círculo mágico.
  * @default 700
  *
  * @param Magic Circle Y-Axis
- * @desc 魔法圆圈的Y轴位置。
+ * @desc Posição Y-Axis do círculo mágico.
  * @default 140
  *
  * @param Magic Circle Rotation
- * @desc 魔法圆圈的旋转速度设置。
+ * @desc Velocidade de rotação do círculo mágico.
  * @default 0.001
  *
  * @help  
@@ -168,12 +168,12 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 修改主菜单场景。
+ * Modifica a cena de menu principal.
  *
  * =============================================================================
  * UTILIZAÇÃO
  * =============================================================================
- * 系统的图片应保存到文件夹中。
+ * As imagens do sistema deverão ser gravados na pasta.
  *
  * /img/menus/main/
  *
@@ -183,7 +183,7 @@
  * (1.2) - Correção do crash caso não usar o plugin do Menu Cursor. 
  * (1.1) - Correção do plugin parameter da posição do nome do comando.
  *
-  */
+ */
 
 //=============================================================================
 // ** PLUGIN PARAMETERS
@@ -300,8 +300,6 @@ Scene_Menu.prototype.create = function() {
 
 //==============================
 // * loadBitmapsMain
-// * 修改主菜单图片绑定i
-// * 为xiao_i
 //==============================	
 Scene_Menu.prototype.loadBitmapsMain = function() {
 	this._facesBitmaps = []
@@ -421,7 +419,7 @@ Scene_Menu.prototype.refreshTime = function() {
 Scene_Menu.prototype.updateTime = function() {
 	if (this._playTimeSec != this.playTimeSec()) {this.refreshTime()};
 };
-
+   
 //==============================
 // * create Location
 //==============================
@@ -434,7 +432,7 @@ Scene_Menu.prototype.createLocation = function() {
 	this._location.bitmap.drawText(mapName,0,0,260,32,"center");
 	this._field.addChild(this._location);
 };   
-
+   
 //==============================
 // * Refresh Number
 //==============================
@@ -568,7 +566,7 @@ Scene_Menu.prototype.updateCommands = function() {
 		  this._commands[i].scale.y = this._commands[i].scale.x;
 	 };
 };
-
+ 
  //==============================
 // * update Com Field
 //==============================
@@ -1140,7 +1138,7 @@ MCharStatus.prototype.createHPMeter = function() {
 	this.updateMeter(this._hpMeter,this._hpMeterData,this._actor.hp,this._actor.mhp);
 	this.addChild(this._hpMeter);
 };
-
+  
 //==============================
 // * create MP Meter
 //==============================
@@ -1154,7 +1152,7 @@ MCharStatus.prototype.createMPMeter = function() {
 	this.updateMeter(this._mpMeter,this._mpMeterData,this._actor.mp,this._actor.mmp);
 	this.addChild(this._mpMeter);
 };  
-
+  
 //==============================
 // * update Meter
 //==============================
@@ -1457,7 +1455,7 @@ Scene_Party.prototype.create = function() {
 // * Create Layout
 //==============================
 Scene_Party.prototype.createLayout = function() {
-
+ 
 };
 
 
@@ -1706,22 +1704,9 @@ Window_MenuStatusM.prototype.setPendingIndex = function(index) {
 
 if (Imported.MOG_TimeSystem) {
 	//==============================
-	// * create Time Status (修复版本 - 避免覆盖原始实现)
+	// * create Time Status
 	//==============================
-	var _alias_mog_scenemenu_createTimeStatus = Scene_Menu.prototype.createTimeStatus;
 	Scene_Menu.prototype.createTimeStatus = function() {
-		// 调用原始的时间窗口创建函数
-		if (_alias_mog_scenemenu_createTimeStatus) {
-			_alias_mog_scenemenu_createTimeStatus.call(this);
-		} else {
-			// 如果原始函数不存在，使用备用实现
-			this._time_status_window = new Window_Time_Status(1);
-			this._time_status_window.x = Moghunter.timeWindow_menu_X;
-			this._time_status_window.y = Moghunter.timeWindow_menu_Y;
-			this.addChild(this._time_status_window);
-		}
-
-		// 确保刷新标志不被意外重置
-		// $gameSystem._refresh_window_time = false; // 注释掉这行，避免阻止窗口刷新
+	   $gameSystem._refresh_window_time = false;	
 	};
 }

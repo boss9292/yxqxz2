@@ -23,170 +23,101 @@ Galv.PRIZE = Galv.PRIZE || {};          // Galv's stuff
 
 //-----------------------------------------------------------------------------
 /*:
- * @plugindesc (v.1.3) 通过旋转奖品轮获取随机物品
-
+ * @plugindesc (v.1.3) Get random items by spinning a prize wheel
  * 
-
  * @author Galv - galvs-scripts.com
  *
- 
  * @param Wheel Graphic
-
- * @desc 奖品轮场景使用的轮子图形来自/img/pictures/
-
+ * @desc The wheel graphic used for prize wheel scene from /img/pictures/
  * @default prizewheel
-
  * @require 1
-
  * @dir img/pictures/
-
  * @type file
  *
- 
  * @param Wheel Y
-
- * @desc 轮子出现在屏幕顶部的距离
-
+ * @desc The distance from the top of the screen that the wheel appears at
  * @default 30
  *
- 
  * @param Notch Graphic
-
- * @desc 奖品轮场景使用的刻痕图形来自/img/pictures/
-
+ * @desc The notch graphic used for prize wheel scene from /img/pictures/
  * @default prizewheel_notch
-
  * @require 1
-
  * @dir img/pictures/
-
  * @type file
  *
- 
  * @param Arrow Graphic
-
- * @desc 奖品轮场景使用的箭头图形来自/img/pictures/
-
+ * @desc The arrow graphic used for prize wheel scene from /img/pictures/
  * @default prizewheel_arrow
-
  * @require 1
-
  * @dir img/pictures/
-
  * @type file
  *
- 
  * @param Notch SE
-
- * @desc 箭头经过刻痕时播放音效
-
+ * @desc Sound effect plays when arrow passes a notch
  * FileName,volume,pitch.
-
  * @default Cursor1,80,150
  *
- 
  * @param Confirm SE
-
- * @desc 玩家按下按钮时播放音效
-
+ * @desc Sound effect plays when player presses a button
  * FileName,volume,pitch.
-
  * @default Decision2,80,100
  *
- 
  * @param Disable Background Blur
-
- * @desc 设置为true禁用场景背景模糊，设置为false保持启用.
-
+ * @desc true to disable the scene background blur. False to keep it enabled.
  * @default true
  *
- 
  * @help
-
- * Galv's Prize Wheel
-
+ *   Galv's Prize Wheel
  * ----------------------------------------------------------------------------
-
  * This plugin adds a new animated scene where the player spins a wheel that
-
  * can land on a prize from a list that you create using script calls.
-
  * ----------------------------------------------------------------------------
  *
- 
  * ----------------------------------------------------------------------------
-
- * SCRIPT CALLS
-
+ *  SCRIPT CALLS
  * ----------------------------------------------------------------------------
  *
- 
- * Galv.PRIZE.addPrizes(s,s,s);    // 下一次旋转奖品轮时使用
-
- * // 奖品可以是以下之一：
-
- * // 'wx,z'   // 武器
-
- * // 'ax,z'   // 盔甲
-
- * // 'ix,z'   // 物品
-
- * // 'cx,z'   // 自定义
-
- * // x 是物品ID，z 是获得的数量。
-
- * // 例如：
-
- * // 'w12,1'  - 获得 1 个武器 12
-
- * // 'a4,2'   - 获得 2 个盔甲 4
-
- * // 'i1,20'  - 获得 20 个物品 1
-
- * // 自定义稍有不同，x 是图标ID，z 是字符串。
-
- * 例如，'c1,Nothing'
-     *
-     *
-
- * Galv.PRIZE.start();             // 使用之前添加的奖品启动轮盘旋转
-     *
-
- * Galv.PRIZE.give();              // 给予玩家停留的奖品。
-
- * 必须执行此操作，否则玩家将无法收到奖品！
-     *
-
- * Galv.PRIZE.setBack('picture');  // 使用/img/pictures 文件夹中的图像
-
- * 作为轮盘背景
-     *
-
- * Galv.PRIZE.setFront('picture'); // 使用/img/pictures 文件夹中的图像
-
- * 作为轮盘前景// for
-     *
-
+ *    Galv.PRIZE.addPrizes(s,s,s);    // Adds prizes to the prize pool for the
+ *                                    // next time the prize wheel is run.
+ *                                    // s can be one of the following:
+ *                                    // 'wx,z'   // weapon
+ *                                    // 'ax,z'   // armor
+ *                                    // 'ix,z'   // item
+ *                                    // 'cx,z'   // custom
+ *                                    // x is the item id, z is the no. gained.
+ *                                    // Examples:
+ *                                    // 'w12,1'  - gain 1 of weapon 12
+ *                                    // 'a4,2'   - gain 2 of armor 4
+ *                                    // 'i1,20'  - gain 20 of item 1
+ *                                    // Custom works slightly different with x
+ *                                    // being icon id and z being a string. eg
+ *                                    // 'c1,Nothing'
+ *
+ *
+ *    Galv.PRIZE.start();             // Starts the wheel spin using prizes
+ *                                    // that were added previously.
+ *
+ *    Galv.PRIZE.give();              // gives the player the prize that was
+ *                                    // landed on. Must do this else the
+ *                                    // player won't receive it!
+ *
+ *    Galv.PRIZE.setBack('picture');  // use image from /img/pictures folder
+ *                                    // for the background behind wheel
+ *
+ *    Galv.PRIZE.setFront('picture'); // use image from /img/pictures folder
+ *                                    // for the foreground in front of wheel
+ *
  * ----------------------------------------------------------------------------
-
- * SCRIPT for CONDITIONAL BRANCH or CONTROL VARIABLES
-
+ *  SCRIPT for CONDITIONAL BRANCH or CONTROL VARIABLES
  * ----------------------------------------------------------------------------
  *
- 
- * Galv.PRIZE.result.isCustom        // 如果是自定义奖品，则返回 true
-
- * Galv.PRIZE.result.item            // 返回结果物品（对象）
-
- * Galv.PRIZE.result.item.name       // 返回物品名称（字符串）
-
- * Galv.PRIZE.result.item.iconIndex  // 返回物品图标ID（数字）
-
- * Galv.PRIZE.result.item.id         // 返回物品ID（数字）
-
- * Galv.PRIZE.result.amount          // 返回物品数量（数字）
-     *
-
+ *    Galv.PRIZE.result.isCustom        // returns true if custom prize
+ *    Galv.PRIZE.result.item            // returns the resulting item (object)
+ *    Galv.PRIZE.result.item.name       // returns the item name (string)
+ *    Galv.PRIZE.result.item.iconIndex  // returns the item's icon id (number)
+ *    Galv.PRIZE.result.item.id         // returns the item id (number)
+ *    Galv.PRIZE.result.amount          // returns the amount of item (number)
+ *
  * ----------------------------------------------------------------------------
  */
 

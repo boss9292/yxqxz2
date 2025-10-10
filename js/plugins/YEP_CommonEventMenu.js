@@ -12,637 +12,425 @@ Yanfly.CEM = Yanfly.CEM || {};
 //=============================================================================
  /*:
  * @plugindesc v1.02 游戏中提供一个公共事件窗口框架
-
  * @author Yanfly Engine Plugins
  *
- 
  * @param ---Defaults---
-
  * @default
  *
- 
  * @param Default Icon
-
- * @desc 用于公共事件的默认图标。
-
+ * @desc Default icon used for common events.
  * @default 160
  *
- 
  * @param Default Help
-
- * @desc 用于公共事件的默认帮助描述文本。
-
+ * @desc Default help description text used for common events.
  * @default Use <Help Description> comment tag to add a help description.
  *
- 
  * @param Default Subtext
-
- * @desc 用于公共事件的默认副文本。
-
+ * @desc Default subtext used for common events.
  * @default Subtext here!
  *
- 
  * @param Default Cancel Event
-
- * @desc 默认用于取消的公共事件。
-
+ * @desc Default common event used for cancel.
  * Leave at 0 to make it not apply an event or -1 to disable.
-
  * @default 0
  *
- 
  * @param ---Main Settings---
-
  * @default
  *
- 
  * @param Window X
-
- * @desc 窗口的默认X位置。
-
+ * @desc Default X position for the window.
  * This can be a formula.
-
  * @default 0
  *
- 
  * @param Window Y
-
- * @desc 窗口的默认Y位置。
-
+ * @desc Default Y position for the window.
  * This can be a formula.
-
  * @default this.fittingHeight(2)
  *
- 
  * @param Window Width
-
- * @desc 窗口的默认宽度。
-
+ * @desc Default width for the window.
  * This can be a formula.
-
  * @default Graphics.boxWidth / 2
  *
- 
  * @param Window Height
-
- * @desc 窗口的默认高度。
-
+ * @desc Default height for the Window.
  * This can be a formula.
-
  * @default Graphics.boxHeight - this.fittingHeight(2)
  *
- 
  * @param Window Columns
-
- * @desc 窗口的列数。
-
+ * @desc The number of columns for the window.
  * This can be a formula.
-
  * @default 1
  *
- 
  * @param Window Opacity
-
- * @desc 窗口皮肤的透明度。
-
+ * @desc The opacity of the window skin for the window.
  * This can be a formula.
-
  * @default 255
  *
- 
  * @param ---Help Settings---
-
  * @default
  *
- 
  * @param Show Help
-
- * @desc 默认显示帮助窗口吗？
-
+ * @desc Show help window by default?
  * YES - true     NO - false
-
  * @default true
  *
- 
  * @param Help X
-
- * @desc 帮助窗口的默认X位置。
-
+ * @desc Default X position for help window.
  * This can be a formula.
-
  * @default 0
  *
- 
  * @param Help Y
-
- * @desc 帮助窗口的默认Y位置。
-
+ * @desc Default Y position for help window.
  * This can be a formula.
-
  * @default 0
  *
- 
  * @param Help Width
-
- * @desc 帮助窗口的默认宽度。
-
+ * @desc Default width for help window.
  * This can be a formula.
-
  * @default Graphics.boxWidth
  *
- 
  * @param Help Height
-
- * @desc 帮助窗口的默认文本行数。
-
+ * @desc Default text rows for help window.
  * This can be a formula.
-
  * @default this.fittingHeight(2)
  *
- 
  * @param Help Opacity
-
- * @desc 帮助窗口的窗口皮肤的不透明度。
-
+ * @desc The opacity of the window skin for the help window.
+ * This can be a formula.
  * @default 255
  *
- 
  * @param ---Picture Settings---
-
  * @default
  *
- 
  * @param Show Picture
-
- * @desc 默认显示图片窗口吗？
-
+ * @desc Show picture window by default?
  * YES - true     NO - false
-
  * @default true
  *
- 
  * @param Picture X
-
- * @desc 图片窗口的默认X位置。
-
+ * @desc Default X position for picture window.
  * This can be a formula.
-
  * @default Graphics.boxWidth / 2
  *
- 
  * @param Picture Y
-
- * @desc 图片窗口的默认Y位置。
-
+ * @desc Default Y position for picture window.
  * This can be a formula.
-
  * @default this.fittingHeight(2)
  *
- 
  * @param Picture Width
-
- * @desc 图片窗口的默认宽度。
-
+ * @desc Default width for picture window.
  * This can be a formula.
-
  * @default Graphics.boxWidth / 2
  *
- 
  * @param Picture Height
-
- * @desc 图片窗口的默认文本行数。
-  这可以是一个公式。
-
+ * @desc Default text rows for picture window.
+ * This can be a formula.
  * @default this.fittingHeight(10)
  *
- 
  * @param Picture Opacity
-
- * @desc 图片窗口皮肤的不透明度。
-  这可以是一个公式。
-
+ * @desc The opacity of the window skin for the picture window.
+ * This can be a formula.
  * @default 255
  *
- 
  * @param ---Subtext Settings---
-
  * @default
  *
- 
  * @param Show Subtext
-
- * @desc 默认情况下显示子文本窗口吗？
-
+ * @desc Show subtext window by default?
  * YES - true     NO - false
-
  * @default true
  *
- 
  * @param Subtext X
-
- * @desc 子文本窗口的默认X位置。
-  这可以是一个公式。
-
+ * @desc Default X position for subtext window.
+ * This can be a formula.
  * @default Graphics.boxWidth / 2
  *
- 
  * @param Subtext Y
-
- * @desc 子文本窗口的默认Y位置。
-  这可以是一个公式。
-
+ * @desc Default Y position for subtext window.
+ * This can be a formula.
  * @default Graphics.boxHeight - height
  *
- 
  * @param Subtext Width
-
- * @desc 子文本窗口的默认宽度。
-  这可以是一个公式。
-
+ * @desc Default width for subtext window.
+ * This can be a formula.
  * @default Graphics.boxWidth / 2
  *
- 
  * @param Subtext Height
-
- * @desc 子文本窗口的默认行数。
-  这可以是一个公式。
-
+ * @desc Default text rows for subtext window.
+ * This can be a formula.
  * @default Graphics.boxHeight - this.fittingHeight(2) - this.fittingHeight(10)
-  *
-
+ *
  * @param Subtext Opacity
-
- * @desc 子文本窗口的窗口皮肤的不透明度。
-  这可以是一个公式。
-
+ * @desc The opacity of the window skin for the subtext window.
+ * This can be a formula.
  * @default 255
  *
- 
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
- 
- * 公共事件菜单允许您创建自己的自定义菜单设置。在使用时，您可以列出任何您希望的公共事件，并生成一个菜单，当选择该菜单命令时，它将运行公共事件。
-  这个公共事件菜单设置允许您使用帮助窗口、图片窗口和子文本窗口，在使用公共事件窗口时加入个人风格。
-
- * *
-
+ * The Common Event Menu allows you to create your own custom menu setups. When
+ * using it, you can list whatever common events you so wish and generate a
+ * menu that when selecting the menu command, it will run the common event.
+ * This common event menu setup allows you to utilize a help window, a picture
+ * window, and a subtext window to allow for your own personal touch when using
+ * the common event window.
+ *
  * ============================================================================
-
  * Instructions
-
  * ============================================================================
  *
- 
- * 1.公共事件菜单完全通过插件命令构建。您需要仔细构建每个插件命令，以使公共事件列表按您想要的方式显示。以下是如何使用默认窗口布局设置公共事件菜单的示例：
-  *
-
- * SetCommonEventMenuSettings Default Setup
-
- * ClearCommonEventMenu
-
- * AddCommonEventMenu 1 2 3 4 5
-
- * SetCommonEventMenuCancel 0
-
- * OpenCommonEventMenu
-   *
-
- * 要了解更多关于如何设置公共事件菜单的详细信息，请务必仔细阅读帮助文件！
-  *
-
+ * The common event menu is constructed purely by plugin commands. You'll have
+ * to carefully construct each plugin command to make the common event list
+ * appear the way you want. The following is an example of how to set up a
+ * common event menu with the default window layout:
+ *
+ *    SetCommonEventMenuSettings Default Setup
+ *    ClearCommonEventMenu
+ *    AddCommonEventMenu 1 2 3 4 5
+ *    SetCommonEventMenuCancel 0
+ *    OpenCommonEventMenu
+ *
+ * To find out more details about how to set up the common event menus, be sure
+ * to read through the help file carefully!
+ *
  * ============================================================================
-
  * Comment Tags
-
  * ============================================================================
  *
- 
- * RPG Maker MV中的公共事件没有自己的备注标签。为了弥补这一点，我们将改用评论。只需在公共事件中创建一个评论事件，该事件将在菜单中使用，并使用以下任意评论标签。:
-  *
-
+ * Common Events in RPG Maker MV do not have their own notetags. So to make up
+ * for that, we'll be using comments instead. Simply create a comment event
+ * within the common event that will be used inside of the menu and use any of
+ * these comment tags:
+ *
  * Common Event Comment Tags:
  *
- 
- * <Menu Name: x>
-
- * - 这将更改公共事件在公共事件菜单列表中显示的文本外观。如果没有使用此标签，显示的文本将是公共事件的名称。您可以使用文本代码。
-     *
-
- * <Icon: x>
-
- * - 这将把公共事件的图标更改为 x。如果没有使用此标签，将使用插件参数中设置的图标。
-     *
-
- * <Picture: x>
-
- * - 这会设置一个图片与该公共事件关联，当它被高亮时显示。如果没有使用此设置，将不会显示图片，且会保持为空。
-     *
-
- * <Help Description>
-
- * text
-
- * text
-
- * </Help Description>
-
- * - 这会设置一个图片与该公共事件关联，当它被高亮时显示。如果没有使用此设置，将不会显示图片，且会保持为空。
-     *
-
- * <Subtext>
-
- * text
-
- * text
-
- * </Subtext>
-
- * - 这会设置在公共事件菜单中选中该公共事件时，用于显示在子文本窗口中的子文本。如果没有使用此文本，将显示插件参数中的默认文本。
-     *
-
+ *   <Menu Name: x>
+ *   - This changes the appearance of the common event's text when displayed in
+ *   the common event menu list. If this tag isn't used, the text displayed
+ *   will be the common event's name. You can use text codes.
+ *
+ *   <Icon: x>
+ *   - This changes the icon of the common event to x. If this tag isn't used,
+ *   the icon used will be the one set in the plugin's parameters.
+ *
+ *   <Picture: x>
+ *   - This sets a picture to be associated with this common event when it is
+ *   highlighted. If this isn't used, no picture will be displayed and it will
+ *   be left empty.
+ *
+ *   <Help Description>
+ *    text
+ *    text
+ *   </Help Description>
+ *   - This sets the help description used for the common event when it is
+ *   selected in the common even menu list. If this tag isn't used, the text
+ *   displayed will be the default text from the plugin's parameters.
+ *
+ *   <Subtext>
+ *    text
+ *    text
+ *   </Subtext>
+ *   - This sets the subtext used for the common event menu's subtext window
+ *   while this common event is selected in the common event menu list. If this
+ *   text isn't used, the text displayed will be the default text from the
+ *   plugin's parameters.
+ *
  * ============================================================================
-
  * Lunatic Mode - Enabling/Disabling Common Events
-
  * ============================================================================
  *
- 
- * 对于有JavaScript经验的用户，您可以使用以下注释标签来启用或禁用您的公共事件：
-  *
-
+ * For those with JavaScript experience, you can use the following comment tags
+ * for your common events to be enabled or disabled:
+ *
  * Common Event Comment Tags:
  *
- 
- * <Menu Enable Eval>
-
- * if ($gameSwitches.value(10)) {
-
- * enabled = true;
-
- * } else {
-
- * enabled = false;
-
- * }
-
- * </Menu Enable Eval>
-
- * - 'enabled' 变量决定了公共事件是否可以被选择。
-    在上述示例中，开关10需要打开才能选择该公共事件。
-  -  *
-
+ *   <Menu Enable Eval>
+ *    if ($gameSwitches.value(10)) {
+ *      enabled = true;
+ *    } else {
+ *      enabled = false;
+ *    }
+ *   </Menu Enable Eval>
+ *   - The 'enabled' variable determines if the common event can be selected or
+ *   not. In the example above, Switch 10 needs to be ON in order for this
+ *   common event to be selected.
+ *
  * ============================================================================
-
  * Lunatic Mode - Showing/Hiding Common Events
-
  * ============================================================================
  *
- 
  * For those with JavaScript experience, you can use the following comment tags
-
  * for your common events to be shown or hidden:
  *
- 
  * Common Event Comment Tags:
  *
- 
- * <Menu Visible Eval>
-
- * if ($gameSwitches.value(20)) {
-
- * visible = true;
-
- * } else {
-
- * visible = false;
-
- * }
-
- * </Menu Visible Eval>
-
- * - 'visible' 变量决定公共事件是否在公共事件菜单列表中显示或隐藏。在上面的示例中，开关 20 需要处于开启状态，以便这个公共事件可见并显示。
-     *
-
+ *   <Menu Visible Eval>
+ *    if ($gameSwitches.value(20)) {
+ *      visible = true;
+ *    } else {
+ *      visible = false;
+ *    }
+ *   </Menu Visible Eval>
+ *   - The 'visible' variable determines if the common event is shown or hidden
+ *   in the common event menu list. In the example above, Switch 20 needs to be
+ *   ON in order for this common event to be visible and shown.
+ *
  * ============================================================================
-
  * Plugin Commands
-
  * ============================================================================
  *
- 
- * 以下插件命令用于操作公共事件菜单。请仔细查看每个设置。:
-  *
-
+ * The following plugin commands are used to work the Common Event Menu. Look
+ * over each of the settings carefully:
+ *
  * Plugin Command:
  *
- 
- * ---
-   *
-
- * ClearCommonEventMenu
-
- * - 这将清除公共事件菜单数据池中列出的所有公共事件，意味着需要重新填充。你可以使用下一个插件命令来完成此操作。:
-     *
-
- * ---
-   *
-
- * AddCommonEventMenu 1
-
- * - or -
-
- * AddCommonEventMenu 2, 3, 4, 5
-
- * - or -
-
- * AddCommonEventMenu 6 through 10
-
- * - 这将把列出的公共事件编号添加到公共事件列表中，这些事件将在公共事件菜单中显示。
-     *
-
- * ---
-   *
-
- * SetCommonEventMenuCancel 20
-
- * - This will set the cancel button for the common event menu to run common
-
- * event 20 when canceled. If it is left at 0, no event will run, but the
-
- * menu can allow the cancel button to be pressed (and prematurely end it).
-   *
-
- * ---
-   *
-
- * DisableCommonEventMenuCancel
-
- * EnableCommonEventMenuCancel
-
- * - 这将禁用公共事件菜单中的取消按钮。 在公共事件菜单激活时，按下取消按钮将没有任何反应。 使用“SetCommonEventMenuCancel x”可以重新启用取消按钮。启用版本将使取消功能恢复为 0。
-     *
-
- * DisableCommonEventMenuConfirm
-
- * EnableCommonEventMenuConfirm
-
- * - 这将禁用公共事件菜单中的确认按钮。此设置适用于那些希望仅将菜单用作列表而非可选菜单的用户。启用版本将重新启用确认功能。
-     *
-
- * ---
-   *
-
- * OpenCommonEventMenu
-
- * - 在设置完成后，此命令将用于打开公共事件菜单。可以在地图上使用。如果你正在使用战斗引擎核心，该菜单也可以在战斗中打开。通过 'AddCommonEventMenu' 插件命令列出的所有公共事件将出现在此列表中。
-     *
-
- * ---
-   *
-
- * CommonEventMenuX 0
-
- * CommonEventMenuY this.fittingHeight(2)
-
- * CommonEventMenuWidth Graphics.boxWidth / 2
-
- * CommonEventMenuHeight Graphics.boxHeight - this.fittingHeight(2)
-
- * CommonEventMenuOpacity 255
-
- * CommonEventMenuColumns 1
-
- * - 这些插件命令允许你调整主公共事件菜单列表的x、y坐标、宽度、高度、不透明度以及使用的列数。在使用 'OpenCommonEventMenu' 插件命令打开公共事件菜单之前，请确保完成所有这些设置。
-     *
-
- * ---
-   *
-
- * ShowCommonEventMenuHelp
-
- * HideCommonEventMenuHelp
-
- * - 这将允许你决定在下次使用 'OpenCommonEventMenu' 插件命令时，帮助窗口是显示还是隐藏。
-     *
-
- * ---
-   *
-
- * CommonEventMenuHelpX 0
-
- * CommonEventMenuHelpY 0
-
- * CommonEventMenuHelpWidth Graphics.boxWidth
-
- * CommonEventMenuHelpHeight this.fittingHeight(2)
-
- * CommonEventMenuHelpOpacity 255
-
- * - 这些插件命令允许你调整公共事件菜单列表的帮助窗口的 x、y 坐标、宽度、高度和不透明度。确保在使用 'OpenCommonEventMenu' 插件命令打开公共事件菜单之前，完成所有这些设置。
-     *
-
- * ---
-   *
-
- * ShowCommonEventMenuPicture
-
- * HideCommonEventMenuPicture
-
- * - 这将允许你决定在下次使用 'OpenCommonEventMenu' 插件命令时，帮助窗口是显示还是隐藏。
-     *
-
- * ---
-   *
-
- * CommonEventMenuPictureX Graphics.boxWidth / 2
-
- * CommonEventMenuPictureY this.fittingHeight(2)
-
- * CommonEventMenuPictureWidth Graphics.boxWidth / 2
-
- * CommonEventMenuPictureHeight this.fittingHeight(10)
-
- * CommonEventMenuPictureOpacity 255
-
- * - 这些插件命令允许你调整公共事件菜单列表的图片窗口的 x、y 坐标、宽度、高度和透明度。确保在使用 'OpenCommonEventMenu' 插件命令打开公共事件菜单之前，完成所有这些设置。
-     *
-
- * ---
-   *
-
- * ShowCommonEventMenuSubtext
-
- * HideCommonEventMenuSubtext
-
- * - 这将允许你决定在下次使用 'OpenCommonEventMenu' 插件命令时，帮助窗口是显示还是隐藏。
-     *
-
- * ---
-   *
-
- * CommonEventMenuSubtextX Graphics.boxWidth / 2
-
- * CommonEventMenuSubtextY Graphics.boxHeight - height
-
- * CommonEventMenuSubtextWidth Graphics.boxWidth / 2
-
- * CommonEventMenuSubtextHeight Graphics.boxHeight - this.fittingHeight(2) -
-
- * this.fittingHeight(10)
-
- * CommonEventMenuSubtextOpacity 255
-
- * - These plugin commands allow you to adjust the x, y, width, height, and
-
- * opacity of the subtext window for the common event menu list. Make sure
-
- * all of these settings are done BEFORE the common event menu is opened with
-
- * the 'OpenCommonEventMenu' plugin command.
-   *
-
- * ---
-   *
-
- * SetCommonEventMenuSettings Default Setup
-
- * SetCommonEventMenuSettings Basic Setup
-
- * - 这允许你设置公共事件窗口，使其根据插件参数提供的默认设置或仅由主列表和帮助窗口组成的基本设置自动定位。
-     *
-
+ *   ---
+ *
+ *   ClearCommonEventMenu
+ *   - This clears all the listed common events from the Common Event Menu Data
+ *   pool meaning it has to be filled again. You can do so with the next plugin
+ *   command:
+ *
+ *   ---
+ *
+ *   AddCommonEventMenu 1
+ *      - or -
+ *   AddCommonEventMenu 2, 3, 4, 5
+ *      - or -
+ *   AddCommonEventMenu 6 through 10
+ *   - This will add the listed common event numbers into the common event list
+ *   that will be shown in the common event menu.
+ *
+ *   ---
+ *
+ *   SetCommonEventMenuCancel 20
+ *   - This will set the cancel button for the common event menu to run common
+ *   event 20 when canceled. If it is left at 0, no event will run, but the
+ *   menu can allow the cancel button to be pressed (and prematurely end it).
+ *
+ *   ---
+ *
+ *   DisableCommonEventMenuCancel
+ *   EnableCommonEventMenuCancel
+ *   - This will disable the cancel button for the common event menu from being
+ *   pressed. Pressing cancel while the common event menu is active will do
+ *   nothing. Use 'SetCommonEventMenuCancel x' to re-enable the cancel button.
+ *   The Enable version will reenable the cancel function as 0.
+ *
+ *   DisableCommonEventMenuConfirm
+ *   EnableCommonEventMenuConfirm
+ *   - This will disable the confirm button for the common event menu from
+ *   being pressed. This is made for those who wish to use the menu only as a
+ *   list and not a selectable menu. The Enable version will reenable the
+ *   confirm function.
+ *
+ *   ---
+ *
+ *   OpenCommonEventMenu
+ *   - After you've set everything up, this command will be used to open up the
+ *   common event menu. This can be used on the map. If you are using the
+ *   Battle Engine Core, this menu can be opened in battle as well. All of the
+ *   common events listed by the 'AddCommonEventMenu' plugin command will
+ *   appear in this list.
+ *
+ *   ---
+ *
+ *   CommonEventMenuX 0
+ *   CommonEventMenuY this.fittingHeight(2)
+ *   CommonEventMenuWidth Graphics.boxWidth / 2
+ *   CommonEventMenuHeight Graphics.boxHeight - this.fittingHeight(2)
+ *   CommonEventMenuOpacity 255
+ *   CommonEventMenuColumns 1
+ *   - These plugin commands allow you to adjust the x, y, width, height,
+ *   opacity, and the number of columns used for the main common event menu
+ *   list. Make sure all of these settings are done BEFORE the common event
+ *   menu is opened with the 'OpenCommonEventMenu' plugin command.
+ *
+ *   ---
+ *
+ *   ShowCommonEventMenuHelp
+ *   HideCommonEventMenuHelp
+ *   - This will allow you to decide if the help window will be shown or hidden
+ *   for the next 'OpenCommonEventMenu' plugin command usage.
+ *
+ *   ---
+ *
+ *   CommonEventMenuHelpX 0
+ *   CommonEventMenuHelpY 0
+ *   CommonEventMenuHelpWidth Graphics.boxWidth
+ *   CommonEventMenuHelpHeight this.fittingHeight(2)
+ *   CommonEventMenuHelpOpacity 255
+ *   - These plugin commands allow you to adjust the x, y, width, height, and
+ *   opacity of the help window for the common event menu list. Make sure all
+ *   of these settings are done BEFORE the common event menu is opened with the
+ *   'OpenCommonEventMenu' plugin command.
+ *
+ *   ---
+ *
+ *   ShowCommonEventMenuPicture
+ *   HideCommonEventMenuPicture
+ *   - This will allow you to decide if the help window will be shown or hidden
+ *   for the next 'OpenCommonEventMenu' plugin command usage.
+ *
+ *   ---
+ *
+ *   CommonEventMenuPictureX Graphics.boxWidth / 2
+ *   CommonEventMenuPictureY this.fittingHeight(2)
+ *   CommonEventMenuPictureWidth Graphics.boxWidth / 2
+ *   CommonEventMenuPictureHeight this.fittingHeight(10)
+ *   CommonEventMenuPictureOpacity 255
+ *   - These plugin commands allow you to adjust the x, y, width, height, and
+ *   opacity of the picture window for the common event menu list. Make sure
+ *   all of these settings are done BEFORE the common event menu is opened with
+ *   the 'OpenCommonEventMenu' plugin command.
+ *
+ *   ---
+ *
+ *   ShowCommonEventMenuSubtext
+ *   HideCommonEventMenuSubtext
+ *   - This will allow you to decide if the help window will be shown or hidden
+ *   for the next 'OpenCommonEventMenu' plugin command usage.
+ *
+ *   ---
+ *
+ *   CommonEventMenuSubtextX Graphics.boxWidth / 2
+ *   CommonEventMenuSubtextY Graphics.boxHeight - height
+ *   CommonEventMenuSubtextWidth Graphics.boxWidth / 2
+ *   CommonEventMenuSubtextHeight Graphics.boxHeight - this.fittingHeight(2) -
+ *     this.fittingHeight(10)
+ *   CommonEventMenuSubtextOpacity 255
+ *   - These plugin commands allow you to adjust the x, y, width, height, and
+ *   opacity of the subtext window for the common event menu list. Make sure
+ *   all of these settings are done BEFORE the common event menu is opened with
+ *   the 'OpenCommonEventMenu' plugin command.
+ *
+ *   ---
+ *
+ *   SetCommonEventMenuSettings Default Setup
+ *   SetCommonEventMenuSettings Basic Setup
+ *   - This allows you to set the common event windows to position themselves
+ *   to the default setup provided by the plugin parameters or a basic setup
+ *   made of just the main list and a help window.
+ *
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.02:
-
  * - Added 'EnableCommonEventMenuCancel' and 'EnableCommonEventMenuConfirm' for
-
  * users who don't wish to clear out their whole common event menu.
  *
- 
  * Version 1.01:
-
  * - Added 'DisableCommonEventMenuConfirm' plugin command for those who wish to
-
  * use the Common Event Menu as a list rather than a menu.
  *
- 
  * Version 1.00:
-
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -696,7 +484,7 @@ DataManager.isDatabaseLoaded = function() {
     this.processCEMNotetags1($dataCommonEvents);
     Yanfly._loaded_YEP_CommonEventMenu = true;
   }
-
+  
   return true;
 };
 
@@ -727,7 +515,7 @@ DataManager.processCEMNotetags1 = function(group) {
       show: 'visible = true'
     };
     var evalMode = 'none';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<MENU NAME:[ ](.*)>/i)) {
@@ -794,14 +582,14 @@ Game_System.prototype.initCommonEventMenuSettings = function() {
       helpW: Yanfly.Param.CEMHelpWidth,
       helpH: Yanfly.Param.CEMHelpHeight,
       helpO: Yanfly.Param.CEMHelpOpacity,
-    
+
       picS: Yanfly.Param.CEMShowPic,
       picX: Yanfly.Param.CEMPicX,
       picY: Yanfly.Param.CEMPicY,
       picW: Yanfly.Param.CEMPicWidth,
       picH: Yanfly.Param.CEMPicHeight,
       picO: Yanfly.Param.CEMPicOpacity,
-    
+
       subS: Yanfly.Param.CEMShowSub,
       subX: Yanfly.Param.CEMSubX,
       subY: Yanfly.Param.CEMSubY,
@@ -1015,14 +803,14 @@ Game_Interpreter.prototype.setCommonEventMenuSettings = function(name) {
         helpW: Yanfly.Param.CEMHelpWidth,
         helpH: Yanfly.Param.CEMHelpHeight,
         helpO: Yanfly.Param.CEMHelpOpacity,
-    
+
         picS: Yanfly.Param.CEMShowPic,
         picX: Yanfly.Param.CEMPicX,
         picY: Yanfly.Param.CEMPicY,
         picW: Yanfly.Param.CEMPicWidth,
         picH: Yanfly.Param.CEMPicHeight,
         picO: Yanfly.Param.CEMPicOpacity,
-    
+
         subS: Yanfly.Param.CEMShowSub,
         subX: Yanfly.Param.CEMSubX,
         subY: Yanfly.Param.CEMSubY,
@@ -1038,21 +826,21 @@ Game_Interpreter.prototype.setCommonEventMenuSettings = function(name) {
         mainH: 'Graphics.boxHeight - this.fittingHeight(2)',
         mainC: 1,
         mainO: 255,
-    
+
         helpS: true,
         helpX: 0,
         helpY: 0,
         helpW: 'Graphics.boxWidth',
         helpH: 'this.fittingHeight(2)',
         helpO: 255,
-    
+
         picS: false,
         picX: 0,
         picY: 0,
         picW: 1,
         picH: 1,
         picO: 255,
-    
+
         subS: false,
         subX: 0,
         subY: 0,

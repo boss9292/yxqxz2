@@ -2,36 +2,36 @@
 // MOG_MenuBackground.js
 //=============================================================================
 /*:
- * @plugindesc (v1.2) 定义将禁用效果的场景，转而使用固定背景图片。
+ * @plugindesc (v1.2) O plugin permite mudar a imagem de fundo do menu.
  * @author Moghunter
  *
  * @param Disable Scenes
- * @desc 定义将禁用效果的场景。
-* Scene_Name1, Scene_Name2, Scene_Name3 ...
+ * @desc Definição das cenas que terão o efeito desativado.
+ * Scene_Name1 , Scene_Name2 , Scene_Name3 ...
  * @default Scene_Test1,Scene_Test2,Scene_Test3
  *
  * @param Default FileName
- * @desc 定义文件名。
+ * @desc Definição do nome de arquivo. 
  * @default Pic_1
  *
  * @param Unique Backgrounds
- * @desc 每个场景将有不同的图像。
+ * @desc Cada cena terá uma imagem diferente. 
  * @default false
  *
  * @param Sufix FileName
- * @desc 定义独特背景的后缀。 
+ * @desc Definição do sufixo nos background únicos. 
  * @default _back
  * 
  * @param Window Opacity
- * @desc 定义窗口的透明度。
+ * @desc Definição da transparência da janela. 
  * @default 30 
  *
  * @param Scroll X-Axis
- * @desc 定义水平滑动的速度。
+ * @desc Definição da velocidade de deslize na horizontal. 
  * @default 0
  *
  * @param Scroll Y-Axis
- * @desc 定义垂直滑动的速度。
+ * @desc Definição da velocidade de deslize na vertical. 
  * @default 0
  *
  * @help
@@ -40,13 +40,15 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 插件允许更改菜单的背景图像。
- * 可以为每个场景启用不同的图像或在特定场景中禁用背景图像。
+ * O plugin permite mudar a imagem de fundo do menu.
+ * É possivel ativar uma imagem diferente para cada cena ou desativar a imagem
+ * de fundo em cenas especificas.
  * =============================================================================
- * 背景图像应放在文件夹 /img/pictures/ 中。
+ * As imagens do background deverão ficar na pasta /img/pictures/
  * =============================================================================
- * 如果启用了独特背景选项，则每个背景图像应遵循此命名规则。
- * *
+ * No caso da opção Unique Backgrounds estiver ativada cada imagem de fundo 
+ * deverá seguir essa nomeação.
+ *
  * SCENE_NAME + _back.png
  *
  * Exemplo.
@@ -59,8 +61,8 @@
  * =============================================================================
  * PLUGIN COMMAND
  * =============================================================================
- * 要在游戏中更改背景图像，请使用下面的命令。
- * *
+ * Para mudar a imagem de fundo durante o jogo use o comando abaixo.
+ *
  * backgroundName : FILE_NAME
  * 
  * =============================================================================

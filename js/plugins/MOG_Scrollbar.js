@@ -3,27 +3,27 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v2.2) 在窗口中添加滚动条。
+ * @plugindesc (v2.2) Adiciona uma barra de rolamento nas janelas.
  * @author Moghunter
  *
  * @param Always Visible
- * @desc 保持进度条始终可见。
+ * @desc Deixar o medidor sempre visível.
  * @default true
  *  
  * @param X-Axis
- * @desc 设置滚动条的X轴位置。
+ * @desc Definição da posição X-Axis da barra.
  * @default 0
  *
  * @param Y-Axis
- * @desc 设置滚动条的Y轴位置。
+ * @desc Definição da posição Y-Axis da barra.
  * @default 0
  *
  * @param Button X-Axis
- * @desc 设置按钮的X轴位置。
+ * @desc Definição da posição X-Axis do botão.
  * @default 1
  *
  * @param Button Y-Axis
- * @desc 设置按钮的Y轴位置。
+ * @desc Definição da posição Y-Axis da botão.
  * @default 1
  *
  * @help  
@@ -32,12 +32,12 @@
  * By Moghunter 
  * https://mogplugins.wordpress.com
  * =============================================================================
- * 在窗口中添加滚动条。
+ * Adiciona uma barra de rolamento nas janelas.
  *
  * =============================================================================
  * UTILIZAÇÃO
  * =============================================================================
- * 将需要图片。 (/img/system/)
+ * Serão necessários as imagens. (/img/system/)
  *
  * ScrollBarA.png
  * ScrollBarB.png
@@ -67,7 +67,7 @@
 　　var Moghunter = Moghunter || {}; 
 
     Moghunter.parameters = PluginManager.parameters('MOG_Scrollbar');
-    Moghunter.scrollBarAlwaysVisible = String(Moghunter.parameters['Always Visible'] || 'true');
+	Moghunter.scrollBarAlwaysVisible = String(Moghunter.parameters['Always Visible'] || 'true');
     Moghunter.scrollBarX = Number(Moghunter.parameters['X-Axis'] || 0);
     Moghunter.scrollBarY = Number(Moghunter.parameters['Y-Axis'] || 0);	
     Moghunter.scrollBar_ButtonX = Number(Moghunter.parameters['Button X-Axis'] || 1);

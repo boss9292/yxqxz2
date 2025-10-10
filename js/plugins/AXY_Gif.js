@@ -5,49 +5,49 @@
 // License: BSD
 //=============================================================================
  /*:
- * @plugindesc v1.00 此插件可以显示来自网站或本地的gif、jpg和多种格式的图片。
+ * @plugindesc v1.00 This plugin show gif, jpg, and many formats img from website or local.
  * @author XueYu Plugins
  *
  * @param Anchor
- * @desc 图片的锚点位置：左上角/居中。
+ * @desc The Img Anchor point. topleft/center
  * @default center
  *
  * @param X
- * @desc 图片的x轴位置，这是一个可评估的参数，因此你可以使用变量。
+ * @desc The x position of img. this is a eval param, so you can use Variables.
  * @default Graphics.width/2
  *
  * @param Y
- * @desc 图片的y轴位置，这是一个可评估的参数，因此你可以使用变量。
+ * @desc The y position of img. this is a eval param, so you can use Variables.
  * @default Graphics.height/2-90
  *
  * @param Width
- * @desc 图片宽度，单位可以是百分比或像素。
+ * @desc The img width with % percent or px.
  * @default 100%
  *
  * @param Height
- * @desc 图片高度，单位可以是百分比或像素。
+ * @desc The img height with % percent or px.
  * @default 100%
  *
  * @param opacity
- * @desc CSS不透明度，范围为0到1。
+ * @desc The css opacity. 0-1
  * @default 1
  *
  * @param zIndex
- * @desc CSS的zIndex。
+ * @desc The css zIndex.
  * @default 10000
  *
  * @param delay
- * @desc 图片的生命周期，设置为0则禁用，单位是微秒。
+ * @desc The Img life time. set to 0 to disable. unit is microseconds.
  * @default 0
  *
  * @param path
- * @desc 你保存的gif文件。
+ * @desc The gif file you save.
  * @default img/gif/
  *
  * @help
- * 介绍
-* 这个插件支持在RMMV中显示来自网站或本地的gif、jpg及多种格式的图片。
-* 使用简单且功能强大。
+ * Introduction
+ * This plugin support rmmv show gif, jpg, and many formats img from website or local.
+ * Easy to use and powerful.
  * 
  * Example:
  * show:
@@ -119,7 +119,7 @@ AXY_Gif = {
 		width+';height:'+
 		height+';opacity:'+
 		opacity+';" /></div>';
-	
+
 		AXYGifEntity = $('body').append(AXYGifTemplate);
 		
 		if(align == 'center'){
@@ -149,7 +149,7 @@ AXY_Gif = {
 					var heightint = $("#AXYGif"+id+" img")[0].naturalHeight*parseFloat(height)/100;
 					var heightpx = heightint+'px';
 				}
-	
+
 				var imgx = widthint/2;
 				var imgy = heightint/2;
 				var divx = x-imgx;//*parseFloat(width)/100;
@@ -178,12 +178,12 @@ AXY_Gif = {
 				$('#AXYGif'+id).remove();
 			}, delay);
 		}
-	
+
 		//console.log(css);
 		//console.log($gameParty);
 		//console.log($gameSystem);
 		//console.log(TextManager.currencyUnit);
-	
+
 		//$('#AXYGif'+id+' img').stop().show().animate({"width": "100%","height": "100%"}, "normal");
 	},
 	remove: function () {

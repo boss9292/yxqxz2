@@ -12,14 +12,15 @@ Yanfly.LS.version = 1.04;
 
 //=============================================================================
  /*:
- * @plugindesc v1.04 启用被动吸血特性，而不是作为主动技能，而是作为被动特性。
+ * @plugindesc v1.04 Enables passive life steal traits without them being
+ * active abilities but instead as passive traits.
  * @author Yanfly Engine Plugins
  *
  * @param Enable HP Overheal
  * @type boolean
  * @on Enable
  * @off Disable
- * @desc 允许吸血效果消耗比造成的伤害更多的生命值？
+ * @desc Allow Life Steal to drain more HP than damage?
  * NO - false     YES - true
  * @default false
  *
@@ -27,7 +28,7 @@ Yanfly.LS.version = 1.04;
  * @type boolean
  * @on Enable
  * @off Disable
- * @desc 允许吸血效果消耗比造成的伤害更多的魔法值（MP）？
+ * @desc Allow Life Steal to drain more MP than damage?
  * NO - false     YES - true
  * @default false
  *
@@ -35,16 +36,16 @@ Yanfly.LS.version = 1.04;
  * @type boolean
  * @on Enable
  * @off Disable
- * @desc 允许生命吸血值变为负数，并对攻击者造成伤害？
- *  NO - false     YES - true
+ * @desc Allow HP Life Steal values to go negative and damage
+ * the attacker? NO - false     YES - true
  * @default false
  *
  * @param Negative MP LifeSteal
  * @type boolean
  * @on Enable
  * @off Disable
- * @desc 允许魔法吸血值变为负数，并对攻击者造成伤害？
- *  NO - false     YES - true
+ * @desc Allow MP Life Steal values to go negative and damage
+ * the attacker? NO - false     YES - true
  * @default false
  *
  * @help
@@ -52,33 +53,44 @@ Yanfly.LS.version = 1.04;
  * Introduction
  * ============================================================================
  *
- * 生命吸血是RPG Maker MV中的一个机制，它只以特定技能或物品的形式存在。没有办法通过物理攻击、魔法攻击或某些命中攻击被动地获得生命吸血。这个插件将允许你为物理、魔法和某些命中攻击设置被动的生命吸血特性，适用于HP和MP值。
-  *
+ * Life Steal is a mechanic in RPG Maker MV that only exists in the form of
+ * specific skills or items. There is no way to passively gain Life Steal from
+ * physical, magical, or certain hit attacks. This plugin will allow you to set
+ * passive Life Steal traits for physical, magical, and certain hit attacks for
+ * both HP and MP values.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 你可以使用以下注释标签来修改生命吸血在各种数据库条目中的工作方式。
-  *
+ * You can use the following notetags to alter how Life Stealing works for the
+ * various database entries.
+ *
  * ---
  *
  * Skill and Item Notetags:
  *
  *   <HP Life Steal: x%>
  *   <MP Life Steal: x%>
- * 这将导致该攻击根据造成的伤害量，吸回x%的HP或MP。
-   *
+ *   This causes this attack to life steal x% of HP or MP back relative to the
+ *   amount of damage dealt.
+ *
  *   <HP Life Steal: x>
  *   <MP Life Steal: x>
- * 这将导致该攻击无论造成多少伤害，都能准确地吸回x数量的HP或MP。
-   *
+ *   This causes this attack to life steal exactly x amount of HP or MP back
+ *   regardless of damage dealt.
+ *
  *   <Cancel Life Steal>
- * 使得这个技能或物品取消此动作被动激活的任何生命吸血效果。然而，HP Drain（生命吸取）和MP Drain（魔法吸取）仍然会发生。
-   *
+ *   Makes this skill or item cancel any Life Steal effects from passively
+ *   activating for this action. However, HP Drain and MP Drain will still
+ *   still occur.
+ *
  *   <Cancel HP Life Steal>
  *   <Cancel MP Life Steal>
- * 专门取消此动作被动激活的HP生命吸血或MP生命吸血效果。然而，HP吸取和MP吸取仍然会发生。
-   *
+ *   Specifically cancels out HP Life Steal or MP Life Steal effects from
+ *   passively activating for this action. However, HP Drain and MP Drain will
+ *   still occur.
+ *
  * ---
  *
  * Actor, Class, Enemy, Weapon, Armor, State Notetags:
@@ -98,8 +110,10 @@ Yanfly.LS.version = 1.04;
  *   <MP Life Steal Physical: -x%>
  *   <MP Life Steal Magical: -x%>
  *   <MP Life Steal Certain: -x%>
- * 这将导致相关战斗者根据所造成的物理、魔法或某些攻击类型的伤害，按乘法方式增加其被动生命吸血效果+x%或-x%。该效果是乘法叠加的。
-   *
+ *   This causes the related battler to multiplicatively increase its passive
+ *   Life Steal by +x% or -x% of the damage dealt towards Physical, Magical, or
+ *   Certain Hit type of attacks. This effect stacks multiplicatively.
+ *
  *   <HP Life Steal Physical: +x>
  *   <HP Life Steal Magical: +x>
  *   <HP Life Steal Certain: +x>
@@ -115,21 +129,23 @@ Yanfly.LS.version = 1.04;
  *   <MP Life Steal Physical: -x>
  *   <MP Life Steal Magical: -x>
  *   <MP Life Steal Certain: -x>
- * 这将导致相关战斗者根据所造成的物理、魔法或某些攻击类型的伤害，按加法方式增加或减少其被动生命吸血效果，增加量为固定的+x或-x。该效果是加法叠加的。
-   *
+ *   This causes the related battler to additively increase its passive Life
+ *   Steal by a flat +x or -x of the damage dealt towards Physical, Magical, or
+ *   Certain Hit type of attacks. This effect stacks additively.
+ *
  *   <Guard Life Steal>
- *   相关战斗者无法被生命吸血，无论是HP还是MP。
+ *   The related battler cannot be life stolen from for both HP and MP.
  *
  *   <Guard HP Life Steal>
  *   <Guard MP Life Steal>
- *   相关战斗者无法被生命吸血，无论是HP还是MP。
+ *   The related battler cannot be life stolen from for either HP or MP.
  *
  *   <Cancel Life Steal>
- *   相关战斗者无法被动地进行生命吸血，无论是HP还是MP。
+ *   The related battler cannot passively life steal both HP and MP.
  *
  *   <Cancel HP Life Steal>
  *   <Cancel MP Life Steal>
- *   相关战斗者无法专门通过被动技能吸取HP或MP。
+ *   The related battler cannot passively life steal HP or MP specifically.
  *
  * ---
  *
@@ -137,8 +153,9 @@ Yanfly.LS.version = 1.04;
  * Lunatic Mode - Custom Life Steal
  * ============================================================================
  *
- * 对于精通JavaScript的人，你可以利用这些标签使得你的各种数据库对象具有动态的生命偷取值。
-  *
+ * For those with JavaScript proficiency, you can utilize these notetags to
+ * have your various database objects have dynamic Life Steal values.
+ *
  * --- Skill and Item Notetags ---
  *
  *   <Custom HP Life Steal Rate>
@@ -148,8 +165,10 @@ Yanfly.LS.version = 1.04;
  *   <Custom MP Life Steal Rate>
  *    rate = user.hpRate();
  *   </Custom MP Life Steal Rate>
- * `rate` 变量表示技能/物品根据对目标造成的伤害，将从目标身上偷取的HP/MP数量。这个值是一个百分比。
-   *
+ *   The 'rate' variable is the amount of HP/MP that the skill/item will life
+ *   steal from the target based on the damage dealt to the target. This is a
+ *   percentile value.
+ *
  *   --- --- ---
  *
  *   <Custom HP Life Steal Flat>
@@ -159,8 +178,10 @@ Yanfly.LS.version = 1.04;
  *   <Custom MP Life Steal Flat>
  *    flat = user.mhp;
  *   </Custom MP Life Steal Flat>
- * `flat` 变量表示技能/物品根据对目标造成的伤害，将从目标身上偷取的HP/MP数量。这个值是一个固定值。
-   *
+ *   The 'flat' variable is the amount of HP/MP that the skill/item will life
+ *   steal from the target based on the damage dealt to the target. This is a
+ *   flat value.
+ *
  * --- Actor, Class, Enemy, Weapon, Armor, State Notetags ---
  *
  *   <Custom HP Life Steal Physical Rate>
@@ -186,8 +207,10 @@ Yanfly.LS.version = 1.04;
  *   <Custom MP Life Steal Certain Rate>
  *    rate = user.hpRate();
  *   </Custom MP Life Steal Certain Rate>
- * `rate` 变量是与目标造成的伤害相关的、用户将从目标身上生命偷取的附加乘法速率。这个值是一个百分比，并且是乘法叠加的。
-   *
+ *   The 'rate' variable is the bonus amount of multiplicative rate the related
+ *   user will life steal HP/MP from its target relative to the damage dealt.
+ *   This is a percentile value and stacks multiplicatively.
+ *
  *   --- --- ---
  *
  *   <Custom HP Life Steal Physical Flat>
@@ -213,14 +236,10 @@ Yanfly.LS.version = 1.04;
  *   <Custom MP Life Steal Certain Flat>
  *    flat = user.mhp;
  *   </Custom MP Life Steal Certain Flat>
- *   `flat` 变量表示一个固定的生命偷取加成，这意味着它与伤害量无关，而是一个固定的数值。
-* `flat` 是一个加法加成值，表示用户从目标身上偷取的生命值（HP）或魔法值（MP）会有一个额外的固定数值加成。
-
-* 这个加成是加法叠加的，也就是说，如果有多个加成，它们会相加，而不是乘积。
-
-  - 例如，如果 `flat` 是 10，技能造成了 100 点伤害，基础的生命偷取是 10 点HP/MP。如果还有另一个 `flat` 加成 5，最终偷取的量将是 10 + 5 = 15 点HP/MP。
-
- *    *
+ *   The 'flat' variable is the bonus amount of flat bonus the related user
+ *   will life steal HP/MP from its target relative to the damage dealt. This
+ *   is a flat bonus value and stacks additively.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -241,7 +260,7 @@ Yanfly.LS.version = 1.04;
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -291,25 +310,25 @@ DataManager.processLSNotetags1 = function(group) {
       hpPhysicalFlat: 0,
       hpMagicalFlat: 0,
       hpCertainFlat: 0,
-    
+
       mpPhysicalRate: 0,
       mpMagicalRate: 0,
       mpCertainRate: 0,
       mpPhysicalFlat: 0,
       mpMagicalFlat: 0,
       mpCertainFlat: 0,
-    
+
       allGuard: false,
       hpGuard: false,
       mpGuard: false,
-    
+
       allNull: false,
       hpNull: false,
       mpNull: false
     }
     var evalMode = 'none';
     var evalKey = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(noteA1)) {
@@ -398,7 +417,7 @@ DataManager.processLSNotetags2 = function(group) {
     }
     var evalMode = 'none';
     var evalKey = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(.*)[ ]LIFE STEAL:[ ](\d+)([%％])>/i)) {

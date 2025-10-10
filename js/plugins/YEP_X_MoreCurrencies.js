@@ -11,19 +11,19 @@ Yanfly.MC = Yanfly.MC || {};
 
 //=============================================================================
  /*:
- * @plugindesc v1.04 (Requires YEP_ShopMenuCore.js) 
- * 这个插件为您的商店增加了多种货币的功能。
+ * @plugindesc v1.04 (Requires YEP_ShopMenuCore.js) This plugin adds
+ * functionality for your shops to have multiple currencies.
  * @author Yanfly Engine Plugins
  *
  * @param ---General---
  * @default
  *
  * @param Currency Padding
- * @desc 用于多种货币的填充，以像素为单位。
+ * @desc The padding used for multiple currencies in pixels.
  * @default 10
  *
  * @param Font Size
- * @desc 商店中使用的货币字体大小。
+ * @desc The font size used for currency in shops.
  * Default: 28
  * @default 20
  *
@@ -31,27 +31,27 @@ Yanfly.MC = Yanfly.MC || {};
  * @default
  *
  * @param Copy Name
- * @desc 为代理商品复制原始商品名称？
+ * @desc Copy name of original item for proxy items?
  * NO - false     YES - true
  * @default true
  *
  * @param Copy Icon
- * @desc 为代理商品复制原始商品图标？
+ * @desc Copy icon of original item for proxy items?
  * NO - false     YES - true
  * @default true
  *
  * @param Copy Help
- * @desc 为代理商品复制原始商品的帮助描述？
+ * @desc Copy help descriptions of original item for proxy items?
  * NO - false     YES - true
  * @default true
  *
  * @param Copy Traits
- * @desc 为代理商品复制原始商品的特性？
+ * @desc Copy traits of original item for proxy items?
  * NO - false     YES - true
  * @default true
  *
  * @param Copy Parameters
- * @desc 为代理商品复制原始商品的统计参数？
+ * @desc Copy stat parameters of original item for proxy items?
  * NO - false     YES - true
  * @default true
  *
@@ -59,13 +59,13 @@ Yanfly.MC = Yanfly.MC || {};
  * @default
  *
  * @param Gold as Item
- * @desc 你是否希望将金币作为掉落物品绘制？
+ * @desc Do you wish to draw gold as an item drop?
  * NO - false     YES - true
  * @default true
  *
  * @param Gold Icon
- * @desc 用于金币的图标。如果你使用的是核心引擎，  
-    这将自动更改为引擎中使用的图标。
+ * @desc The icon used for gold. If you are using the Core Engine,
+ * this will automatically change to the icon used there.
  * @default 314
  *
  * @help
@@ -73,84 +73,150 @@ Yanfly.MC = Yanfly.MC || {};
  * Introduction
  * ============================================================================
  *
- * 此插件需要 YEP_ShopMenuCore。  
-    确保此插件位于插件列表中的 YEP_ShopMenuCore 之下。
- * *
- * 作为商店菜单核心插件的扩展，此插件使您能够让物品的价格使用多个货币，或者使用变量和/或其他物品本身来表示不同的货币。
-    *
+ * This plugin requires YEP_ShopMenuCore.
+ * Make sure this plugin is located under YEP_ShopMenuCore in the plugin list.
+ *
+ * As an extension of the Shop Menu Core, this plugin enables you to have items
+ * cost multiple currencies or different currencies using variables and/or
+ * other items themselves.
+ *
  * ============================================================================
  * Instructions - Variables as Currency
  * ============================================================================
  *
- * 如果您计划使用变量作为货币（而且您应该这样做！），您可以以一种方式设置它们，使其显示图标。将您的货币变量命名为：
+ * If you're planning to use variables as currency (and you should!), you can
+ * set them up in a way to have them show an icon. Name your currency variable
+ * as such:
+ * 
  * \i[x]Variable Name
  *
- * 当在商店中显示时，它将显示图标和名称。然而，如果您只希望显示图标和/或排除某些文本，可以将文本放在 &gt; 括号内，如下所示：
-    *
+ * When displayed in shops, it will show the icon and the name. However, if you
+ * want it to display only the icon and/or exclude some text, place the text
+ * inside a << and >> bracket like such:
+ *
  * \i[x]<<Variable Name>>
  *
- * 这样，只有图标会显示，而&gt;中的所有内容将被隐藏。
-    *
+ * That way, only the icon will be shown while all the next inside the << >>
+ * will be hidden.
+ *
  * ============================================================================
  * Instructions - Proxies
  * ============================================================================
  *
- * 也许在你的游戏中，你希望玩家通过不同的货币方式购买同一个物品。然而，输入所有选项的费用会使物品的成本涉及到每个方面。你可以做的是创建这些物品的代理。例如，在数据库中，我们将拥有以下内容：:
-  *
+ * Perhaps in your game, you would like for the player to have multiple ways of
+ * purchasing an item through one currency or another. However, inputting the
+ * costs for all of the options makes the item cost every single aspect. But,
+ * what you can do is make proxies of these items. For example, in the database
+ * will will have the following:
+ *
  * Potion           - 50 Gold
  * Potion (Proxy A) - 5 Gems
  * Potion (Proxy B) - 3 Jewels
  *
- * 将这三种物品正常放入商店会导致三种不同类型的药水，无法归类到同一类别。然而，通过使用这个代理标签，你可以使它们都归属于同一个“药水”物品：
-  *
+ * Placing all three items in your shop normally would result in three types of
+ * potions that do not stack into the same category. However, by using this
+ * proxy notetag, you can make them all attribute to the same Potion item:
+ *
  *   <Proxy Buy: x>
  *   <Proxy Buy: name>
- * 如果你将这个物品作为另一个物品的代理（这样你可以为该物品设置不同的成本），这个物品将代表同类型的物品 x、武器 x 或护甲 x。如果你使用了命名标签，并且数据库中有多个具有相同名称的条目，那么优先权将会给具有最高 ID 的物品、武器或护甲。
-   *
- * 如果代理 A 和 B 链接回主药水，那么每当玩家在商店购买这些代理时，它们将链接回主药水，从而使得玩家可以使用不同的货币购买相同的物品。
-  *
+ *   If you're using this item as a proxy for another item (so you can set a
+ *   different cost for the item), this item will end up representing item x,
+ *   weapon x, or armor x of the same type. If you're using a named notetag and
+ *   you have multiple entries in your database with the same name, priority
+ *   will be given to the item, weapon, or armor with the highest ID.
+ *
+ * If Proxy A and B link back to the main Potion, then whenever the player buys
+ * the Proxies in the shop, they will link back to the main Potion, making it
+ * possible to buy the same item using different currencies.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 你可以使用以下注释标签来调整物品、武器和盔甲的多种货币属性。
-  *
+ * You can use the following notetags to adjust various properties for more
+ * currencies for your items, weapons, and armors.
+ *
  * Item, Weapon, and Armor Notetags:
  * 
  *   <Variable x Buy Price: y>
- * 这将把此物品、武器或盔甲的货币设置为变量x，并设定购买价格为y。你可以插入多个此注释标签，为该物品、武器或盔甲设置多个变量成本。
-   *
+ *   This sets the currency of this item, weapon, or armor to variable x with
+ *   a buy price of y. You can insert multiples of this notetag to have more
+ *   than one variable cost for that item, weapon, or armor.
+ *
  *   <Variable x Sell Price: y>
- * 这使得在出售此物品、武器或盔甲时，玩家将获得变量x的y数量。你可以插入多个此注释标签，为该物品、武器或盔甲设置多个变量收益。
-   *
+ *   This makes it that when selling this item, weapon, or armor, the player
+ *   will gain variable x in y amount. You can insert multiples of this
+ *   notetag to have more than one variable cost for that item, weapon, or
+ *   armor.
+ *
  *   <Item x Buy Price: y>
  *   <Item name Buy Price: y>
- * 这将设置该物品、武器或盔甲的货币为物品x（或指定物品），其购买价格为y。你可以插入多个此注释标签，为该物品、武器或盔甲设置多个物品费用。如果你使用的是Item Core，这将不适用于独立物品。如果你使用的是带名称的注释标签，并且数据库中有多个同名物品，则优先选择ID最高的物品。
-   *
+ *   This sets the currency of this item, weapon, or armor to cost item x (or
+ *   the named item) with a buy price of y. You can insert multiples of this
+ *   notetag to have more than one item cost for that item, weapon, or armor.
+ *   If you're using Item Core, this will not work on independent items. If you
+ *   are using the named version of the notetag and have multiple items in your
+ *   database of the same name, priority will be given to the item with the
+ *   highest ID.
+ *
  *   <Item x Sell Price: y>
  *   <Item name Sell Price: y>
- * 当出售该物品、武器或盔甲时，玩家将获得物品x（或指定物品），数量为y。你可以插入多个此注释标签，为该物品、武器或盔甲设置多个物品奖励。如果你使用的是Item Core，这将不适用于独立物品。如果你使用的是带名称的注释标签，并且数据库中有多个同名物品，则优先选择ID最高的物品。
-   *
+ *   When selling this item, weapon, or armor, the player will get item x (or
+ *   the named item) with a quantity of y. You can insert multiples of this
+ *   notetag to have more than one item cost for that item, weapon, or armor.
+ *   If you're using Item Core, this will not work on independent items. If you
+ *   are using the named version of the notetag and have multiple items in your
+ *   database of the same name, priority will be given to the item with the
+ *   highest ID.
+ *
  *   <Weapon x Buy Price: y>
  *   <Weapon name Buy Price: y>
- * 这将该物品、武器或盔甲的货币设置为需要武器x（或指定武器），购买价格为y。你可以插入多个此注释标签，为该物品、武器或盔甲设置多个武器费用。如果你使用的是Item Core，这将不适用于独立物品。如果你使用的是带名称的注释标签，并且数据库中有多个同名物品，则优先选择ID最高的物品。
-   *
+ *   This sets the currency of this item, weapon, or armor to cost weapon x (or
+ *   the named weapon) with a buy price of y. You can insert multiples of this
+ *   notetag to have more than one weapon cost for that item, weapon, or armor.
+ *   If you're using Item Core, this will not work on independent items. If you
+ *   are using the named version of the notetag and have multiple items in your
+ *   database of the same name, priority will be given to the item with the
+ *   highest ID.
+ *
  *   <Weapon x Sell Price: y>
  *   <Weapon name Sell Price: y>
- * 当出售此物品、武器或盔甲时，玩家将获得武器x（或指定武器），数量为y。你可以插入多个此注释标签，为该物品、武器或盔甲设置多个武器费用。如果你使用的是Item Core，这将不适用于独立物品。如果你使用的是带名称的注释标签，并且数据库中有多个同名物品，则优先选择ID最高的物品。
-   *
+ *   When selling this item, weapon, or armor, the player will get weapon x (or
+ *   the named weapon) with a quantity of y. You can insert multiples of this
+ *   notetag to have more than one weapon cost for that item, weapon, or armor.
+ *   If you're using Item Core, this will not work on independent items. If you
+ *   are using the named version of the notetag and have multiple items in your
+ *   database of the same name, priority will be given to the item with the
+ *   highest ID.
+ *
  *   <Armor x Buy Price: y>
  *   <Armor name Buy Price: y>
- * 这将设置该物品、武器或盔甲的货币成本为盔甲x（或指定盔甲），购买价格为y。你可以插入多个此注释标签，为该物品、武器或盔甲设置多个盔甲费用。如果你使用的是Item Core，这将不适用于独立物品。如果你使用的是带名称的注释标签，并且数据库中有多个同名物品，则优先选择ID最高的物品。
-   *
+ *   This sets the currency of this item, weapon, or armor to cost armor x (or
+ *   the named armor) with a buy price of y. You can insert multiples of this
+ *   notetag to have more than one armor cost for that item, weapon, or armor.
+ *   If you're using Item Core, this will not work on independent items. If you
+ *   are using the named version of the notetag and have multiple items in your
+ *   database of the same name, priority will be given to the item with the
+ *   highest ID.
+ *
  *   <Armor x Sell Price: y>
  *   <Armor name Sell Price: y>
- * 当出售此物品、武器或盔甲时，玩家将获得盔甲x（或指定盔甲），数量为y。你可以插入多个此注释标签，为该物品、武器或盔甲设置多个盔甲奖励。如果你使用的是Item Core，这将不适用于独立物品。如果你使用的是带名称的注释标签，并且数据库中有多个同名物品，则优先选择ID最高的物品。
-   *
+ *   When selling this item, weapon, or armor, the player will get armor x (or
+ *   the named armor) with a quantity of y. You can insert multiples of this
+ *   notetag to have more than one armor cost for that item, weapon, or armor.
+ *   If you're using Item Core, this will not work on independent items. If you
+ *   are using the named version of the notetag and have multiple items in your
+ *   database of the same name, priority will be given to the item with the
+ *   highest ID.
+ *
  *   <Proxy Buy: x>
  *   <Proxy Buy: name>
- * 如果你将此物品作为另一个物品的代理（以便为该物品设置不同的费用），此物品最终将代表同类型的物品x、武器x或盔甲x。如果你使用的是带名称的注释标签，并且数据库中有多个同名条目，则优先选择ID最高的物品、武器或盔甲。
-   *
+ *   If you're using this item as a proxy for another item (so you can set a
+ *   different cost for the item), this item will end up representing item x,
+ *   weapon x, or armor x of the same type. If you're using a named notetag and
+ *   you have multiple entries in your database with the same name, priority
+ *   will be given to the item, weapon, or armor with the highest ID.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -174,7 +240,7 @@ Yanfly.MC = Yanfly.MC || {};
  * Version 1.00:
  * - Finished Plugin!
  */
-  //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_ShopMenuCore) {
 
@@ -269,7 +335,7 @@ DataManager.processMCNotetags1 = function(group, itemType) {
     obj.armorBuyPrices = [];
     obj.armorSellPrice = {};
     obj.armorSellPrices = [];
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<PROXY BUY:[ ](\d+)>/i)) {

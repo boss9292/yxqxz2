@@ -1,7 +1,4 @@
 /*:
-
- * @plugindesc 滑竿的设置(钓鱼？)
- * @author 作者名
  * 
  * @param 资源-滑竿
  * @desc 滑竿的图片资源。不设置则使用默认绘制滑竿。
@@ -50,14 +47,12 @@
  * @desc 默认绘制滑竿钮的颜色，如果设置了资源，这该选项没有效果。
  * @default #0099CC
  *
- * @help
- * 滑竿的设置(钓鱼？）
- *  */
+ */
 
 (function () {
 
     var N = 'AddBarsToOptionsScene';
-    var param = PluginManager.parameters(N);
+  	var param = PluginManager.parameters(N);
     var $bar_position_ABOS = Number(param['平移-滑竿 X'] || 150);
     var $bar_length_ABOS = Number(param['滑竿长度'] || 150);
     var $bar_color_ABOS = String(param['滑竿颜色'] ||'#000');
@@ -127,7 +122,7 @@ Window_Options.prototype.initialize_BarSprite = function(){
         this.sprite_bar.bitmap = new Bitmap(Graphics.width, Graphics.height);
         //addChild
         this.addChild(this.sprite_bar);
-    
+
         if($img_button_ABOS !== '' || $img_button_ABOS !== undefined)
         {
             //ボタン画像
@@ -140,7 +135,7 @@ Window_Options.prototype.initialize_BarSprite = function(){
                 this.addChild(this.sprite_img_button[i]);
             }
         }
-    
+
         //バグ回避用
         this.button_position = [0,0,0,0,0,0,0,0,0,0,0,0,0,0];
     }
@@ -158,12 +153,12 @@ Window_Options.prototype.addBar = function(index){
         this.button_position[index] = $bar_position_ABOS + _temp_button_position;
         //タッチされたかどうか判定
         var _on_touch_button = this.isTouchButton(rect.x + this.button_position[index],rect.y + 37);
-    
+
         if(_on_touch_button)
         {
             this.changeButtonPosition(rect.x + this.button_position[index],rect.y + 37,index);
         }
-    
+
         //this.drawText('あははははうんこだー！', rect.x, rect.y, 50 , 'left');
         this.drawBar(rect.x + $bar_position_ABOS, rect.y + 40, rect.x + $bar_position_ABOS + $bar_length_ABOS,rect.y + 37, $bar_color_ABOS, 6,index);
         this.drawButton(rect.x + this.button_position[index], rect.y + 37, 10, $button_color_ABOS,index);
@@ -229,7 +224,7 @@ Window_Options.prototype.isTouchButton = function(position_x,position_y){
 
     position_x -= 15;//座標取得位置の調整
     position_y -= 15;//座標取得位置の調整
-    
+
     if(this._touching == true)
     {
         //x～x＋30とy～y＋30を取得する

@@ -12,7 +12,8 @@ Yanfly.ASP2.version = 1.12;
 
 //=============================================================================
  /*:
- * @plugindesc v1.12 (Requires YEP_BattleEngineCore.js) 视觉功能已添加到战斗引擎核心的动作序列中。
+ * @plugindesc v1.12 (Requires YEP_BattleEngineCore.js) Visual functions
+ * are added to the Battle Engine Core's action sequences.
  * @author Yanfly Engine Plugins
  *
  * @help
@@ -20,36 +21,57 @@ Yanfly.ASP2.version = 1.12;
  * Introduction
  * ============================================================================
  *
- * Action Sequence Pack 2 插件是 Yanfly Engine 插件的战斗引擎核心插件的扩展插件。这个扩展插件在没有主插件的情况下无法正常工作。
- * *
- * 这个扩展插件包含了用于自定义动作序列的更基础的功能，侧重于视觉效果层面的操作。这个插件的重点是让战斗者执行视觉上的动作。
- * *
+ * The Action Sequence Pack 2 plugin is an extension plugin for Yanfly Engine
+ * Plugins' Battle Engine Core. This extension plugin will not work without the
+ * main plugin.
+ *
+ * This extension plugin contains the more basic functions used for customized
+ * action sequences on a visual scale. This plugin focuses on making battlers
+ * perform visual actions.
+ *
  * ============================================================================
  * Action Sequences - ala Melody
  * ============================================================================
  *
- * 战斗引擎核心包含了 Yanfly Engine Melody 的战斗引擎系统，其中每个技能和物品效果的各个方面都可以在一定程度上进行控制。这些被称为动作序列，在动作序列中的每个指令会导致游戏执行一个独特的单独动作。
- * *
+ * Battle Engine Core includes Yanfly Engine Melody's Battle Engine system,
+ * where each individual aspect of the skill and item effects can be controlled
+ * to a degree. These are called Action Sequences, where each command in the
+ * action sequence causes the game to perform a distinct individual action.
+ *
  * Each skill and item consists of five different action sequences. They are as
  * follows:
  *
  * 1. Setup Actions
- *   在执行大部分动作及其各自效果之前，动作序列会先准备好当前的战斗者。通常，您在这里看到的操作包括战斗者稍微向前移动、拔出武器等。这个步骤会在战斗者消耗技能或物品的费用之前进行。
- *   *
+ *   They prepare the active battler before carrying out the bulk of the action
+ * and its individual effects. Usually what you see here are things such as the
+ * active battler moving forward a bit, unsheathing their weapon, etc. This step
+ * will occur before the active battler expends their skill or item costs.
+ *
  * 2. Whole Actions
- *   这些动作将同时影响所有目标。虽然这个部分不是必须使用的，但大多数动作会用它来对所有敌人显示动画。这个步骤发生在技能和物品费用消耗之后。
- *   *
+ *   These actions will affect all of the targets simultaneously. Although this
+ * section does not need to be used, most actions will use this for displaying
+ * animations upon all enemies. This step occurs after skill and item costs.
+ *
  * 3. Target Actions
- *   这一部分将单独影响所有目标。主要用于物理攻击，这些攻击会造成更具个人化的伤害。在此处发生的动作不会影响其他目标，除非特别指示。
- *   *
+ *   This section will affect all of the targets individually. Used primarily
+ * for physical attacks that will deliver more personal forms of damage. Actions
+ * that occur here will not affect other targets unless specifically ordered to
+ * do so otherwise.
+ *
  * 4. Follow Actions
- * 这一部分用于在单独的目标行动之后进行清理工作。在这里，它会执行一些操作，比如移除不死标志、启动公共事件等。
- *   *
+ *   This section will dedicate towards cleanup work after the individual
+ * targeting actions. Here, it'll do things such as removing immortal flags,
+ * start up common events, and more.
+ *
  * 5. Finish Actions
- *   这一部分会让当前的战斗者结束行动序列。通常包括在技能和物品的最后时刻进行等待和暂停、回到原位等动作。
- *   *
- * 现在你已经了解了每个动作序列经过的五个步骤，接下来是你可以在技能和物品中插入的标签。请注意每个标签的名称。
- * *
+ *   This section will have the active battler close up the action sequence.
+ * Usually stuff like running waits and holds at the last minute for skills and
+ * items, moving back to place, and others.
+ *
+ * Now that you know each of the five steps each action sequence goes through,
+ * here's the tags you can insert inside of skills and items. Pay attention to
+ * each tag name.
+ *
  * 1. <setup action>                                5. <finish action>
  *     action list                                      action list
  *     action list                                      action list
@@ -81,56 +103,64 @@ Yanfly.ASP2.version = 1.12;
  * Target Typing
  * ============================================================================
  *
- * 你可能会注意到下面的一些动作中会提到“参考目标类型”，这就是本节内容。下面是对你可能选择的各种目标的简要介绍。
- * *
- *   **user**：选择当前的战斗者。
-* **target, targets**：选择当前的目标。
-* **actors, existing actors**：选择所有活着的演员。
-* **all actors**：选择所有演员，包括死亡的演员。
-* **dead actors**：选择仅死亡的演员。
-* **actors not user**：选择所有活着的演员，除了用户自己。
-* **actor x**：选择槽位为 x 的演员。
-* **character x**：选择具有演员 ID x 的特定角色。
-* **enemies, existing enemies**：选择所有活着的敌人。
-* **all enemies**：选择所有敌人，包括死亡的敌人。
-* **dead enemies**：选择仅死亡的敌人。
-* **enemies not user**：选择所有敌人，除了用户自己。
-* **enemy x**：选择槽位为 x 的敌人。
-* **friends**：选择战斗者的活着的盟友。
-* **all friends**：选择所有战斗者的盟友，包括死亡的盟友。
-* **dead friends**：选择战斗者的死亡盟友。
-* **friends not user**：选择战斗者的盟友，除了战斗者自己。
-* **friend x**：选择战斗者槽位为 x 的盟友。
-* **opponents**：选择战斗者的活着的对手。
-* **all opponents**：选择战斗者的所有对手。
-* **dead opponents**：选择战斗者的死亡对手。
-* **opponent x**：选择战斗者槽位为 x 的对手。
-* **all alive**：选择所有活着的演员和敌人。
-* **all members**：选择所有活着和死亡的演员和敌人。
-* **all dead**：选择所有死亡的演员和敌人。
-* **all not user**：选择所有活着的战斗者，除了用户自己。
-* **focus**：选择当前战斗者及其目标。
-* **not focus**：选择除当前战斗者及其目标之外的所有对象。
-*  *
+ * You may notice that in some of the actions below will say "refer to target
+ * typing" which is this section right here. Here's a quick run down on the
+ * various targets you may select.
+ *
+ *   user; This will select the active battler.
+ *   target, targets; These will select the active targets in question.
+ *   actors, existing actors; These will select all living actors.
+ *   all actors; This will select all actors including dead ones.
+ *   dead actors: This will select only dead actors.
+ *   actors not user; This will select all living actors except for the user.
+ *   actor x; This will select the actor in slot x.
+ *   character x; This will select the specific character with actor ID x.
+ *   enemies, existing enemies; This will select all living enemies.
+ *   all enemies; This will select all enemies, even dead.
+ *   dead enemies: This will select only dead enemies.
+ *   enemies not user; This will select all enemies except for the user.
+ *   enemy x; This will select the enemy in slot x.
+ *   friends; This will select the battler's alive allies.
+ *   all friends; This will select the all of battler's allies, even dead.
+ *   dead friends; This will select the battler's dead allies.
+ *   friends not user; This will select the battler's allies except itself.
+ *   friend x: This will select the battler's ally in slot x.
+ *   opponents; This will select the battler's alive opponents.
+ *   all opponents; This will select the all of the battler's opponents.
+ *   dead opponents; This will select the battler's dead opponents.
+ *   opponent x: This will select the battler's opponent in slot x.
+ *   all alive; Selects all living actors and enemies.
+ *   all members; Selects all living and dead actors and enemies.
+ *   all dead; Selects all dead actors and enemies.
+ *   all not user; This will select all living battlers except user.
+ *   focus; Selects the active battler and its targets.
+ *   not focus; Selects everything but the active battler and its targets.
+ *
  * ============================================================================
  * Action Sequences - Action List
  * ============================================================================
  *
- * 以下列出了你可以在五个动作序列中使用的所有动作。每个动作都有一个独特的功能，并且需要特定的格式才能正常操作。
- * *
-    *=============================================================================
+ * The following contains a list of the actions you can use inside the five
+ * action sequences. Each action has a unique function and requires certain
+ * formats to operate properly.
+ *
+ *=============================================================================
  * ATTACK ANIMATION: target, (mirror)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 在目标上显示当前战斗者的攻击动画。这个动画将由战斗者的武器决定。如果是敌人，则由敌人的攻击动画决定。如果使用了“镜像”效果，动画将被翻转。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Displays the active battler's attack animation on the target(s). This will
+ * be the animation determined by the actor's weapon(s). If it's an enemy, it
+ * will be determined by the enemy's attack animation. If 'mirror' is used,
+ * the animation will be flipped.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: attack animation: target
  *=============================================================================
-    *
-    *=============================================================================
+ *
+ *=============================================================================
  * ENEMY EFFECT: target, effect-type
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 这个只影响敌人。使目标显示“变白”效果或“闪烁”效果。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * This affects enemies only. Makes the target display either a 'whiten' effect
+ * or a 'blink' effect.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: enemy effect: targets, whiten
  *                enemy effect: targets, blink
  *=============================================================================
@@ -147,8 +177,11 @@ Yanfly.ASP2.version = 1.12;
  * FACE target1: target2
  * FACE target1: AWAY FROM target2
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 这将使战斗者面向某个特定方向。可以使用上述格式的参数。这个动作序列命令将使目标1面向其中一个方向。如果使用了目标2，则目标1将面向相对于目标2的方向。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * This will cause the battler to face a certain direction. Arguments can be
+ * used in the above formats. This action sequence command will cause target1
+ * to face any of those directions. If target2 is used, then target1 will face
+ * directions relative to target2.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: face user: forward
  *                face target: backward
  *                face enemies: home
@@ -163,8 +196,10 @@ Yanfly.ASP2.version = 1.12;
  * FADE OUT: (frames)
  * FADE IN: (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 分别将屏幕淡出和淡入。你可以设置淡入淡出过程的帧数。如果省略帧数，将默认使用60帧。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Fades the screen out and fades the screen in respectively. You can set the
+ * amount of frames for the fading process. If you omit frames, 60 frames will
+ * be used by default.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: fade out
  *                fade in: 10
  *=============================================================================
@@ -183,8 +218,13 @@ Yanfly.ASP2.version = 1.12;
  * FLASH SCREEN: BLACK, (frames)
  * FLASH SCREEN: (red), (green), (blue), (intensity), (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 使游戏屏幕闪烁指定的颜色。如果参数中使用颜色名称，它将使用预设的闪烁设置。如果选择使用自定义设置，请使用红色、绿色、蓝色和强度格式来确定你想要的颜色闪烁。红色、绿色、蓝色和强度的设置范围是0到255。如果使用了帧数，那么该帧数将决定屏幕闪烁的持续时间。如果省略帧数，默认的帧数将是60帧。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Causes the game screen to flash a set color. If for the arguments, you use a
+ * color name, it will use a premade flash setting. If you choose to use your
+ * own settings, use the red, green, blue, intensity format to determine what
+ * color flash you would like. Red, green, blue, and intensity settings range
+ * from 0 to 255. If frames are used, that will be the duration of the screen
+ * flash. If omitted, the default frame count will be 60 frames.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: flash screen: white
  *                flash screen: red, 45
  *                flash screen: 128, 170, 214, 170
@@ -195,8 +235,15 @@ Yanfly.ASP2.version = 1.12;
  * FLOAT target: (height), (frames)
  * FLOAT target: (height%), (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 使目标浮起到距离地面一定高度（以height%为单位）。这个高度是相对于浮动目标的。使用100%意味着目标将浮动到比其高度高100%的地方。如果不使用“%”符号，目标将浮动指定的像素数，而不是目标高度的百分比。帧数决定目标到达该高度所需的帧数。使用0%作为高度将使目标回到地面。
-* 注意：浮动仅在侧视模式下有效。*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Causes the target to float into the air above the ground by height%. The
+ * height is relative to the floating target. Using 100% means the target will
+ * float above the ground 100% higher than its height. If no '%' sign is used,
+ * the target will float that many pixels rather than a percentage of the
+ * target's height. The frames determine how many frames it will take for the
+ * target to reach that height. Using 0% for the height will bring the target
+ * back to the ground.
+ * Note: Floating only works with Sideview.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: float user: 200%
  *                float enemies: 500, 30
  *                float target: 0%, 30
@@ -205,17 +252,24 @@ Yanfly.ASP2.version = 1.12;
  *=============================================================================
  * HIDE BATTLE HUD
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 隐藏战斗界面（hud），以免遮挡正在播放的动画。你可以使用“show battle hud”命令重新显示战斗界面。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Hides the battle hud to not obstruct any animations being played. You
+ * can reveal the battle hud again using 'show battle hud'.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: hide battle hud
  *=============================================================================
-    *
-    *=============================================================================
+ *
+ *=============================================================================
  * JUMP target: (height), (frames)
  * JUMP target: (height%), (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 使目标跳跃一个相对于目标自身的高度。如果目标跳跃的高度是200%，则高度将是目标高度的200%。如果不使用“%”符号，目标将跳跃指定的像素数，而不是目标高度的百分比。帧数决定目标在空中的时间。你可以将此与“移动”动作序列结合使用，使目标看起来像是在跳跃一定的距离。
-* 注意：跳跃仅在侧视模式下有效。*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Causes the target to jump a height relative to the target itself. If the
+ * target jumps a height of 200%, the height will be 200% of the target's
+ * height. If no '%' sign is used, the target will jump that many pixels rather
+ * than a percentage of the target's height. The frame count is how long the
+ * target will be in the air. You can use this with the 'Move' action sequence
+ * to make the target appear like it is jumping a distance.
+ * Note: Jumping only works with Sideview.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: jump user: 150%
  *                jump target: 300, 60
  *=============================================================================
@@ -243,8 +297,15 @@ Yanfly.ASP2.version = 1.12;
  * MOTION SLEEP: target
  * MOTION DEAD: target
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 强制目标在侧视模式下执行特定类型的动作。如果你为目标发出一个动作序列命令要求执行“攻击”，目标将根据它装备的武器自动决定使用刺击、挥动或发射动作。攻击、刺击、挥动和发射动作将显示目标的武器（如果目标有武器）。
-* 如果在目标后使用“no weapon”（没有武器），则不会显示武器。此效果仅适用于刺击、挥动和发射动作。*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Forces the target to perform the specific type of action in sideview. If you
+ * issue an action sequence command for the target to perform 'attack', the
+ * target will automatically determine based on the weapon it has equipped to
+ * use either a thrust, swing, or missile motion. Attack, thrust, swing, and
+ * missile will also display the target's weapon if the target has one.
+ *
+ * If 'no weapon' is used after the target, no weapons will be displayed. This
+ * effect will only work with the Thrust, Swing, and Missile motions.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: motion walk: user
  *                motion thrust: user, no weapon
  *=============================================================================
@@ -267,22 +328,31 @@ Yanfly.ASP2.version = 1.12;
  * MOVE target1: target2, BACK CENTER, (frames), (offset)
  * MOVE target1: target2, BACK HEAD, (frames), (offset)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 这是一个移动命令。可以使用上述格式的参数。此动作序列命令将使目标1移动到参数中列出的任何位置。如果是朝向目标2移动，你必须指定目标1相对于目标2的移动位置。
-* 注意：移动仅在侧视模式下有效。*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 你可能对某些条目中的可选（偏移）参数感到好奇。你可以将下面的任何一个参数替换为（偏移）：
- * *
+ * This is a move command. Arguments can be used in the above formats. This
+ * action sequence command will move target1 to any of those locations listed
+ * in the arguments. If it's towards target2, you must include what location
+ * relative to target2 for target1 to travel to.
+ * Note: Moving only works with Sideview.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * You may be curious about the optional (offset) argument there for some of
+ * the entries. You can insert any of the below arguments in place of (offset):
+ *
  *   offset x +100
  *   offset x -200
  *   offset y +300
  *   offset y -400
  *
- * 这将允许你通过一个固定的数值来偏移到目的地的距离。正数表示向前移动，负数表示向后移动。
- * *
+ * This will allow you to offset the distance to the destination by a flat
+ * amount. Positive numbers would indicate forward while negative numbers will
+ * indicate backward.
+ *
  *   auto offset x +500
  *   auto offset x -600
  *
- * 然而，如果你使用上述任何一种，取决于用户是角色还是敌人，以及目标（如果有的话）是角色还是敌人，它将根据情况将他们移动到相应的位置。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * However, if you use either of the above, depending on if the user is an
+ * actor or enemy and depending on the target (if there is one) is an actor or
+ * an enemy, it will move them into position accordingly.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: move user: home, 20
  *                move target: forward, 48, 12
  *                move enemy 1: point, 400, 300
@@ -295,8 +365,10 @@ Yanfly.ASP2.version = 1.12;
  * OPACITY target: x, (frames)
  * OPACITY target: x%, (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 将目标的透明度更改为x（0-255）或x%（0%到100%）。如果使用“frames”，那将是目标透明度变化的帧持续时间。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Changes the opacity of the target to x (0-255) or x% (0% to 100%). If you
+ * use 'frames', that will be the frame duration for the change in opacity for
+ * the target.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: opacity user: 50%, 30
  *                opacity not focus: 0
  *=============================================================================
@@ -304,16 +376,19 @@ Yanfly.ASP2.version = 1.12;
  *=============================================================================
  * SHOW BATTLE HUD
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 如果战斗HUD通过“hide battle hud”被隐藏，使用这个命令可以将战斗HUD重新显示在玩家的屏幕上。“hide battle hud”指的是在战斗场景中实时叠加在画面上的**用户界面元素**，用于直观展示角色状态战斗信息及操作指令，无需玩家切换菜单查看数据。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * If the battle hud was hidden using 'hide battle hud', use this to show the
+ * battle hud back within the player's screen.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: show battle hud
  *=============================================================================
-    *
-    *=============================================================================
+ *
+ *=============================================================================
  * SHAKE SCREEN: (power), (speed), (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 使游戏屏幕震动。可以调整震动的强度（0-9）、速度（0-9）和帧数来改变震动的持续时间。如果这些值被省略，它们将默认为强度5，速度5和60帧。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Causes the game screen to shake. Adjust the power from 0-9, speed from 0-9,
+ * and the frames to alter the duration of the screen shaking. If those values
+ * are omitted, they will default to 5 power, 5 speed, and 60 frames.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: shake screen
  *                shake screen: 9
  *                shake screen: 3, 9, 30
@@ -329,8 +404,14 @@ Yanfly.ASP2.version = 1.12;
  * TINT SCREEN: NIGHT, (frames)
  * TINT SCREEN: (red), (green), (blue), (gray), (frames)
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 给战斗画面添加色调。如果使用“normal”、“dark”、“sepia”、“sunset”或“night”这些参数，屏幕将会应用一个预设的色调。如果没有使用这些参数，则需要输入红、绿、蓝和灰色的数值来设置色调。红、绿和蓝的值可以从-255到255，而灰色的值范围是0到255。如果使用了帧数参数，这将决定屏幕切换到该色调的持续时间。如果省略帧数，则默认使用60帧。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Tints the battle screen. If using the arguments 'normal', 'dark', 'sepia',
+ * 'sunset', or 'night' the screen will be be given a premade tint. If not,
+ * then the arguments for red, green, blue, and gray values must be inputted
+ * for the tint. Red, green, and blue can range from -255 to 255 while gray
+ * will range from 0 to 255. If frames are used, that will be the duration for
+ * which the screen will change to the tint. If omitted, the default amount of
+ * frames used will be 60 frames.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: tint screen: normal
  *                tint screen: sepia, 30
  *                tint screen: 68, -34, -34, 0
@@ -340,29 +421,32 @@ Yanfly.ASP2.version = 1.12;
  *=============================================================================
  * WAIT FOR FLOAT
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 在继续执行动作序列中的下一个动作之前，等待所有战斗者的浮动变化完成。
- * 注意：浮动效果仅在侧视模式（Sideview）下有效。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Waits for all battler float changes to finish before going on to the next
+ * action in the action sequence.
+ * Note: Floating only works with Sideview.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for float
  *=============================================================================
-    *
-    *=============================================================================
+ *
+ *=============================================================================
  * WAIT FOR JUMP
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 在继续执行动作序列中的下一个动作之前，等待所有战斗者的跳跃动作完成。
-* 注意：跳跃效果仅在侧视模式（Sideview）下有效。
-* *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Waits for all battler jumps to finish before going on to the next action
+ * in the action sequence.
+ * Note: Jumping only works with Sideview.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for jump
  *=============================================================================
-    *
-    *=============================================================================
+ *
+ *=============================================================================
  * WAIT FOR OPACITY
  *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
- * 在继续执行动作序列中的下一个动作之前，等待所有战斗者的透明度变化完成。
- * *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ * Waits for all battlers to finish changing opacity before going on to the
+ * next action in the action sequence.
+ *- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
  * Usage Example: wait for opacity
  *=============================================================================
-    *
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -418,7 +502,7 @@ Yanfly.ASP2.version = 1.12;
  * Version 1.00:
  * - Finished plugin!
  */
-  //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_BattleEngineCore) {
 

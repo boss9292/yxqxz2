@@ -12,1969 +12,1165 @@ Yanfly.BEC.version = 1.50;
 
 //=============================================================================
  /*:
- * @plugindesc v1.50 通过这个插件，你可以更好地掌控战斗系统的节奏，
-  并根据个人喜好调整各个方面。
-
+ * @plugindesc v1.50 Have more control over the flow of the battle system
+ * with this plugin and alter various aspects to your liking.
  * @author Yanfly Engine Plugins
  *
- 
  * @param ---General---
-
  * @default
  *
- 
  * @param Action Speed
-
  * @parent ---General---
-
- * @desc 这是用于计算一个动作基础速度的公式。
-
+ * @desc This is the formula used for an action's base speed.
  * Default: agi + Math.randomInt(Math.floor(5 + agi / 4))
-
  * @default agi
  *
- 
  * @param Default System
-
  * @parent ---General---
-
  * @type select
-
  * @option Default Turn Battle
-
  * @value dtb
-
  * @option Active Turn Battle (plugin required)
-
  * @value atb
-
  * @option Charge Turn Battle (plugin required)
-
  * @value ctb
-
  * @option Standard Turn Battle (plugin required)
-
  * @value stb
-
- * @desc 这是你游戏默认使用的战斗系统。
-
+ * @desc This is the default battle system your game uses.
  * Default: dtb
-
  * @default dtb
  *
- 
  * @param ---Escape---
-
  * @default
  *
- 
  * @param Escape Ratio
-
  * @parent ---Escape---
-
- * @desc 这是用于确定逃脱成功的公式。
-
+ * @desc This is the formula used to determine escape success.
  * Default: 0.5 * $gameParty.agility() / $gameTroop.agility()
-
  * @default 0.5 * $gameParty.agility() / $gameTroop.agility()
  *
- 
  * @param Fail Escape Boost
-
  * @parent ---Escape---
-
  * @type number
-
  * @decimals 2
-
- * @desc 每次玩家逃脱失败时，将成功率提高这么多。
-
- * Default: 0.10
-
+ * @desc Each time the player fails escape, increase the success
+ * rate by this much. Default: 0.10
  * @default 0.10
  *
- 
  * @param ---Animation---
-
  * @default
  *
- 
  * @param Animation Base Delay
-
  * @parent ---Animation---
-
  * @type number
-
  * @min 0
-
- * @desc 这设置了动画之间的基础延迟。
-
+ * @desc This sets the base delay in between animations.
  * Default: 8
-
  * @default 0
  *
- 
  * @param Animation Next Delay
-
  * @parent ---Animation---
-
  * @type number
-
  * @min 0
-
- * @desc 这设置了动画之间的顺序延迟。
-
+ * @desc This sets the sequential delay in between animations.
  * Default: 12
-
  * @default 0
  *
- 
  * @param Certain Hit Animation
-
  * @parent ---Animation---
-
  * @type number
-
  * @min 0
-
- * @desc 为特定的击打技能设置默认播放的动画。
-
+ * @desc Default animation to play for certain hit skills.
  * Use 0 if you wish for no animation.
-
  * @default 0
  *
- 
  * @param Physical Animation
-
  * @parent ---Animation---
-
  * @type number
-
  * @min 0
-
- * @desc 为物理技能设置默认播放的动画。
-
+ * @desc Default animation to play for physical skills.
  * Use 0 if you wish for no animation.
-
  * @default 52
  *
- 
  * @param Magical Animation
-
  * @parent ---Animation---
-
  * @type number
-
  * @min 0
-
- * @desc 为魔法技能设置默认播放的动画。
-
+ * @desc Default animation to play for magical skills.
  * Use 0 if you wish for no animation.
-
  * @default 51
  *
- 
  * @param Enemy Attack Animation
-
  * @parent ---Animation---
-
  * @type number
-
  * @min 0
-
- * @desc 这是敌人播放的默认攻击动画。
-
+ * @desc This is the default attack animation played by enemies.
  * Default: 0
-
  * @default 39
  *
- 
  * @param Reflect Animation
-
  * @parent ---Animation---
-
  * @type number
-
  * @min 0
-
- * @desc 当魔法攻击被反射时使用的动画。
-
+ * @desc The animation used when magic attacks are reflected.
  * @default 42
  *
- 
  * @param Motion Waiting
-
  * @parent ---Animation---
-
  * @type boolean
-
  * @on After
-
  * @off During
-
- * @desc 动画是在执行动作后播放，还是在执行过程中播放？
-
+ * @desc Play animations after performing an action or during?
  * During - false     After - true     Default: false
-
  * @default false
  *
- 
  * @param ---Frontview---
-
  * @default
  *
- 
  * @param Front Position X
-
  * @parent ---Frontview---
-
- * @desc 这个公式决定了角色的初始 X 位置。
-
+ * @desc This formula determines the actor's home X position.
  * Default: 0
-
  * @default Graphics.boxWidth / 8 + Graphics.boxWidth / 4 * index
  *
- 
  * @param Front Position Y
-
  * @parent ---Frontview---
-
- * @desc 这个公式决定了角色的初始 Y 位置。
-
+ * @desc This formula determines the actor's home Y position.
  * Default: 0
-
  * @default Graphics.boxHeight - 180
  *
- 
  * @param Front Actor Sprite
-
  * @parent ---Frontview---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 在正视图中显示角色的战斗精灵。
-
+ * @desc Show the actor battle sprite in frontview?
  * NO - false     YES - true     Default - false
-
  * @default false
  *
- 
  * @param Front Sprite Priority
-
  * @parent ---Frontview---
-
  * @type select
-
  * @option Normal
-
  * @value 0
-
  * @option Actors on Top
-
  * @value 1
-
  * @option Enemies on Top
-
  * @value 2
-
- * @desc 给角色精灵设置优先级，使其始终显示在最上层。
-
+ * @desc Give actor sprites the priority of always being on top?
  * 0 - Normal   1 - Actors on Top   2 - Enemies on Top
-
  * @default 1
  *
- 
  * @param ---Sideview---
-
  * @default
  *
- 
  * @param Home Position X
-
  * @parent ---Sideview---
-
- * @desc 这个公式决定了角色的起始X位置。
-
+ * @desc This formula determines the actor's home X position.
  * Default: 600 + index * 32
-
  * @default screenWidth - 16 - (maxSize + 2) * 32 + index * 32
  *
- 
  * @param Home Position Y
-
  * @parent ---Sideview---
-
- * @desc 这个公式决定了角色的起始Y位置。
-
+ * @desc This formula determines the actor's home Y position.
  * Default: 280 + index * 48
-
  * @default screenHeight - statusHeight - maxSize * 48 + (index+1) * 48 - 32
  *
- 
  * @param Side Sprite Priority
-
  * @parent ---Sideview---
-
  * @type select
-
  * @option Normal
-
  * @value 0
-
  * @option Actors on Top
-
  * @value 1
-
  * @option Enemies on Top
-
  * @value 2
-
- * @desc 让演员精灵始终显示在最上层。
-
+ * @desc Give actor sprites the priority of always being on top?
  * 0 - Normal   1 - Actors on Top   2 - Enemies on Top
-
  * @default 1
  *
- 
  * @param ---Sprites---
-
  * @default
  *
- 
  * @param Default X Anchor
-
  * @parent ---Sprites---
-
  * @type number
-
  * @decimals 2
-
- * @desc 您的精灵X锚点使用的默认值。
-
+ * @desc Default value used for your sprites's X Anchor.
  * Default: 0.50
-
  * @default 0.50
  *
- 
  * @param Default Y Anchor
-
  * @parent ---Sprites---
-
  * @type number
-
  * @decimals 2
-
- * @desc 您的精灵Y锚点使用的默认值。
-
+ * @desc Default value used for your sprites's Y Anchor.
  * Default: 1.00
-
  * @default 1.00
  *
- 
  * @param Step Distance
-
  * @parent ---Sprites---
-
  * @type number
-
- * @desc 这是一个单位在执行动作时向前迈步的距离。
-
+ * @desc This is the distance a unit steps forward for actions.
  * Default: 48
-
  * @default 48
  *
- 
  * @param Flinch Distance
-
  * @parent ---Sprites---
-
  * @type number
-
- * @desc 在侧视图中，当单位受到伤害或闪避时，它会在像素单位上晃动一定的距离。
-
+ * @desc In sideview, when a unit takes damage or dodges, it will
+ * flinch a certain distance in pixels.
  * @default 12
  *
- 
  * @param Show Shadows
-
  * @parent ---Sprites---
-
  * @type boolean
-
  * @on Show Shadows
-
  * @off Hide Shadows
-
- * @desc 你是否希望在角色下方显示阴影？
-
+ * @desc Do you wish to have shadows appear under actors?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param ---Damage Popups---
-
  * @default
  *
- 
  * @param Popup Duration
-
  * @parent ---Damage Popups---
-
  * @type number
-
  * @min 1
-
- * @desc 调整弹出窗口显示的帧数。
-
+ * @desc Adjusts how many frames a popup will stay visible for.
  * Default: 90
-
  * @default 128
  *
- 
  * @param Newest Popup Bottom
-
  * @parent ---Damage Popups---
-
  * @type boolean
-
  * @on Newest at bottom
-
  * @off Newest at top
-
- * @desc 将最新的弹出窗口放置在组的底部。
-
+ * @desc Places the newest popup at the bottom of a group.
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param Popup Overlap Rate
-
  * @parent ---Damage Popups---
-
  * @type number
-
  * @decimals 1
-
- * @desc 当多个伤害弹出窗口出现时，它们会相互覆盖。
-  使用此设置来更改每个精灵的缓冲速率。
-
+ * @desc When multiple damage popups appear, they cover each other.
+ * Use this to change the buffer rate amount for each sprite.
  * @default 0.9
  *
- 
  * @param Critical Popup
-
  * @parent ---Damage Popups---
-
- * @desc 调整暴击时弹出窗口的闪烁颜色。
-
+ * @desc Adjusts the popup's flashing color for critical hits.
  * Default: 255, 0, 0, 160
-
  * @default 255, 0, 0, 160
  *
- 
  * @param Critical Duration
-
  * @parent ---Damage Popups---
-
  * @type number
-
  * @min 1
-
- * @desc 暴击时闪烁会持续多少帧。
-
+ * @desc How many frames the flashing will remain for a critical.
  * Default: 60
-
  * @default 60
  *
- 
  * @param ---Tick-Settings---
-
  * @default
  *
- 
  * @param Timed States
-
  * @parent ---Tick-Settings---
-
  * @type boolean
-
  * @on Time-Based States
-
  * @off Turn-Based States
-
- * @desc 如果战斗系统是基于 Tick 的，是否使用时间而非回合来计算状态？
-
- * NO - false   YES - true
-
+ * @desc If the battle system is Tick-based, use time instead of
+ * turns for states? NO - false   YES - true
  * @default false
  *
- 
  * @param Timed Buffs
-
  * @parent ---Tick-Settings---
-
  * @type boolean
-
  * @on Time-Based Buffs
-
  * @off Turn-Based Buffs
-
- * @desc 如果战斗系统是基于 Tick 的，是否使用时间而非回合来计算增益效果？
-
- * NO - false   YES - true
-
+ * @desc If the battle system is Tick-based, use time instead of
+ * turns for buffs? NO - false   YES - true
  * @default false
  *
- 
  * @param Turn Time
-
  * @parent ---Tick-Settings---
-
  * @type number
-
  * @min 1
-
- * @desc 多少个 Tick 等于 1 回合？
-
+ * @desc How many ticks must past to equal 1 turn?
  * @default 100
-
  * 
-
  * @param AI Self Turns
-
  * @parent ---Tick-Settings---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 将 AI 设置为基于它们各自的回合吗？
-
+ * @desc Set AI to be based on their own individual turns?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param ---Window Settings---
-
  * @default
  *
- 
  * @param Lower Windows
-
  * @parent ---Window Settings---
-
  * @type boolean
-
  * @on Bottom Layout
-
  * @off Default Layout
-
- * @desc 将技能和物品窗口放置在屏幕底部。
-
+ * @desc Places the skill and item windows at the screen's bottom.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Window Rows
-
  * @parent ---Window Settings---
-
  * @number
-
  * @min 1
-
- * @desc 对于下方的窗口，您希望窗口显示多少行物品？
-
+ * @desc For lower windows, how many rows of items do you wish for
+ * the windows to display?
  * @default 4
  *
- 
  * @param Command Window Rows
-
  * @parent ---Window Settings---
-
  * @type number
-
  * @min 1
-
- * @desc 设置每个命令窗口显示的行数。
-
+ * @desc Sets the number of rows for each command window to display.
  * Default: 4
-
  * @default 4
  *
- 
  * @param Command Alignment
-
  * @parent ---Window Settings---
-
  * @type combo
-
  * @option left
-
  * @option center
-
  * @option right
-
- * @desc 设置派对/角色命令的文本对齐方式。
-
+ * @desc Sets the text alignment for the Party/Actor Commands.
  * Default: left
-
  * @default center
  *
- 
  * @param Start Actor Command
-
  * @parent ---Window Settings---
-
  * @type boolean
-
  * @on Actor Command Window
-
  * @off Party Command Window
-
- * @desc 在回合开始时，显示角色命令窗口而不是队伍命令窗口。
-
+ * @desc Starts turn with the Actor Command Window instead of Party.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Current Max
-
  * @parent ---Window Settings---
-
  * @type boolean
-
  * @on Current / Max
-
  * @off Just Current
-
- * @desc 显示当前和最大HP/MP的完整数值。
-
+ * @desc Display the entire current / max value of HP/MP?
  * NO - false     YES - true     Default: true
-
  * @default false
  *
- 
  * @param ---Selection Help---
-
  * @default
  *
- 
  * @param Mouse Over
-
  * @parent ---Selection Help---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 允许你将鼠标悬停在敌人身上自动选中他们。
-
+ * @desc Allows you to mouse over the enemies to auto-select them.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Select Help Window
-
  * @parent ---Selection Help---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 在选择角色和敌人时，显示帮助窗口。
-
+ * @desc When selecting actors and enemies, show the help window?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param User Help Text
-
  * @parent ---Selection Help---
-
- * @desc 帮助窗口中使用“用户”的单数形式。
-
+ * @desc The singular form of 'User' used in a help window.
  * @default User
  *
- 
  * @param Ally Help Text
-
  * @parent ---Selection Help---
-
- * @desc 帮助窗口中使用“盟友”的单数形式。
-
+ * @desc The singular form of 'Ally' used in a help window.
  * @default Ally
  *
- 
  * @param Allies Help Text
-
  * @parent ---Selection Help---
-
- * @desc 帮助窗口中使用“盟友”的复数形式。
-
+ * @desc The plural form of 'Allies' used in a help window.
  * @default Allies
  *
- 
  * @param Enemy Help Text
-
  * @parent ---Selection Help---
-
- * @desc 帮助窗口中使用“敌人”的单数形式。
-
+ * @desc The singular form of 'Enemy' used in a help window.
  * @default Enemy
  *
- 
  * @param Enemies Help Text
-
  * @parent ---Selection Help---
-
- * @desc 帮助窗口中使用“敌人”的复数形式。
-
+ * @desc The plural form of 'Enemy' used in a help window.
  * @default Enemies
  *
- 
  * @param All Help Text
-
  * @parent ---Selection Help---
-
- * @desc 当选择整个目标组时。
-
+ * @desc When selecting a entire group of targets.
  * %1 - Target Group (Allies or Enemies)
-
  * @default All %1
  *
- 
  * @param Random Help Text
-
  * @parent ---Selection Help---
-
- * @desc 当选择一组随机目标时。
-
+ * @desc When selecting a random selection of targets.
  * %1 - Target Group (Allies or Enemies)     %2 - Number
-
  * @default %2 Random %1
  *
- 
  * @param ---Enemy Select---
-
  * @default
  *
- 
  * @param Visual Enemy Select
-
  * @parent ---Enemy Select---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 将敌人选择界面替换为更具视觉效果的界面。
-
+ * @desc Replaces the enemy selection screen with a more visual one.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Show Enemy Name
-
  * @parent ---Enemy Select---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 在视觉敌人选择界面中显示敌人名称。
-
+ * @desc Show enemy names with Visual Enemy Select.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Show Select Box
-
  * @parent ---Enemy Select---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 在选择敌人时显示一个选择框。
-
+ * @desc Show a selection box when selecting enemies.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Enemy Font Size
-
  * @parent ---Enemy Select---
-
  * @type number
-
  * @min 1
-
- * @desc 更改显示敌人名称时使用的字体大小。
-
+ * @desc Changes the font size used to display enemy names.
  * Default: 28
-
  * @default 20
  *
- 
  * @param Enemy Auto Select
-
  * @parent ---Enemy Select---
-
- * @desc 更改初始时自动选择的敌人。
-
+ * @desc Changes what enemy is automatically selected at first.
  * LEFT - 0     RIGHT - this.furthestRight()
-
  * @default this.furthestRight()
  *
- 
  * @param ---Actor Select---
-
  * @default
  *
- 
  * @param Visual Actor Select
-
  * @parent ---Actor Select---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 允许你点击屏幕上的角色进行选择。
-
+ * @desc Allows you to click the actor on screen to select it.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param ---Battle Log---
-
  * @default
  *
- 
  * @param Show Emerge Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示敌人出现时的战斗开始文本。
-
+ * @desc Shows the battle start text for enemies appearing.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show Pre-Emptive Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示获得先手攻击的文本。
-
+ * @desc Shows the text for getting a pre-emptive attack.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Show Surprise Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示获得奇袭攻击的文本。
-
+ * @desc Shows the text for getting a surprise attack.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Optimize Speed
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 切割日志基线过程以优化战斗速度。
-
+ * @desc Cuts log base line process to optimize the battle speed.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Show Action Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on Full
-
  * @off Simple
-
- * @desc 显示完整的行动文本或简化版本。
-
+ * @desc Displays full action text or a simplified version of it.
  * SIMPLE - false     FULL - true
-
  * @default false
  *
- 
  * @param Show State Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于状态的文本。
-
+ * @desc Shows all text regarding states.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show Buff Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于增益的文本。
-
+ * @desc Shows all text regarding buffs.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show Counter Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于反击的文本。
-
+ * @desc Shows text regarding counter attacks.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Show Reflect Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于反射法术的文本。
-
+ * @desc Shows text regarding reflected spells.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Show Substitute Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于替代伤害的文本。
-
+ * @desc Shows text regarding substituted damage.
  * OFF - false     ON - true
-
  * @default true
  *
- 
  * @param Show Fail Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于攻击失败的文本。
-
+ * @desc Shows text regarding failed attacks.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show Critical Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于暴击的文本。
-
+ * @desc Shows text regarding critical hits.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show Miss Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于攻击未命中的文本。
-
+ * @desc Shows text regarding missed attacks.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show Evasion Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于攻击躲避的文本。
-
+ * @desc Shows text regarding evaded attacks.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show HP Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于生命值伤害或治疗的文本。
-
+ * @desc Shows text regarding HP damage or heals.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show MP Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于魔法值伤害或治疗的文本。
-
+ * @desc Shows text regarding MP damage or heals.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @param Show TP Text
-
  * @parent ---Battle Log---
-
  * @type boolean
-
  * @on YES
-
  * @off NO
-
- * @desc 显示所有关于体力值伤害或治疗的文本。
-
+ * @desc Shows text regarding TP damage or heals.
  * OFF - false     ON - true
-
  * @default false
  *
- 
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
- 
- * 这个插件修改了默认战斗系统的各个方面，使其更加流畅，像大多数现代RPG一样，避免了旧RPG中笨重的操作。这些修改包括选择在战斗日志窗口顶部显示的文本内容以及其显示方式。
-
- * *
-
+ * This plugin alters the various aspects of the default battle system,
+ * allowing it to be more streamlined like most modern RPG's and less clunky
+ * like older RPG's. This ranges from choosing what text will appear in the
+ * battle log window at the top and how it will be displayed.
+ *
  * ============================================================================
-
  * Battle Messages
-
  * ============================================================================
  *
- 
- * 当更改战斗中出现的“术语”和“信息”时，在信息中的任何位置插入以下标签将使该信息在战斗日志中居中显示。
-
- * *
-
- * <CENTER>
-
- * 这个标签必须全部大写，才能让战斗日志窗口识别为居中显示战斗文本信息的指令。
-   *
-
- * 有几个备注标签可以用来改变某些技能和物品的显示方式，以防你不希望像“哈罗德的攻击”这样的名字出现在名称中。
-  *
-
+ * When changing "Terms" and the "Messages" that appear in battle, inserting
+ * the following tag anywhere in the message will cause the message to center
+ * itself in the battle log.
+ *
+ *   <CENTER>
+ *   This tag must be all caps in order for the battle log window to recognize
+ *   it as an instruction to center the displayed battle text message.
+ *
+ * There are a couple of notetags you can use to change the way certain skills
+ * and items will show up incase you don't want a name like 'Harold's Attack'
+ * to appear in the name.
+ *
  * Skill and Item Notetags:
  *
- 
- * <Display Text: x>
-
- * 这将把显示的文本更改为 x。
-   *
-
- * <Display Icon: x>
-
- * 这将把显示的图标更改为 x。
-   *
-
+ *   <Display Text: x>
+ *   This will change the text displayed to x.
+ *
+ *   <Display Icon: x>
+ *   This will change the icon displayed to x.
+ *
  * ============================================================================
-
  * Battle Windows
-
  * ============================================================================
  *
- 
- * 在战斗系统中有多种选项可以调整窗口设置，使得战斗系统的操作更加直观。这些选项包括可以选择让回合开始时显示角色指令窗口，而非派对指令窗口（即战斗/逃跑窗口）。派对指令窗口依然可以访问，但只能通过在第一个角色窗口按下取消键来实现。
-  *
-
+ * There's various options to adjust the window settings found in the battle
+ * system to make navigating the battle system more intuitive. Such options
+ * include starting the turns with the Actor Command Window instead of the
+ * Party Command Window (the Fight/Escape Window). The Party Command Window is
+ * still accessible but only by pressing cancel on the first actor's window.
+ *
  * ============================================================================
-
  * Battle Order
-
  * ============================================================================
  *
- 
- * 战斗回合顺序也已固定。这样，在战斗过程中任何敏捷值（AGI）发生变化的角色，将会在当前回合中反映这些变化，而不是在下一个回合。行动速度的计算也可以进行调整和微调，移除速度计算公式中的随机因素，从而使敏捷值（AGI）真正成为一个有战略价值的参数。
-  *
-
+ * The battle turn order is also fixed, too. This way, any battlers that Have
+ * their AGI value changed over the course of battle will reflect those changes
+ * during the current turn rather than the following turn. The action speed
+ * calculation can also be adjusted and finetuned to have the random factor of
+ * its speed calculation formula removed, too, making AGI actually worthwhile
+ * as a tactical parameter.
+ *
  * Skill and Item Notetag:
-
- * <speed: +x>
-
- * <speed: -x>
-
- * 这让你突破了编辑器限制的-2000和2000的范围，允许你更精确地控制行动的速度。
-   *
-
+ *   <speed: +x>
+ *   <speed: -x>
+ *   This lets you break past the editor's limit of -2000 and 2000 allowing you
+ *   to set the speed of your actions with more control.
+ *
  * ============================================================================
-
  * Multiple Hits
-
  * ============================================================================
  *
- 
- * 多重攻击动作在目标中途死亡时将不再提前结束。这是通过切换不朽状态来实现的。要使用此功能，请确保数据库中有不朽状态。如果不希望使用此功能，请将不朽状态ID的参数设置为0。
-  *
-
+ * Multi-hit action will no longer end prematurely if the target dies midway
+ * through the action. This is done through toggling immortal states. To make
+ * use of feature, make sure your database has an Immortal State somewhere. If
+ * you do not wish to use this feature, set the Parameter for Immortal State ID
+ * to 0 instead.
+ *
  * ============================================================================
-
  * Popup Revamp
-
  * ============================================================================
  *
- 
- * 尽管伤害弹窗看起来与MV默认的相同，但它们的创建过程现在有所不同，以简化伤害弹窗的流程。以前，弹窗每次只会出现一次，且至少需要一个帧的间隔才能显示。而现在，任何在同一帧内发生的动作都会在同一帧内显示弹窗，从而使伤害弹窗更加流畅，减少了卡顿感。
-  *
-
+ * Although the damage popups may still look the same as the default ones from
+ * MV, the process in which they're created is now different to streamline the
+ * damage popup process. Before, popups would only appear one a time with a
+ * frame's different at minimum in order for them to show. Now, any actions
+ * that occur at the same frame will now all show popups at the same frame,
+ * making for smoother and less clunky damage popups.
+ *
  * ============================================================================
-
  * Common Events
-
  * ============================================================================
  *
- 
- * 公共事件现在将在每个动作结束时触发，无论敌方队伍是否还存活。通过正确放置动作序列标签，你也可以让技能的公共事件在动作进行过程中触发。然而，请记住，如果你强制在另一个动作的中途执行一个动作，前一个动作序列的剩余部分将会被忽略，取而代之的是新的强制动作。
-  *
-
+ * Common Events will now occur at the end of each action regardless of whether
+ * or not the enemy party is still alive. With proper placing of the action
+ * sequence tags, you can make the skill's common event occur in the middle of
+ * an action, too. However, keep in mind if you force an action in the middle
+ * of another action, the remainder of the former action's sequence list will
+ * become null and void in favor of the new forced action.
+ *
  * ============================================================================
-
  * Casting Animations
-
  * ============================================================================
  *
- 
- * 施法动画可以通过向玩家提供视觉提示，帮助他们了解即将执行动作的战斗者或该动作将使用什么类型的技能。这个插件使得技能能够拥有施法动画，且这些动画可以进行全局修改或为每个技能单独定制。
-  *
-
+ * Casting Animations help provide visual hints for players either by letting
+ * them know which battler is going to perform an action or what type of skill
+ * that action will be. This plugin enables skills to have casting animations
+ * that can be modified universally or customized for each individual skill.
+ *
  * Skill Notetag:
-
- * <Cast Animation: x>
-
- * 将技能的施法动画设置为动画 ID x。将 x 设置为零将导致该技能完全没有任何动画效果。
-   *
-
+ *   <Cast Animation: x>
+ *   Sets the skill's cast animation to animation ID x. Setting x to zero will
+ *   cause the skill to not have any animaton at all.
+ *
  * ============================================================================
-
  * Changing Battle Systems
-
  * ============================================================================
  *
- 
- * 在玩家不处于战斗状态时，可以通过插件命令更改战斗系统。仅使用此插件时，默认包含的战斗系统只有一个：默认战斗系统。
-  *
-
+ * While the player is not in battle, you can change the battle system using a
+ * Plugin Command. With only this plugin, there is only one battle system
+ * included: the default battle system.
+ *
  * Plugin Command:
-
- * setBattleSys DTB      Sets battle system to Default Turn Battle.
-   *
-
- * 未来的其他插件可能会包含其他战斗系统，这些战斗系统可能会使用战斗引擎核心。
-  *
-
+ *   setBattleSys DTB      Sets battle system to Default Turn Battle.
+ *
+ * Other future plugins may include other battle systems that may utilize the
+ * Battle Engine Core.
+ *
  * ============================================================================
-
  * Sideview Actions
-
  * ============================================================================
  *
- 
- * 在RPG Maker MV的默认战斗系统中，无论是侧视图还是正视图设置，都不会显示反击、魔法反射攻击或替代战斗成员的情况。而战斗引擎核心则为使用侧视图设置的游戏提供了少量动画，以便以更直观的方式向玩家传达信息。
-  *
-
- * 魔法反射将显示一个反射动画，以表明战斗者具有反射属性。这个动画可以在参数中进行更改，但如果需要，某些角色、职业、敌人、武器、盔甲和状态也可以显示独特的反射动画。
-  *
-
+ * In RPG Maker MV's default battle system, both the sideview and the frontview
+ * settings do not display counterattacks, reflected magic attacks, nor any
+ * case of substituting for battle members. The Battle Engine Core provides
+ * games that are using the sideview settings small amounts of animations to
+ * relay information to the player in a more visual sense.
+ *
+ * Magic Reflection will also display a reflection animation to indicate the
+ * battler has reflection properties. This animation can be changed in the
+ * parameters, but certain actors, classes, enemies, weapons, armors, and
+ * states can display a unique kind of animation for reflection if desired.
+ *
  * Actor, Class, Enemy, Weapon, Armor, and State Notetag:
-
- * <Reflect Animation ID: x>
-
- * 将用户的反射动画更改为x。更改的优先顺序如下：角色、职业、敌人、武器、盔甲、状态、默认。
-   *
-
- * 有时，你可能不希望敌人能够移动，或者不希望某些角色能够移动。无论出于什么原因，他们只是保持静止。为了实现这一点，你可以使用这个标签来禁止战斗者移动。
-  *
-
+ *   <Reflect Animation ID: x>
+ *   Changes the user's reflect animation to x. This will take priority in the
+ *   following order: Actor, Class, Enemy, Weapon, Armor, State, Default.
+ *
+ * Sometimes, you don't want your enemies to be able to move. Or you don't want
+ * certain actors to be able to move. They're just stationary for whatever
+ * reason. To accomplish that, you can use this notetag to forbid the battler
+ * from moving.
+ *
  * Actor, Class, Enemy, Weapon, Armor, and State Notetag:
-
- * <Sprite Cannot Move>
-
- * 阻止战斗者的精灵移动。更改的优先顺序如下：角色、职业、敌人、武器、盔甲和状态。如果敌人在执行行动时无法移动，它将在前视图中像平常一样闪烁白色。
-   *
-
+ *   <Sprite Cannot Move>
+ *   Prevents the battler's sprite from moving. This will take priority in the
+ *   following order: Actor, Class, Enemy, Weapon, Armor, and State. If an
+ *   enemy is unable to move when it performs an action, it will flash white as
+ *   if it normally does in front view.
+ *
  * ============================================================================
-
  * Custom Sideview Battler Anchor
-
  * ============================================================================
  *
- 
- * 横向视角的战斗者通常是水平居中的，并且脚部着地。然而，并非所有的横向视角战斗者精灵表都是按照这种方式制作的。如果你有一个不符合这些标准的横向视角战斗者，你可以通过“锚定”他们来改变位置。
-  *
-
+ * Sideview battlers are generally centered horizontally, and grounded at their
+ * feet. However, not all sideview battler spritesheets work this way. In the
+ * event you have a sideview battler that doesn't conform to those standards,
+ * you can 'anchor' them a different way.
+ *
  * Actor, Class, Weapon, Armor, State Notetags:
-
- * <Anchor X: y.z>
-
- * <Anchor Y: y.z>
-
- * 这个设置会将角色的横向视角战斗者的锚点位置设为 y.z。默认情况下，X 锚点是 0.5，而 Y 锚点是 1.0。如果你希望 X 锚点稍微偏左，可以将其设置为小于 0.5；如果想要偏右，则将其设置为大于 0.5。要提高 Y 锚点，可以将数值设置为小于 1.0。继续调整，直到找到最合适的锚定设置。
-   *
-
- * 如果一个锚点有多个特性，导致不同的锚定位置，它将按照优先级列表使用，顺序大致如下：
-  *
-
- * States
-
- * Weapons
-
- * Armors
-
- * Class
-
- * Actor
-
- * Default
-   *
-
- * 在优先级列表中，排得越前优先级越高。
+ *   <Anchor X: y.z>
+ *   <Anchor Y: y.z>
+ *   This sets the anchor location for the actor's sideview battler at y.z.
+ *   By default, the X anchor is 0.5 while the Y anchor is 1.0. If you want
+ *   the X anchor to be a bit more to the left, make it less than 0.5. Make it
+ *   more than 0.5 to make the X anchor more towards the right. To raise the
+ *   Y anchor, set the number value to less than 1.0. Keep adjusting until you
+ *   find that perfect anchor setting.
  *
- 
+ * If an anchor has multiple traits that yield different anchors, it will be
+ * used in a priority list akin to this order:
+ *
+ *   States
+ *   Weapons
+ *   Armors
+ *   Class
+ *   Actor
+ *   Default
+ *
+ * The higher it is on the priority list, the higher its priority.
+ *
  * ============================================================================
-
  * Enemy Attack Animation
-
  * ============================================================================
  *
- 
- * 要为你的敌人设置独特的攻击动画，你可以使用这个标记：
+ * To give your enemies unique attack animations, you can use this notetag:
  *
- 
  * Enemy Notetag:
-
- * <Attack Animation: x>
-
- * 将 x 替换为你希望设置为敌人默认攻击动画的战斗动画ID。
-   *
-
+ *   <Attack Animation: x>
+ *   Replace x with the ID of the battle animation you wish to set as the
+ *   enemy's default attack animation.
+ *
  * ============================================================================
-
  * Automatic State Removal Conditions
-
  * ============================================================================
  *
- 
- * 默认情况下，RPG Maker MV 的战斗系统在三种不同的条件下会自动移除状态：无、动作结束、回合结束。
-  *
-
- * None and Turn End 按照预期正常工作。然而，Action End 的状态在战斗者动作开始时就被移除了，而不是在动作结束时。现在已经更改并更新为仅在战斗者的动作结束时移除状态。
-  *
-
- * 现在添加了两个新的自动条件：动作开始和回合开始。  
-  可以使用以下备注标签来添加和实现这些条件：
-
- * *
-
+ * By default, RPG Maker MV's battle system has automatic state removal under
+ * three different conditions: none, action end, turn end.
+ *
+ * None and Turn End are working as intended. However, Action End, however, had
+ * the states removed at the start of the battler's action rather than the end.
+ * This is changed and updated to occur only at the end of a battler's action.
+ *
+ * Two more automatic conditions are now added: Action Start and Turn Start.
+ * These can be added and implemented using the following notetags:
+ *
  * State Notetags:
-
- * <Action Start: x>
-
- * <Action Start: x to y>
-
- * 这将导致该状态在动作开始时更新剩余回合数。x 是该状态持续的回合数。如果使用 x 到 y，应用该状态时，状态将会在 x 到 y 之间的随机回合数后被移除。
-   *
-
- * <Turn Start: x>
-
- * <Turn Start: x to y>
-
- * 这将导致该状态在战斗回合开始时更新剩余回合数。x 是该状态持续的回合数。如果使用 x 到 y，应用该状态时，状态将会在 x 到 y 之间的随机回合数后被移除。
-   *
-
- * 带有“行动结束”特性的状态具有一个独特的特点：如果该状态的施法者是当前的激活战斗者（目标），并且该状态被应用于用户自身时，用户将获得一个“免费回合”。这个“免费回合”是为了避免用户在该回合失去1个回合的持续时间，因为在“行动结束”时机下，用户会失去在该回合内处于该状态的效果。
-  *
-
+ *   <Action Start: x>
+ *   <Action Start: x to y>
+ *   This will cause this state to update its turns remaining at the start of
+ *   an action. x is the number of turns it will last. If you use x to y, upon
+ *   applying the state, the state will be removed a random number of turns
+ *   from x to y.
+ *
+ *   <Turn Start: x>
+ *   <Turn Start: x to y>
+ *   This will cause the state to update its turns remaining at the start of a
+ *   battle turn. x is the number of turns it will last. If you use x to y,
+ *   upon applying the state, the state will be removed a random number of
+ *   turns from x to y.
+ *
+ * States with Action End have a unique trait to them where if the caster of
+ * the state is the current active battler (subject) and if the state is then
+ * applied on the user itself, they will gain a 'free turn'. The 'free turn' is
+ * to mitigate the user from losing 1 duration of the turn since with an Action
+ * End timing, they would lose the benefit of being under the state for that
+ * turn's timing.
+ *
  * ============================================================================
-
  * Action Sequences
-
  * ============================================================================
  *
- 
- * Yanfly Engine 插件 - 战斗引擎核心包含了使用自定义动作序列的功能。动作序列是游戏为创建自定义技能（无论是视觉上还是机制上）所用的基本指令。然而，战斗引擎核心仅包含最基本的动作序列，因此如何创建自定义动作序列的说明将会包含在未来扩展插件的帮助文件中。
-  *
-
+ * The Yanfly Engine Plugins - Battle Engine Core includes the capability of
+ * using custom action sequences. Action sequences are basic instructions for
+ * the game to creating a customized skill both visually and mechanically.
+ * The Battle Engine Core, however, will only include the most basic of action
+ * sequences so the instructions on how to create a custom action sequence will
+ * be included in the Help file on future extension plugins for this plugin.
+ *
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.50:
-
  * - Action sequences allow for unlimited arguments now.
-   *
-
+ *
  * Version 1.49:
-
  * - Added failsafe for 'furthestRight()' errors.
-   *
-
+ *
  * Version 1.48:
-
  * - Optimization update.
-   *
-
+ *
  * Version 1.47:
-
  * - Bypass the isDevToolsOpen() error when bad code is inserted into a script
-
  * call or custom Lunatic Mode code segment due to updating to MV 1.6.1.
  *
- 
  * Version 1.46:
-
  * - Updated for RPG Maker MV version 1.6.1.
-   *
-
+ *
  * Version 1.45:
-
  * - Updated for RPG Maker MV version 1.5.0.
-   *
-
+ *
  * Version 1.44:
-
  * - Fixed a bug where the enemy name windows disappear if you change scenes
-
  * mid-way through battle and return to it.
  *
- 
  * Version 1.43b:
-
  * - Bug fixed to prevent crash if non-existent actions are used.
-
  * - Optimization update.
-   *
-
+ *
  * Version 1.42:
-
  * - Optimization update.
-   *
-
+ *
  * Version 1.41:
-
  * - Fixed a bug that allowed certain sprites to remain in the active pool
-
  * while party members were removed midway through battle.
  *
- 
  * Version 1.40:
-
  * - Updated for RPG Maker MV version 1.3.2.
-   *
-
+ *
  * Version 1.39c:
-
  * - Fixed a bug that caused dead actors to not be a part of action sequence
-
  * targeting for "Not Focus".
-
  * - Optimization update.
-
  * - Updated "queueForceAction" to utilize both numbers and actual targets.
-   *
-
+ *
  * Version 1.38a:
-
  * - Optimization update.
-
  * - Compatibility update for Selection Control v1.08.
-
  * - Bug fixed for mirrored animations on enemies.
-   *
-
+ *
  * Version 1.37:
-
  * - Fixed a bug where if the enemy's size is too small, the enemy's name
-
  * during selection will be cut off.
  *
- 
  * Version 1.36d:
-
  * - Made an update for the battle background image snaps when there is no
-
  * battleback being used. This will prevent the player party and enemy troop
-
  * from appearing in the background snapshot when entering menus mid-battle.
-
  * - 'Death Break' action sequence now only triggers upon dead status and not
-
  * an 'or 0 HP' condition.
-
  * - Updated Forced Action sequencing for more efficiency.
-
  * - 'Action Times+' traits now work properly for DTB again.
-
  * - Optimized message displaying for battle log.
-
  * - Optimized z sorting algorithm for sprites.
-   *
-
+ *
  * Verison 1.35d:
-
  * - Scopes that target a dead ally will automatically target the first dead
-
  * ally now. Scopes that target all dead allies will lock onto the first dead
-
  * ally. This will hopefully provide less confusion amongst playing.
-
  * - Added anti-crash measure for sprite bitmaps.
-
  * - Added anti-crash measure for faux actions.
-
  * - Added anti-crash measure to prevent non-existant animations from playing.
-
  * - Added a check that prevents hidden battlers from appearing when using
-
  * certain action sequences.
  *
- 
  * Version 1.34a:
-
  * - Fixed a bug where 'NOT FOCUS' targets were not including dead members.
-
  * - Fixed a bug where using NOT FOCUS would cause dead targets to be visible.
-   *
-
+ *
  * Version 1.33:
-
  * - Updated for RPG Maker MV version 1.1.0.
-   *
-
+ *
  * Version 1.32d:
-
  * - Fixed a bug that caused a crash when an actor died.
-
  * - Added a motion engine to be used for future plugins.
-
  * - Preparation for a future plugin.
-
  * - <Anchor X: y.z> and <Anchor Y: y.z> notetags for actors are now extended
-
  * to actors, classes, weapons, armors, and states.
-
  * - Added <Display Text: x> and <Display Icon: x> notetags for skills and
-
  * items. These notetags will alter the display name shown and icon shown
-
  * respectively while performing a skill.
-
  * - Switched Magic Reflect checking order with Counterattack checking order.
-
  * This is to give priority to reflected actions over countered actions.
  *
- 
  * Version 1.31b:
-
  * - States with Action End now have a unique trait to them where if the caster
-
  * of the state is the current active battler (subject) and if the state is
-
  * then applied on the user itself, they will gain a 'free turn'. The 'free
-
  * turn' is to mitigate the user from losing 1 duration of the turn since with
-
  * an Action End timing, they would lose the benefit of being under the state
-
  * for that turn's timing.
-
  * - Added failsafes for Free Turns in case other plugins have overwritten the
-
  * on battle start functions.
-
  * - Added a compatibility update to Animated SV Enemies for dead motion.
-   *
-
+ *
  * Version 1.30:
-
  * - Optimization update.
-
  * - Fixed a bug that prevented added state effects be unable to apply if they
-
  * are an added Death state.
-
  * - Battlelog lines are now able to display text codes.
-   *
-
+ *
  * Version 1.29:
-
  * - Fixed a bug with the 'else if' action sequences not working in the right
-
  * order of sequence conditions.
  *
- 
  * Version 1.28d:
-
  * - Fixed a bug if instant casting a skill that would make an opponent battler
-
  * to force an action to end incorrectly. Thanks to DoubleX for the fix.
-
  * - Fixed a bug with mouse over not working properly.
-
  * - Fixed a bug regarding forced actions that will cause the battle to freeze
-
  * if the forced action causes the main active subject to leave the battle.
-
  * - Fixed a bug with timed states not updating their turns properly.
-
  * - Changed priority of IF action sequences to higher to no longer interfere
-
  * other action sequences.
  *
- 
  * Version 1.27:
-
  * - Mechanic change. This will only affect those using turn-based state timing
-
  * mechanics. Turn End state updates are now shifted from Turn End to occur at
-
  * Regeneration timing to have a more synchronized aspect. The timings are very
-
  * close so there's next to no notice in difference. Buff turn updates are also
-
  * moved to the regeneration timing, too.
  *
- 
  * Version 1.26:
-
  * - Added 'Mouse Over' parameter to Selection Help. This parameter enables
-
  * mouse users to simply hover over the enemy to select them rather than having
-
  * to click an enemy twice to select them.
  *
- 
  * Version 1.25f:
-
  * - Added failsafes for Forced Action queues.
-
  * - Added 'Show Select Box' parameter when selecting enemies.
-
  * - Fixed a bug that caused End Turn events to not function properly.
-
  * - Battle animations, by default, are positioned relative to the base bitmap
-
  * for its target sprite. However, actor sprites do not have a base bitmap and
-
  * therefore, battle animations, regardless of position, will always target the
-
  * actor sprite's feet. This update now gives actor sprites a base bitmap.
-
  * - Readjusted sprite width and sprite height calculations.
-
  * - Added a failsafe for when no sideview actor graphics are used.
-   *
-
+ *
  * Version 1.24:
-
  * - Implemented a Forced Action queue list. This means if a Forced Action
-
  * takes place in the middle of an action, the action will resume after the
-
  * forced action finishes rather than cancels it out like MV does.
-
  * 
-
  * Version 1.23:
-
  * - Fixed a bug that didn't regenerate HP/MP/TP properly for tick-based.
-   *
-
+ *
  * Version 1.22:
-
  * - Fixed a bug within MV that caused Forced Actions at Turn End to prompt and
-
  * trigger all turn-end related activities (such as regeneration and state turn
-
  * updating).
-
  * - Made a mechanic change so that Action Start and Action End state turns do
-
  * not update their turns through forced actions.
  *
- 
  * Version 1.21:
-
  * - Fixed a bug where states Action End weren't going down properly with DTB.
-   *
-
+ *
  * Version 1.20:
-
  * - Fixed a bug where revived actors using instant cast aren't properly set to
-
  * use actions immediately.
  *
- 
  * Version 1.19:
-
  * - Added <Attack Animation: x> notetag for enemies.
-
  * - Added 'AI Self Turns' for Tick-Based Battles. Enemies can now have their
-
  * A.I. revolve around their own individual turns rather than the battle's.
-
  * - Mechanic change for states. Following suit with the change to Action End
-
  * removal, there are now two more conditions added: Action Start, Turn Start.
-
  * - Added <Action Start: x>, <Action Start: x to y>, <Turn Start: x>, and
-
  * <Turn Start: x to y> notetags for automatic state removal.
  *
- 
  * Version 1.18:
-
  * - Fixed a bug with irregular targeting scopes.
-
  * - Fixed an MV-related bug with Recover All event not refreshing battlers.
-
  * 
-
  * Version 1.17b:
-
  * - Fixed a bug with action end states to remove multiple at once.
-
  * - Fixed a visual error with flinching sprites.
-
  * - Added 'Current Max' parameter to change HP current/max display in battle.
-
  * - Mechanic change for states that update on Action End to end at the end of
-
  * a battler's turn instead of at the start.
-
  * - Began preparations for another battle system.
-   *
-
+ *
  * Version 1.16:
-
  * - Fixed an issue with mirrored enemies having mirrored state icons.
-   *
-
+ *
  * Version 1.15a:
-
  * - Fixed a bug revolving the status window not updating.
-
  * - Updated default home position formula to better fit other party sizes.
-
  * New Home Position X:
-
- * screenWidth - 16 - (maxSize + 2) * 32 + index * 32
-
+ *   screenWidth - 16 - (maxSize + 2) * 32 + index * 32
  * New Home Position Y:
-
- * screenHeight - statusHeight - maxSize * 48 + (index+1) * 48 - 16
-   *
-
+ *   screenHeight - statusHeight - maxSize * 48 + (index+1) * 48 - 16
+ *
  * Version 1.14:
-
  * - Fixed a bug with Forced Actions locking out the battle.
-
  * - New mechanic: For tick-based battle systems, states with action-end will
-
  * go down in turns based on how many actions took place for the actor instead.
-
  * Previously, they were indistinguishable from states with Turn End removal.
-
  * - New mechanic: Using Instant Skills/Items from YEP_InstantCast.js will also
-
  * cause states with action-end to go down in turns upon using actions.
  *
- 
  * Version 1.13a:
-
  * - Fixed a bug that made battlebacks disappear.
-
  * - Reworked visual enemy selection.
-
  * - Victory phase doesn't immediately display level up changes in battle
-
  * status window.
-
  * - Fixed a bug with the visual enemy select showing dead enemy names.
-   *
-
+ *
  * Version 1.12b:
-
  * - If the Battle HUD has been hidden for whatever reason during the victory
-
  * sequence, it will be returned.
-
  * - Added <speed: +x> and <speed: -x> notetags to break past editor limits.
-
  * - Added new conditions where the battle won't end until all action sequences
-
  * have been fulfilled.
  *
- 
  * Version 1.11:
-
  * - Fixed a bug that didn't show HP/MP Regeneration.
-   *
-
+ *
  * Version 1.10:
-
  * - Removed immortal state dependancy. Immortality is now its own setting.
-
  * - Added more abbreviated variables for action speed calculation.
-
  * - Fixed a bug where all-scope attacks would reveal Appear-Halfway enemies.
-
  * - Fixed a bug where the battle wouldn't end if the final enemy was killed
-
  * by state damage.
  *
- 
  * Version 1.09:
-
  * - Fixed a undefined actor bug for refreshing the status window.
-
  * - Added 'Show Shadows' parameter to the plugin settings.
-
  * - Reworked the default action sequences so that forced actions do not appear
-
  * on top of each other and party-heal animations occur simultaneously.
  *
- 
  * Version 1.08:
-
  * - Fixed a bug where battlers gaining HP/MP in the damage formula for
-
  * themselves wouldn't trigger popups.
-
  * - Fixed a bug where if the party failed to escape from battle, states that
-
  * would be removed by battle still get removed. *Fixed by Emjenoeg*
-
  * - Fixed a bug where instant death skills didn't work.
-
  * - Changed Sprite Priority settings to decide whether actors, enemies, or
-
  * neither would always be on top.
  *
- 
  * Version 1.07:
-
  * - Optimized status window to refresh at a minimum.
-
  * - Set up frame work for future plugins:
-
  * - Added 'Escape Ratio' and 'Fail Escape Boost' to parameters to allow users
-
  * to set the escape ratio they want.
-
  * - Added 'Front Sprite Priority' and 'Side Sprite Priority' to parameters to
-
  * dictate if actor sprites are always on top.
-
  * - Added 'Tick-Settings' category for tick-based battle systems.
-   *
-
+ *
  * Version 1.06:
-
  * - Fixed a bug that causes dead actors at the start of battle to not spawn.
-
  * - Fixed a bug where the help window on an empty slot would show the
-
  * previous skill's message.
  *
- 
  * Version 1.05:
-
  * - Added new target typing: Character X, which allows you to select
-
  * specifically the actor with an actor ID of X if he/she/it is in the party.
-
  * - Fixed a bug that prevented Miss and Evade popups from showing.
-   *
-
+ *
  * Version 1.04:
-
  * - Fixed a bug where popups didn't show under certain animation types.
-
  * - Fixed certain battler motions from not refreshing correctly.
-
  * - Actions with no scope will not trigger the confirmation selection window.
-   *
-
+ *
  * Version 1.03:
-
  * - Added 'Wait for Effect' action sequence.
-
  * - Actions now wait for effects (such as collapsing) to be done before
-
  * continuing on with battle or to end battle.
  *
- 
  * Version 1.02:
-
  * - Fixed a bug where the help window would retain descriptions on no skills.
-
  * - Synched up weapons with actor sprites so they would occur simultaneously.
-
  * - Fixed an issue where requesting certain motions from enemies that don't
-
  * exist would cause them to crash.
  *
- 
  * Version 1.01:
-
  * - Skills and items that affect both HP and MP will now show popups for both.
-   *
-
+ *
  * Version 1.00:
-
  * - Finished plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -2129,7 +1325,7 @@ DataManager.processMELODYNotetags = function(group) {
 
     var actionType = 0;
     this.setDefaultActions(obj);
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:SETUP ACTION|setup)>/i)) {
@@ -2269,7 +1465,7 @@ DataManager.processBECNotetags1 = function(group) {
     if (obj.hitType === 0) obj.castAnimation = Yanfly.Param.CastCertHit;
     if (obj.hitType === 1) obj.castAnimation = Yanfly.Param.CastPhysical;
     if (obj.hitType === 2) obj.castAnimation = Yanfly.Param.CastMagical;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -2290,7 +1486,7 @@ DataManager.processBECNotetags2 = function(group) {
 
     obj.battleDisplayText = obj.name;
     obj.battleDisplayIcon = obj.iconIndex;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -2326,7 +1522,7 @@ DataManager.processBECNotetags3 = function(group) {
     var notedata = obj.note.split(/[\r\n]+/);
 
     obj.attackAnimationId = Yanfly.Param.EnemyAtkAni;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -2344,7 +1540,7 @@ DataManager.processBECNotetags4 = function(group) {
 
     obj.reflectAnimationId = 0;
     obj.spriteCannotMove = false;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -2365,7 +1561,7 @@ DataManager.processBECNotetags5 = function(group, isActor) {
       obj.anchorX = Yanfly.Param.BECAnchorX;
       obj.anchorY = Yanfly.Param.BECAnchorY;
     }
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:ANCHOR X):[ ](\d+)[.](\d+)>/i)) {
@@ -3401,7 +2597,7 @@ BattleManager.makeActionTargets = function(string) {
               continue;
             }
           }
-    
+
           targets.push(target);
         }
       }

@@ -3,146 +3,142 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.0) 在标题屏幕上添加多个层。
+ * @plugindesc (v1.0) Adiciona multiplas camadas na tela de título.
  * @author Moghunter
  *
  * @param Screen Movement
- * @desc 启用屏幕移动动画。
+ * @desc Ativar animação de movimento da tela.
  * @default false
  *
  * @param Screen Move Speed
- * @desc 运动速度。
+ * @desc Velocidade de movimento.
  * @default 1
  *
  * @param Screen Move Duration
- * @desc 改变方向的时间。
+ * @desc Tempo para mudar de direção.
  * @default 160
  *
  * @param ---------------------------------------------------------------------
  * 
  * @param L1 Visible
- * @desc 激活图层。
+ * @desc Ativar Camada.
  * @default true
  *
  * @param L1 Mode
- * @desc 图层类型定义。
+ * @desc Definição do tipo de Camada.
  * 0 - Scrolling    1 - Static
  * @default 1
  *
  * @param L1 File Name
- * @desc 文件名定义。
+ * @desc Definição do nome do arquivo.
  * @default Layer1
  *
  * @param L1 Z Index
- * @desc 层的Z优先级。
+ * @desc Prioridade Z da camada.
  * @default 0
  *
  * @param L1 X-axis / Scroll
- * @desc 模式0 - 横向滚动  模式1 - X轴位置
+ * @desc Mode 0 - Scroll X    Mode 1 - Position X-Axis.
  * @default 0
  *
  * @param L1 Y-axis / Scroll
- * @desc 模式0 - 纵向滚动  模式1 - Y轴位置
+ * @desc Mode 0 - Scroll Y    Mode 1 - Position Y-Axis.
  * @default 0
  *
  * @param L1 Blend Mode
- * @desc Blend的定义。
+ * @desc Definição de blend. 
  * 0 - Normal    1- Add    2 - Substract
  * @default 0
  *
  * @param L1 Transition Time
- * @desc 过渡时间的定义。
+ * @desc Definição de tempo de transição.
  * @default 0
  *
  * @param L1 Animated
- * @desc 启用帧动画。
+ * @desc Ativar animação de frames.
  * @default true
-    *
+ *
  * @param L1 Frames
- * @desc 动画帧数。
+ * @desc Numero de frames de animação.
  * @default 4
  *
  * @param L1 Animation Speed
- * @desc 动画速度。
+ * @desc Velocidade de animação.
  * @default 20
  *
  * @param ---------------------------------------------------------------------
  *
  * @param L2 Visible
- * @desc 启用层
+ * @desc Ativar Camada.
  * @default true
  *
  * @param L2 Mode
- * @desc 层类型定义
+ * @desc Definição do tipo de Camada.
  * 0 - Scrolling    1 - Static
  * @default 0
  *
  * @param L2 File Name
- * @desc 文件名定义
+ * @desc Definição do nome do arquivo.
  * @default Layer2
-    *
+ *
  * @param L2 Z Index
- * @desc 层的Z优先级
+ * @desc Prioridade Z da camada.
  * @default 1
  *
  * @param L2 X-axis / Scroll
  * @desc Mode 0 - Scroll X    Mode 1 - Position X-Axis.
-* 模式0 - 滚动X轴
-    模式1 - 位置X轴
  * @default 0.5
  *
  * @param L2 Y-axis / Scroll
  * @desc Mode 0 - Scroll Y    Mode 1 - Position Y-Axis.
- * 模式0 - 滚动Y轴
-    模式1 - 位置Y轴
  * @default 0
  *
  * @param L2 Blend Mode
- * @desc 混合的定义。
+ * @desc Definição de blend. 
  * 0 - Normal    1- Add    2 - Substract
  * @default 0
  *
  * @param L2 Transition Time
- * @desc 过渡时间的定义。
+ * @desc Definição de tempo de transição.
  * @default 0
  *
  * @param L2 Animated
- * @desc 启用帧动画。
+ * @desc Ativar animação de frames.
  * @default false
  *
  * @param L2 Frames
- * @desc 动画帧数。
+ * @desc Numero de frames de animação.
  * @default 4
  *
  * @param L2 Animation Speed
- * @desc 动画速度。
+ * @desc Velocidade de animação.
  * @default 20
  *
  * @param ---------------------------------------------------------------------
  *
  * @param L3 Visible
- * @desc 启用图层。
+ * @desc Ativar Camada.
  * @default false
  *
  * @param L3 Mode
- * @desc 图层类型定义。
+ * @desc Definição do tipo de Camada.
  * 0 - Scrolling    1 - Static
  * @default 1
  *
  * @param L3 File Name
- * @desc 文件名定义。
+ * @desc Definição do nome do arquivo.
  * @default Layer3
  *
  * @param L3 Z Index
- * @desc 层的Z优先级。
+ * @desc Prioridade Z da camada.
  * @default 2
  *
  * @param L3 X-axis / Scroll
- * @desc 模式0 - 滚动X轴    模式1 - 位置X轴。
+ * @desc Mode 0 - Scroll X    Mode 1 - Position X-Axis.
  * @default 0
  *
  * @param L3 Y-axis / Scroll
- * @desc 模式0 - 滚动Y轴    模式1 - 位置Y轴。
+ * @desc Mode 0 - Scroll Y    Mode 1 - Position Y-Axis.
  * @default 0
  *
  * @param L3 Blend Mode
@@ -510,21 +506,21 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在标题屏幕上添加多个层。
+ * Adiciona multiplas camadas na tela de título.
  *
  * =============================================================================
  * UTILIZAÇÃO
  * =============================================================================
- * 将图片保存到文件夹 /img/titles1/
+ * Graves as images na pasta /img/titles1/
  *
  * =============================================================================
  * ANIMATED (Frames)
  * =============================================================================
- * 要启用逐帧动画功能，请激活插件参数。
+ * Para ativar a função animção por frames ative o plugin parameter
  *
  * LX Animated
  * 
- * 帧的图像应遵循以下规范。
+ * As imagens dos frames devem seguir a seguinte norma.
  *
  * FILE_NAME + _ID.png
  *
@@ -536,7 +532,7 @@
  * Layer3.png
  * ...
  *
-  */
+ */
 
 //=============================================================================
 // ** PLUGIN PARAMETERS
@@ -607,7 +603,7 @@ Scene_Title.prototype.createBackground = function() {
 	if (!this._titleField) {this.createTitleField()};
 	this.createBackgroundEX();
 };
-
+  
 //==============================
 // * Create Title Field
 //==============================
@@ -719,7 +715,7 @@ Scene_Title.prototype.update = function() {
 	_mog_title_background_update.call(this);
     if (this._backgroundEX && this._backWave) {this.updateBackWave()};
 };
-
+  
 
 //=============================================================================
 // ** Title Background

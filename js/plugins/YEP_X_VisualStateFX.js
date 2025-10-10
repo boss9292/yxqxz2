@@ -12,7 +12,8 @@ Yanfly.VSFX.version = 1.03;
 
 //=============================================================================
  /*:
- * @plugindesc v1.02 (Req YEP_BattleEngineCore & YEP_BuffsStatesCore) 为你的状态添加视觉效果。
+ * @plugindesc v1.02 (Req YEP_BattleEngineCore & YEP_BuffsStatesCore) Adds
+ * visual effects to your states.
  * @author Yanfly Engine Plugins
  *
  * @param ---Actors---
@@ -23,7 +24,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在演员的头上显示状态叠加层吗？
+ * @desc Show state overlay over the head of actors?
  * YES - true     NO - false     Default: true
  * @default true
  *
@@ -32,7 +33,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在演员头上显示状态图标吗？
+ * @desc Show state icons over the head of actors?
  * YES - true     NO - false     Default: false
  * @default true
  *
@@ -41,7 +42,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在演员身上显示状态动画吗？
+ * @desc Show state animations on the actors?
  * YES - true     NO - false
  * @default true
  *
@@ -53,7 +54,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在敌人的头部上方显示状态覆盖层吗？
+ * @desc Show state overlay over the head of enemies?
  * YES - true     NO - false     Default: false
  * @default true
  *
@@ -62,7 +63,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在敌人的头部上方显示状态图标吗？
+ * @desc Show state icons over the head of enemies?
  * YES - true     NO - false     Default: true
  * @default true
  *
@@ -71,7 +72,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 在敌人身上显示状态动画吗？
+ * @desc Show state animations on the enemies?
  * YES - true     NO - false
  * @default true
  *
@@ -83,7 +84,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 允许状态动画使用目标闪烁效果吗？
+ * @desc Allow state animations to use target flash effects?
  * YES - true     NO - false
  * @default true
  *
@@ -92,7 +93,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 允许状态动画使用屏幕闪烁效果吗？
+ * @desc Allow state animations to use screen flash effects?
  * YES - true     NO - false
  * @default false
  *
@@ -101,7 +102,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 允许状态动画使用隐藏目标效果吗？
+ * @desc Allow state animations to use hide target effects?
  * YES - true     NO - false
  * @default false
  *
@@ -110,7 +111,7 @@ Yanfly.VSFX.version = 1.03;
  * @type boolean
  * @on YES
  * @off NO
- * @desc 允许状态动画使用音效吗？
+ * @desc Allow state animations to use sound effects?
  * YES - true     NO - false
  * @default false
  *
@@ -119,19 +120,25 @@ Yanfly.VSFX.version = 1.03;
  * Introduction
  * ============================================================================
  *
- * 此插件需要 YEPBattleEngineCore 和 YEPBuffsStatesCore。
-  请确保此插件位于插件列表中的这两个插件下方。
- * *
- * 如果您正在运行 YEPXAnimatedSVEnemies，请将此插件放在插件列表中 YEPXAnimatedSVEnemies 下面，以获得更好的兼容性。
-  *
- * 状态是战斗系统中最重要的部分之一。因此，将正确的信息传达给玩家至关重要。RPG Maker MV 确实会向玩家传达关于各种状态和效果的信息，但这远远不够完美。这个插件允许您添加更多关于状态的细节和视觉效果，以便更好地传达数据。
-  *
+ * This plugin requires YEP_BattleEngineCore and YEP_BuffsStatesCore.
+ * Make sure this plugin is located under both plugins in the plugin list.
+ *
+ * If you are running YEP_X_AnimatedSVEnemies, place this plugin under
+ * YEP_X_AnimatedSVEnemies on the plugin list for extra compatibility.
+ *
+ * States are amongst one of the most important aspects of the battle system.
+ * Therefore, relaying proper information to the player is extremely important.
+ * RPG Maker MV does relay information to the player about the various states
+ * and effects, but it is far from perfect. This plugin allows you to add more
+ * detail and visual effects regarding states to relay proper data.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 您可以使用以下注释标签为您的状态提供不同的视觉效果。
-  *
+ * You can use the following notetags to give different various visual effects
+ * for your states.
+ *
  * State Notetags:
  *
  *   <State Motion: Walk>
@@ -152,11 +159,18 @@ Yanfly.VSFX.version = 1.03;
  *   <State Motion: Abnormal>
  *   <State Motion: Sleep>
  *   <State Motion: Dead>
- * - 这允许您在角色受到此状态影响时设置自定义动作。如果一个角色有多个具有自定义动作的状态，那么优先级将根据数据库中该状态的优先级号码来确定，优先使用优先级最高的状态的自定义动作注释标签。
-     *
+ *   - This allows you to set a custom motion when the battler is affected by
+ *   this state. If a battler has multiple states with custom motions, then
+ *   priority will go to the state with the highest priority number (in the
+ *   database) with this state motion notetag.
+ *
  *   <State Animation: x>
- * - 如果一个角色受到带有此注释标签的状态影响，那么在战斗中该角色将播放一个重复的动画x。如果一个角色受到多个带有此注释标签的状态影响，那么优先级将根据数据库中该状态的优先级号码来确定，优先使用优先级最高的状态的动画注释标签。
-     *
+ *   - If a battler is affected by a state with this notetag, then a repeating
+ *   animation x will play on the battler while in battle. If a battler is
+ *   affected by multiple states with this notetag, then priority will go to
+ *   the state with the highest priority number (in the database) with this
+ *   state animation notetag.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -174,7 +188,7 @@ Yanfly.VSFX.version = 1.03;
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_BattleEngineCore && Imported.YEP_BuffsStatesCore) {
 
@@ -220,7 +234,7 @@ DataManager.isDatabaseLoaded = function() {
     this.processVSFXNotetags1($dataStates);
     Yanfly._loaded_YEP_X_VisualStateFX = true;
   }
-
+  
   return true;
 };
 
@@ -231,7 +245,7 @@ DataManager.processVSFXNotetags1 = function(group) {
 
     obj.stateMotion = undefined;
     obj.stateAnimationId = 0;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:CUSTOM MOTION|STATE MOTION):[ ](.*)>/i)) {

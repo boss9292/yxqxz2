@@ -12,42 +12,42 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 添加新功能到图片显示系统。
+ * Adiciona novas funções no sistema de mostrar imagens.
  * =============================================================================
- * 使用方法.
+ * UTILIZAÇÃO.
  * =============================================================================
- * 通过插件命令使用。
+ * Utilize os comandos através do Plugin Command.
  *
  * =============================================================================
  * * POSITIONS * 
  * =============================================================================
- * --- > 图片在播放器中的位置。 < ----
+ * --- > Posição da imagem no player. < ----
  *
  * picture_player_position : PICTURE_ID
  *
- * --- > 图片在事件中的位置。< ----
+ * --- > Posição da imagem no evento. < ----
  *
  * picture_event_position : PICTURE_ID : EVENT_ID
  *
- * --- > 地图中的固定位置。 < ----
+ * --- > Posição fixa no mapa. < ----
  *
  * picture_map_position : PICTURE_ID
  * 
  *
- * (备注：MOVE功能在位置效果中无法使用。)
+ * (NOTA - A função MOVE não funciona nos efeitos de Posição.)
  *
  * =============================================================================
  * * EFFECTS * 
  * ============================================================================= 
- * ---> 呼吸效果 < -----
+ * ---> Efeito Respirar < -----
  * 
  * picture_breath_effect : PICTURE ID : true
  *
- * ---> 漂浮效果 < -----
+ * ---> Efeito Flutuar < -----
  * 
  * picture_float_effect : PICTURE ID : true
  *
- * ---> 颤抖效果 < -----
+ * ---> Efeito Tremer < -----
  * 
  * picture_shake_effect : PICTURE ID : true : Power
  *
@@ -57,15 +57,15 @@
  * 
  * picture_animated : PICTURE_ID : NUMBER_OF_FRAMES : ANIMATION_SPEED
  *
- * (备注：图片的宽度由帧数决定。)
+ * (NOTA - A largura da imagem é dividida pelo numero de frames.)
  *
-  *
+ *
  * =============================================================================
  * * HISTÓRICO * 
  * =============================================================================  
  * (1.1) - Melhoria no efeito tremer.
  *
-  */
+ */
 
 //=============================================================================
 // ** PLUGIN PARAMETERS
@@ -98,17 +98,17 @@ Game_Interpreter.prototype.pluginCommand = function(command, args) {
 	  	$gameMap.events().forEach(function(event) {
 		if (!event._erased && event.eventId() === Number(args[3])) {
 	    	$gameScreen.picture(Number(args[1]))._positionData[0] = 2;
-	        $gameScreen.picture(Number(args[1]))._positionData[4] = args[3];
+            $gameScreen.picture(Number(args[1]))._positionData[4] = args[3];
 			$gameScreen.picture(Number(args[1]))._positionData[5] = $gameMap._mapId
 		};
-	    }, this); 
+        }, this); 
 		};
 	};
 	if (command === "picture_animated")  {
 		if ($gameScreen.picture(args[1]) && args[3]) {
 		   var frm = Math.min(Math.max(Number(args[3]),1),999);	
 		   var speed = args[5] ? args[5] : 20;
-	 	   $gameScreen.picture(Number(args[1]))._animeData = [true,frm,9999,0,speed];
+     	   $gameScreen.picture(Number(args[1]))._animeData = [true,frm,9999,0,speed];
 		};
 	};	
 	if (command === "picture_map_position")  { 

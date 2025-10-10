@@ -3,27 +3,27 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.9) 添加角色的HUD（头上显示）。
+ * @plugindesc (v1.9) Adiciona uma Hud com os parâmetros do personagem.
  * @author Moghunter
  *
  * @param Initial Visible
- * @desc 游戏开始时激活HUD。
+ * @desc Ativar a Hud no inicio do jogo.
  * @default true
  *
  * @param Hud X-Axis
- * @desc 定义HUD的X轴位置。
+ * @desc Definição da posição X-Axis da Hud.
  * @default 0
  *
  * @param Hud Y-Axis
- * @desc 定义HUD的Y轴位置。
+ * @desc Definição da posição Y-Axis da Hud.
  * @default 440
  *
  * @param Smart Fade
- * @desc 当HUD位于角色上方时，激活HUD透明度。
+ * @desc Ativa transparência na hud quando a hud estiver acima do personagem.
  * @default true
  *
  * @param Auto Fade
- * @desc 当消息窗口激活时，激活HUD透明度。
+ * @desc Ativa transparência na hud quando a janela de messagem estiver ativada.
  * @default true
  *
  * @param >> FACE ===================
@@ -31,19 +31,19 @@
  * @default  
  *
  * @param Face Visible
- * @desc 显示面部图像。
+ * @desc Apresentar a imagem da face.
  * @default true
  *
  * @param Face X-Axis
- * @desc 定义面部的X轴位置。
+ * @desc Definição da posição X-Axis da face.
  * @default 55
  *
  * @param Face Y-Axis
- * @desc 定义面部的Y轴位置。
+ * @desc Definição da posição Y-Axis da face.
  * @default 100
  *
  * @param Face Priority
- * @desc 面部优先级（0低，1高）。
+ * @desc Prioridade da Face. (0 Low - 1 High)
  * @default 1
  *
  * @param >> NAME ===================
@@ -51,27 +51,27 @@
  * @default
  *
  * @param Name Visible
- * @desc 显示角色名称。
+ * @desc Apresentar o nome do personagem.
  * @default true
  *
  * @param Name X-Axis
- * @desc 定义名称的X轴位置。
+ * @desc Definição da posição X-Axis do nome.
  * @default 5
  *
  * @param Name Y-Axis
- * @desc 定义名称的Y轴位置。
+ * @desc Definição da posição Y-Axis do nome.
  * @default 20 
  *
  * @param Name Font Size
- * @desc 定义名称的字体大小。
+ * @desc Definição do tamanho da fonte do nome.
  * @default 20
  *
  * @param Name Bold Size
- * @desc 定义轮廓的大小。
+ * @desc Definição do tamanho do contorno.
  * @default 4
  *
  * @param Name Font Italic
- * @desc 激活斜体字体。
+ * @desc Ativar fonte em itálico.
  * @default false
  *
  * @param >> HP ===================
@@ -79,94 +79,94 @@
  * @default 
  *
  * @param HP Meter Visible
- * @desc 显示HP计量器。
+ * @desc Apresentar o medidor de HP
  * @default true   
  *
  * @param HP Meter X-Axis
- * @desc 定义HP计量器的X轴位置。
+ * @desc Definição da posição X-Axis do medidor de HP.
  * @default 143
  *
  * @param HP Meter Y-Axis
- * @desc 定义HP计量器的Y轴位置。
+ * @desc Definição da posição Y-Axis do medidor de HP.
  * @default 85
  *
  * @param HP Meter Angle
- * @desc 计量器的角度。
+ * @desc Ángulo do medidor.
  * @default 0 
  *
  * @param HP Meter Flow Anime
- * @desc 在计量器上激活渐变动画。
-    - 图像的宽度必须是计量器的3倍。
+ * @desc Ativar animação de gradiente no medidor.
+ * É necessário que a imagem tenha 3x a largura do medidor.
  * @default true
  *
  * @param HP Number Visible
- * @desc 显示HP数字。
+ * @desc Apresentar o numero de HP
  * @default true
  *
  * @param HP Number Align
- * @desc 定义数字对齐方式。
+ * @desc Definição do alinhamento dos números.
  * 0 - Espquerda     1 - Centro       2 - Direita
  * @default 0
  *  
  * @param HP Number X-Axis
- * @desc 定义HP数字的X轴位置。
+ * @desc Definição da posição X-Axis do numero de HP.
  * @default 270
  *
  * @param HP Number Y-Axis
- * @desc 定义HP数字的Y轴位置。
+ * @desc Definição da posição Y-Axis do numero de HP.
  * @default 70
  * 
  * @param MaxHP Number Visible
- * @desc 显示最大HP数字。
+ * @desc Apresentar o numero de HP maximo.
  * @default false
  *
  * @param MaxHP Number X-Axis
- * @desc 定义最大HP数字的X轴位置。
+ * @desc Definição da posição X-Axis do numero de HP maximo.
  * @default 185
  *
  * @param MaxHP Number Y-Axis
- * @desc 定义最大HP数字的Y轴位置。
+ * @desc Definição da posição Y-Axis do numero de HP maximo.
  * @default 40
  *
  * @param HP Icon Visible
- * @desc 显示HP图标。
+ * @desc Apresentar o ícone de HP.
  * @default false
  *
  * @param HP Icon Half Mode
- * @desc 一个图标等于2点HP。
+ * @desc Um ícone equivale a 2 pontos de HP.
  * @default false
  *
  * @param HP Icon Max Colors
- * @desc 图标的颜色数量。
- * 图像将按颜色数量分割。
+ * @desc Quantidade de cores do ícone.
+ * A imagem será dividida pelo número de cores.
  * @default 2
  *
  * @param HP Icon Max Rows
- * @desc 每行图标的数量。
+ * @desc Quantidade de ícones por linha.
  * @default 10
  *
  * @param HP Icon Max Columns
- * @desc 行数。
+ * @desc Quantidade de linhas.
  * @default 2
  *
  * @param HP Icon X-Axis
- * @desc 图标的X轴数量。
+ * @desc Quantidade X-Axis dos ícones.
  * @default 143
  *
  * @param HP Icon Y-Axis
- * @desc 图标的Y轴数量。
+ * @desc Quantidade Y-Axis dos ícones.
  * @default 85
  *
  * @param HP Icon Space X
- * @desc 定义图标之间的水平间距。
+ * @desc Definição do espaço entre os ícones na horizontal.
  * @default 0
  *
  * @param HP Icon Space Y
- * @desc 定义图标之间的垂直间距。
+ * @desc Definição do espaço entre os ícones na vertical.
  * @default 0
  *
  * @param HP Icon Zoom Anime
- * @desc 激活最后一个图标的缩放动画。
+ * @desc Ativar a animação de zoom no último ícone.
  * @default true
  *
  * @param >> MP ===================
@@ -174,94 +174,94 @@
  * @default  
  *
  * @param MP Meter Visible
- * @desc 显示MP计量器。
+ * @desc Apresentar o medidor de MP
  * @default true   
  *
  * @param MP Meter X-Axis
- * @desc 定义MP计量器的X轴位置。
+ * @desc Definição da posição X-Axis do medidor de MP.
  * @default 160
  *
  * @param MP Meter Y-Axis
- * @desc 定义MP计量器的Y轴位置。
+ * @desc Definição da posição Y-Axis do medidor de MP.
  * @default 115
  *
  * @param MP Meter Angle
- * @desc  计量器的角度。
+ * @desc Ángulo do medidor.
  * @default 0
  *
  * @param MP Meter Flow Anime
- * @desc 在计量器上激活渐变动画。
-* 图像的宽度必须是计量器的3倍。
+ * @desc Ativar animação de gradiente no medidor.
+ * É necessário que a imagem tenha 3x a largura do medidor.
  * @default true
  *
  * @param MP Number Visible
- * @desc 显示MP数字。
+ * @desc Apresentar o numero de MP
  * @default true
  *
  * @param MP Number Align
- * @desc 定义数字对齐方式。
+ * @desc Definição do alinhamento dos números.
  * 0 - Espquerda     1 - Centro       2 - Direita
  * @default 0
  *  
  * @param MP Number X-Axis
- * @desc 定义MP数字的X轴位置。
+ * @desc Definição da posição X-Axis do numero de MP.
  * @default 287
  *
  * @param MP Number Y-Axis
- * @desc 定义MP数字的Y轴位置。
+ * @desc Definição da posição Y-Axis do numero de MP.
  * @default 100
  *
  * @param MaxMP Number Visible
- * @desc 显示最大MP数字。
+ * @desc Apresentar o numero de MP maximo.
  * @default false
  *
  * @param MaxMP Number X-Axis
- * @desc 定义最大MP数字的X轴位置。
+ * @desc Definição da posição X-Axis do numero de MP maximo.
  * @default 196
-    *
+ *
  * @param MaxMP Number Y-Axis
- * @desc 定义最大MP数字的Y轴位置。
+ * @desc Definição da posição Y-Axis do numero de MP maximo.
  * @default 78
  *
  * @param MP Icon Visible
- * @desc 显示MP图标。
+ * @desc Apresentar o ícone de MP.
  * @default false
  *
  * @param MP Icon Half Mode
- * @desc 一个图标等于2点MP。
+ * @desc Um ícone equivale a 2 pontos de MP.
  * @default false 
  * 
  * @param MP Icon Max Colors
- * @desc 图标的颜色数量。
- * 图像将按颜色数量分割。
+ * @desc Quantidade de cores do ícone.
+ * A imagem será dividida pelo número de cores.
  * @default 2
  *
  * @param MP Icon Max Rows
- * @desc 每行图标的数量。
+ * @desc Quantidade de ícones por linha.
  * @default 10
  *
  * @param MP Icon Max Columns
- * @desc 行数。
+ * @desc Quantidade de linhas.
  * @default 2
  *
  * @param MP Icon X-Axis
- * @desc 图标的X轴数量。
+ * @desc Quantidade X-Axis dos ícones.
  * @default 143
  *
  * @param MP Icon Y-Axis
- * @desc 图标的Y轴数量。
+ * @desc Quantidade Y-Axis dos ícones.
  * @default 120
  *
  * @param MP Icon Space X
- * @desc 定义图标之间的水平间距。
+ * @desc Definição do espaço entre os ícones na horizontal.
  * @default 0
  *
  * @param MP Icon Space Y
- * @desc 定义图标之间的垂直间距。
+ * @desc Definição do espaço entre os ícones na vertical.
  * @default 0
  *
  * @param MP Icon Zoom Anime
- * @desc 激活最后一个图标的缩放动画。
+ * @desc Ativar a animação de zoom no último ícone.
  * @default true
  * 
  * @param >> TP ===================
@@ -269,94 +269,94 @@
  * @default  
  *
  * @param TP Meter Visible
- * @desc 显示TP计量器。
+ * @desc Apresentar o medidor de TP
  * @default true   
  *
  * @param TP Meter X-Axis
- * @desc 定义TP计量器的X轴位置。
+ * @desc Definição da posição X-Axis do medidor de TP.
  * @default 143
  *
  * @param TP Meter Y-Axis
- * @desc 定义TP计量器的Y轴位置。
+ * @desc Definição da posição Y-Axis do medidor de TP.
  * @default 145
  *
  * @param TP Meter Angle
- * @desc 计量器的角度。
+ * @desc Ángulo do medidor.
  * @default 0
  *
  * @param TP Meter Flow Anime
- * @desc在计量器上激活渐变动画。
-* 图像的宽度必须是计量器的3倍。
+ * @desc Ativar animação de gradiente no medidor.
+ * É necessário que a imagem tenha 3x a largura do medidor.
  * @default true
  *
  * @param TP Number Visible
- * @desc 显示TP数字。
+ * @desc Apresentar o numero de TP.
  * @default true   
  *
  * @param TP Number Align
- * @desc 定义数字对齐方式。
+ * @desc Definição do alinhamento dos números.
  * 0 - Espquerda     1 - Centro       2 - Direita
  * @default 0
  *
  * @param TP Number X-Axis
- * @desc 定义TP数字的X轴位置。
+ * @desc Definição da posição X-Axis do numero de TP.
  * @default 270
  *
  * @param TP Number Y-Axis
- * @desc 定义TP数字的Y轴位置。
+ * @desc Definição da posição Y-Axis do numero de TP.
  * @default 130
  *
  * @param MaxTP Number Visible
- * @desc 显示最大TP数字。
+ * @desc Apresentar o numero de TP maximo.
  * @default false
  *
  * @param MaxTP Number X-Axis
- * @desc 定义最大TP数字的X轴位置。
+ * @desc Definição da posição X-Axis do numero de TP maximo.
  * @default 185
  *
  * @param MaxTP Number Y-Axis
- * @desc 定义最大TP数字的Y轴位置。
+ * @desc Definição da posição Y-Axis do numero de TP maximo.
  * @default 116
  *
  * @param TP Icon Visible
- * @desc 显示TP图标。
+ * @desc Apresentar o ícone de TP.
  * @default false
  *
  * @param TP Icon Half Mode
- * @desc 一个图标等于2点TP。
+ * @desc Um ícone equivale a 2 pontos de TP.
  * @default false
  * 
  * @param TP Icon Max Colors
- * @desc 图标的颜色数量。
-* 图像将按颜色数量分割。
+ * @desc Quantidade de cores do ícone.
+ * A imagem será dividida pelo número de cores.
  * @default 2
  *
  * @param TP Icon Max Rows
- * @desc 每行图标的数量。
+ * @desc Quantidade de ícones por linha.
  * @default 10
  *
  * @param TP Icon Max Columns
- * @desc 行数。
+ * @desc Quantidade de linhas.
  * @default 2
  *
  * @param TP Icon X-Axis
- * @desc 图标的X轴数量。
+ * @desc Quantidade X-Axis dos ícones.
  * @default 143
  *
  * @param TP Icon Y-Axis
- * @desc 图标的Y轴数量。
+ * @desc Quantidade Y-Axis dos ícones.
  * @default 50
  *
  * @param TP Icon Space X
- * @desc 定义图标之间的水平间距。
+ * @desc Definição do espaço entre os ícones na horizontal.
  * @default 0
  *
  * @param TP Icon Space Y
- * @desc 定义图标之间的垂直间距。
+ * @desc Definição do espaço entre os ícones na vertical.
  * @default 0
  *
  * @param TP Icon Zoom Anime
- * @desc 激活最后一个图标的缩放动画。
+ * @desc Ativar a animação de zoom no último ícone.
  * @default true
  * 
  * @param >> EXP ===================
@@ -364,36 +364,36 @@
  * @default  
  *
  * @param EXP Meter Visible
- * @desc 显示EXP计量器。
+ * @desc Apresentar o medidor de EXP
  * @default true   
  *
  * @param EXP Meter X-Axis
- * @desc 定义EXP计量器的X轴位置。
+ * @desc Definição da posição X-Axis do medidor de EXP.
  * @default 127
  *
  * @param EXP Meter Y-Axis
- * @desc 定义EXP计量器的Y轴位置。
+ * @desc Definição da posição Y-Axis do medidor de EXP.
  * @default 173
  *
  * @param EXP Meter Angle
- * @desc 计量器的角度。
+ * @desc Ángulo do medidor.
  * @default 0
  *
  * @param Level Number Visible
- * @desc 显示等级数字。
+ * @desc Apresentar o numero de Level.
  * @default true   
  *
  * @param Level Number Align
- * @desc 定义数字对齐方式。
+ * @desc Definição do alinhamento dos números.
  * 0 - Espquerda     1 - Centro       2 - Direita
  * @default 1
  * 
  * @param Level Number X-Axis
- * @desc 定义等级数字的X轴位置。
+ * @desc Definição da posição X-Axis do numero de Level.
  * @default 65
  *
  * @param Level Number Y-Axis
- * @desc 定义等级数字的Y轴位置。
+ * @desc Definição da posição Y-Axis do numero de Level.
  * @default 153
  *
  * @param >> STATES ===================
@@ -401,15 +401,15 @@
  * @default 
  *
  * @param States Visible
- * @desc 显示条件数字。
+ * @desc Apresentar o numero as condições.
  * @default true   
  *
  * @param States X-Axis
- * @desc 定义条件数字的X轴位置。
+ * @desc Definição da posição X-Axis das condições.
  * @default 5
  *
  * @param States Y-Axis
- * @desc 定义条件数字的Y轴位置。
+ * @desc Definição da posição Y-Axis das condições.
  * @default 64
  *
  * @help  
@@ -418,8 +418,9 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 添加带有角色参数的HUD。
-* 需要以下文件。（img/actorhud/）
+ * Adiciona uma Hud com os parâmetros do personagem.
+ * Serão necessários os arquivos. (img/actorhud/)
+ *
  * HP_Meter.png
  * HP_Number.png
  * MP_Meter.png
@@ -431,7 +432,7 @@
  * EXP_Meter.png
  *
  * =============================================================================
- * 要命名战斗者的面部图像，只需按以下方式命名。
+ * Para nomear as faces dos battlers basta nomear da seguinte forma.
  *
  * Face_ + ACTOR_ID.png
  *
@@ -442,7 +443,7 @@
  * Face_3.png
  *
  * =============================================================================
- * 要隐藏或显示HUD，请通过以下代码使用。
+ * Para ocultar ou apresentar a hud use os códigos abaixo através do
  * PLUGIN COMMAND
  *
  * hide_actor_hud
@@ -468,7 +469,7 @@
  * (v1.1) - Correção de piscar a hud no modo ocultar a hud.
  *        
  */
-
+ 
 //=============================================================================
 // ** PLUGIN PARAMETERS
 //=============================================================================
@@ -477,134 +478,134 @@
 　　var Moghunter = Moghunter || {}; 
 
   　Moghunter.parameters = PluginManager.parameters('MOG_ActorHud');
-
+   
     // HUD POSITION
-    Moghunter.ahud_pos_x = Number(Moghunter.parameters['Hud X-Axis'] || 0);
-    Moghunter.ahud_pos_y = Number(Moghunter.parameters['Hud Y-Axis'] || 440);
-    Moghunter.ahud_fade_limit = Number(Moghunter.parameters['Fade Max'] || 90);
-    
-    // FACE POSITION
-    Moghunter.ahud_face_visible = String(Moghunter.parameters['Face Visible'] || true);
-    Moghunter.ahud_face_shake = String(Moghunter.parameters['Face Shake Animation'] || true);
-    Moghunter.ahud_face_zoom = String(Moghunter.parameters['Face Zoom Animation'] || true);
-    Moghunter.ahud_face_animated = String(Moghunter.parameters['Face Frame Animation'] || false);
-    Moghunter.ahud_face_pos_x = Number(Moghunter.parameters['Face X-Axis'] || 55);
-    Moghunter.ahud_face_pos_y = Number(Moghunter.parameters['Face Y-Axis'] || 100);
-    Moghunter.ahud_face_priority = Number(Moghunter.parameters['Face Priority'] || 1);
-    
-    // NAME POSITION
-    Moghunter.ahud_name_visible = String(Moghunter.parameters['Name Visible'] || true);
-    Moghunter.ahud_name_font_size = Number(Moghunter.parameters['Name Font Size'] || 20);
-    Moghunter.ahud_name_font_bold_size = Number(Moghunter.parameters['Name Bold Size'] || 4);
-    Moghunter.ahud_name_font_italic = String(Moghunter.parameters['Name Font Italic'] || false);	
-    Moghunter.ahud_name_pos_x = Number(Moghunter.parameters['Name X-Axis'] || 5);
-    Moghunter.ahud_name_pos_y = Number(Moghunter.parameters['Name Y-Axis'] || 20);	
-    
-    // HP ICON POSITION
-    Moghunter.ahud_hp_icon_visible = String(Moghunter.parameters['HP Icon Visible'] || 'false');
-    Moghunter.ahud_hp_icon_halfMode = String(Moghunter.parameters['HP Icon Half Mode'] || 'false');	
-    Moghunter.ahud_hp_icon_colorMax = Number(Moghunter.parameters['HP Icon Max Colors'] || 2);	 
-    Moghunter.ahud_hp_icon_rows = Number(Moghunter.parameters['HP Icon Max Rows'] || 10);
-    Moghunter.ahud_hp_icon_cols = Number(Moghunter.parameters['HP Icon Max Columns'] || 2);	
-    Moghunter.ahud_hp_icon_pos_x = Number(Moghunter.parameters['HP Icon X-Axis'] || 143);
-    Moghunter.ahud_hp_icon_pos_y = Number(Moghunter.parameters['HP Icon Y-Axis'] || 85);	
-    Moghunter.ahud_hp_icon_space_x = Number(Moghunter.parameters['HP Icon Space X'] || 0);
-    Moghunter.ahud_hp_icon_space_y = Number(Moghunter.parameters['HP Icon Space Y'] || 0);	
-    Moghunter.ahud_hp_icon_zoomAnime = String(Moghunter.parameters['HP Icon Zoom Anime'] || 'true');	
-    
-    // MP ICON POSITION
-    Moghunter.ahud_mp_icon_visible = String(Moghunter.parameters['MP Icon Visible'] || 'false');
-    Moghunter.ahud_mp_icon_halfMode = String(Moghunter.parameters['MP Icon Half Mode'] || 'false');	
-    Moghunter.ahud_mp_icon_colorMax = Number(Moghunter.parameters['MP Icon Max Colors'] || 2);	 
-    Moghunter.ahud_mp_icon_rows = Number(Moghunter.parameters['MP Icon Max Rows'] || 10);
-    Moghunter.ahud_mp_icon_cols = Number(Moghunter.parameters['MP Icon Max Columns'] || 2);	
-    Moghunter.ahud_mp_icon_pos_x = Number(Moghunter.parameters['MP Icon X-Axis'] || 143);
-    Moghunter.ahud_mp_icon_pos_y = Number(Moghunter.parameters['MP Icon Y-Axis'] || 125);	
-    Moghunter.ahud_mp_icon_space_x = Number(Moghunter.parameters['MP Icon Space X'] || 0);
-    Moghunter.ahud_mp_icon_space_y = Number(Moghunter.parameters['MP Icon Space Y'] || 0);	
-    Moghunter.ahud_mp_icon_zoomAnime = String(Moghunter.parameters['MP Icon Zoom Anime'] || 'true');	
-    
-    // TP ICON POSITION
-    Moghunter.ahud_tp_icon_visible = String(Moghunter.parameters['TP Icon Visible'] || 'false');
-    Moghunter.ahud_tp_icon_halfMode = String(Moghunter.parameters['TP Icon Half Mode'] || 'false');	
-    Moghunter.ahud_tp_icon_colorMax = Number(Moghunter.parameters['TP Icon Max Colors'] || 2);	 
-    Moghunter.ahud_tp_icon_rows = Number(Moghunter.parameters['TP Icon Max Rows'] || 10);
-    Moghunter.ahud_tp_icon_cols = Number(Moghunter.parameters['TP Icon Max Columns'] || 2);	
-    Moghunter.ahud_tp_icon_pos_x = Number(Moghunter.parameters['TP Icon X-Axis'] || 143);
-    Moghunter.ahud_tp_icon_pos_y = Number(Moghunter.parameters['TP Icon Y-Axis'] || 50);	
-    Moghunter.ahud_tp_icon_space_x = Number(Moghunter.parameters['TP Icon Space X'] || 0);
-    Moghunter.ahud_tp_icon_space_y = Number(Moghunter.parameters['TP Icon Space Y'] || 0);	
-    Moghunter.ahud_tp_icon_zoomAnime = String(Moghunter.parameters['TP Icon Zoom Anime'] || 'true');	
-    
-    // HP METER POSITION
-    Moghunter.ahud_hp_meter_visible = String(Moghunter.parameters['HP Meter Visible'] || true);
-    Moghunter.ahud_hp_meter_pos_x = Number(Moghunter.parameters['HP Meter X-Axis'] || 143);
-    Moghunter.ahud_hp_meter_pos_y = Number(Moghunter.parameters['HP Meter Y-Axis'] || 85);
-    Moghunter.ahud_hp_meter_rotation = Number(Moghunter.parameters['HP Meter Angle'] || 0);
-    Moghunter.ahud_hp_meter_flow = String(Moghunter.parameters['HP Meter Flow Anime'] || true);
-    
-    // HP NUMBER POSITION
-    Moghunter.ahud_hp_number_visible  = String(Moghunter.parameters['HP Number Visible'] || true);
-    Moghunter.ahud_hp_number_align  = Number(Moghunter.parameters['HP Number Align'] || 0);
-    Moghunter.ahud_hp_number_pos_x  = Number(Moghunter.parameters['HP Number X-Axis'] || 270);
-    Moghunter.ahud_hp_number_pos_y  = Number(Moghunter.parameters['HP Number Y-Axis'] || 70);
-    Moghunter.ahud_maxhp_number_visible  = String(Moghunter.parameters['MaxHP Number Visible'] || false);
-    Moghunter.ahud_maxhp_number_pos_x  = Number(Moghunter.parameters['MaxHP Number X-Axis'] || 185);
-    Moghunter.ahud_maxhp_number_pos_y  = Number(Moghunter.parameters['MaxHP Number Y-Axis'] || 40);	
-    
-    // MP METER POSITION
-    Moghunter.ahud_mp_meter_visible = String(Moghunter.parameters['MP Meter Visible'] || true);
-    Moghunter.ahud_mp_meter_pos_x = Number(Moghunter.parameters['MP Meter X-Axis'] || 160);
-    Moghunter.ahud_mp_meter_pos_y = Number(Moghunter.parameters['MP Meter Y-Axis'] || 115);	
-    Moghunter.ahud_mp_meter_rotation = Number(Moghunter.parameters['MP Meter Angle'] || 0);
-    Moghunter.ahud_mp_meter_flow = String(Moghunter.parameters['MP Meter Flow Anime'] || true);
-    
-    // MP NUMBER POSITION
-    Moghunter.ahud_mp_number_visible  = String(Moghunter.parameters['MP Number Visible'] || true);
+	Moghunter.ahud_pos_x = Number(Moghunter.parameters['Hud X-Axis'] || 0);
+	Moghunter.ahud_pos_y = Number(Moghunter.parameters['Hud Y-Axis'] || 440);
+	Moghunter.ahud_fade_limit = Number(Moghunter.parameters['Fade Max'] || 90);
+	
+	// FACE POSITION
+	Moghunter.ahud_face_visible = String(Moghunter.parameters['Face Visible'] || true);
+	Moghunter.ahud_face_shake = String(Moghunter.parameters['Face Shake Animation'] || true);
+	Moghunter.ahud_face_zoom = String(Moghunter.parameters['Face Zoom Animation'] || true);
+	Moghunter.ahud_face_animated = String(Moghunter.parameters['Face Frame Animation'] || false);
+	Moghunter.ahud_face_pos_x = Number(Moghunter.parameters['Face X-Axis'] || 55);
+	Moghunter.ahud_face_pos_y = Number(Moghunter.parameters['Face Y-Axis'] || 100);
+	Moghunter.ahud_face_priority = Number(Moghunter.parameters['Face Priority'] || 1);
+	
+	// NAME POSITION
+	Moghunter.ahud_name_visible = String(Moghunter.parameters['Name Visible'] || true);
+	Moghunter.ahud_name_font_size = Number(Moghunter.parameters['Name Font Size'] || 20);
+	Moghunter.ahud_name_font_bold_size = Number(Moghunter.parameters['Name Bold Size'] || 4);
+	Moghunter.ahud_name_font_italic = String(Moghunter.parameters['Name Font Italic'] || false);	
+	Moghunter.ahud_name_pos_x = Number(Moghunter.parameters['Name X-Axis'] || 5);
+	Moghunter.ahud_name_pos_y = Number(Moghunter.parameters['Name Y-Axis'] || 20);	
+	
+	// HP ICON POSITION
+	Moghunter.ahud_hp_icon_visible = String(Moghunter.parameters['HP Icon Visible'] || 'false');
+	Moghunter.ahud_hp_icon_halfMode = String(Moghunter.parameters['HP Icon Half Mode'] || 'false');	
+	Moghunter.ahud_hp_icon_colorMax = Number(Moghunter.parameters['HP Icon Max Colors'] || 2);	 
+	Moghunter.ahud_hp_icon_rows = Number(Moghunter.parameters['HP Icon Max Rows'] || 10);
+	Moghunter.ahud_hp_icon_cols = Number(Moghunter.parameters['HP Icon Max Columns'] || 2);	
+	Moghunter.ahud_hp_icon_pos_x = Number(Moghunter.parameters['HP Icon X-Axis'] || 143);
+	Moghunter.ahud_hp_icon_pos_y = Number(Moghunter.parameters['HP Icon Y-Axis'] || 85);	
+	Moghunter.ahud_hp_icon_space_x = Number(Moghunter.parameters['HP Icon Space X'] || 0);
+	Moghunter.ahud_hp_icon_space_y = Number(Moghunter.parameters['HP Icon Space Y'] || 0);	
+	Moghunter.ahud_hp_icon_zoomAnime = String(Moghunter.parameters['HP Icon Zoom Anime'] || 'true');	
+	
+	// MP ICON POSITION
+	Moghunter.ahud_mp_icon_visible = String(Moghunter.parameters['MP Icon Visible'] || 'false');
+	Moghunter.ahud_mp_icon_halfMode = String(Moghunter.parameters['MP Icon Half Mode'] || 'false');	
+	Moghunter.ahud_mp_icon_colorMax = Number(Moghunter.parameters['MP Icon Max Colors'] || 2);	 
+	Moghunter.ahud_mp_icon_rows = Number(Moghunter.parameters['MP Icon Max Rows'] || 10);
+	Moghunter.ahud_mp_icon_cols = Number(Moghunter.parameters['MP Icon Max Columns'] || 2);	
+	Moghunter.ahud_mp_icon_pos_x = Number(Moghunter.parameters['MP Icon X-Axis'] || 143);
+	Moghunter.ahud_mp_icon_pos_y = Number(Moghunter.parameters['MP Icon Y-Axis'] || 125);	
+	Moghunter.ahud_mp_icon_space_x = Number(Moghunter.parameters['MP Icon Space X'] || 0);
+	Moghunter.ahud_mp_icon_space_y = Number(Moghunter.parameters['MP Icon Space Y'] || 0);	
+	Moghunter.ahud_mp_icon_zoomAnime = String(Moghunter.parameters['MP Icon Zoom Anime'] || 'true');	
+
+	// TP ICON POSITION
+	Moghunter.ahud_tp_icon_visible = String(Moghunter.parameters['TP Icon Visible'] || 'false');
+	Moghunter.ahud_tp_icon_halfMode = String(Moghunter.parameters['TP Icon Half Mode'] || 'false');	
+	Moghunter.ahud_tp_icon_colorMax = Number(Moghunter.parameters['TP Icon Max Colors'] || 2);	 
+	Moghunter.ahud_tp_icon_rows = Number(Moghunter.parameters['TP Icon Max Rows'] || 10);
+	Moghunter.ahud_tp_icon_cols = Number(Moghunter.parameters['TP Icon Max Columns'] || 2);	
+	Moghunter.ahud_tp_icon_pos_x = Number(Moghunter.parameters['TP Icon X-Axis'] || 143);
+	Moghunter.ahud_tp_icon_pos_y = Number(Moghunter.parameters['TP Icon Y-Axis'] || 50);	
+	Moghunter.ahud_tp_icon_space_x = Number(Moghunter.parameters['TP Icon Space X'] || 0);
+	Moghunter.ahud_tp_icon_space_y = Number(Moghunter.parameters['TP Icon Space Y'] || 0);	
+	Moghunter.ahud_tp_icon_zoomAnime = String(Moghunter.parameters['TP Icon Zoom Anime'] || 'true');	
+	
+	// HP METER POSITION
+	Moghunter.ahud_hp_meter_visible = String(Moghunter.parameters['HP Meter Visible'] || true);
+	Moghunter.ahud_hp_meter_pos_x = Number(Moghunter.parameters['HP Meter X-Axis'] || 143);
+	Moghunter.ahud_hp_meter_pos_y = Number(Moghunter.parameters['HP Meter Y-Axis'] || 85);
+	Moghunter.ahud_hp_meter_rotation = Number(Moghunter.parameters['HP Meter Angle'] || 0);
+	Moghunter.ahud_hp_meter_flow = String(Moghunter.parameters['HP Meter Flow Anime'] || true);
+	
+	// HP NUMBER POSITION
+	Moghunter.ahud_hp_number_visible  = String(Moghunter.parameters['HP Number Visible'] || true);
+	Moghunter.ahud_hp_number_align  = Number(Moghunter.parameters['HP Number Align'] || 0);
+	Moghunter.ahud_hp_number_pos_x  = Number(Moghunter.parameters['HP Number X-Axis'] || 270);
+	Moghunter.ahud_hp_number_pos_y  = Number(Moghunter.parameters['HP Number Y-Axis'] || 70);
+	Moghunter.ahud_maxhp_number_visible  = String(Moghunter.parameters['MaxHP Number Visible'] || false);
+	Moghunter.ahud_maxhp_number_pos_x  = Number(Moghunter.parameters['MaxHP Number X-Axis'] || 185);
+	Moghunter.ahud_maxhp_number_pos_y  = Number(Moghunter.parameters['MaxHP Number Y-Axis'] || 40);	
+
+	// MP METER POSITION
+	Moghunter.ahud_mp_meter_visible = String(Moghunter.parameters['MP Meter Visible'] || true);
+	Moghunter.ahud_mp_meter_pos_x = Number(Moghunter.parameters['MP Meter X-Axis'] || 160);
+	Moghunter.ahud_mp_meter_pos_y = Number(Moghunter.parameters['MP Meter Y-Axis'] || 115);	
+	Moghunter.ahud_mp_meter_rotation = Number(Moghunter.parameters['MP Meter Angle'] || 0);
+	Moghunter.ahud_mp_meter_flow = String(Moghunter.parameters['MP Meter Flow Anime'] || true);
+	
+	// MP NUMBER POSITION
+	Moghunter.ahud_mp_number_visible  = String(Moghunter.parameters['MP Number Visible'] || true);
     Moghunter.ahud_mp_number_align  = Number(Moghunter.parameters['MP Number Align'] || 0);	
-    Moghunter.ahud_mp_number_pos_x  = Number(Moghunter.parameters['MP Number X-Axis'] || 287);
-    Moghunter.ahud_mp_number_pos_y  = Number(Moghunter.parameters['MP Number Y-Axis'] || 100);
-    Moghunter.ahud_maxmp_number_visible  = String(Moghunter.parameters['MaxMP Number Visible'] || false);
-    Moghunter.ahud_maxmp_number_pos_x  = Number(Moghunter.parameters['MaxMP Number X-Axis'] || 196);
-    Moghunter.ahud_maxmp_number_pos_y  = Number(Moghunter.parameters['MaxMP Number Y-Axis'] || 78);	
-    
-    // TP METER POSITION
-    Moghunter.ahud_tp_meter_visible = String(Moghunter.parameters['TP Meter Visible'] || true);
-    Moghunter.ahud_tp_meter_pos_x = Number(Moghunter.parameters['TP Meter X-Axis'] || 143);
-    Moghunter.ahud_tp_meter_pos_y = Number(Moghunter.parameters['TP Meter Y-Axis'] || 145);	
-    Moghunter.ahud_tp_meter_rotation = Number(Moghunter.parameters['TP Meter Angle'] || 0);
-    Moghunter.ahud_tp_meter_flow = String(Moghunter.parameters['TP Meter Flow Anime'] || false);
-    
-    // TP NUMBER POSITION
-    Moghunter.ahud_tp_number_visible  = String(Moghunter.parameters['TP Number Visible'] || true);
-    Moghunter.ahud_tp_number_align  = Number(Moghunter.parameters['TP Number Align'] || 0);	
-    Moghunter.ahud_tp_number_pos_x  = Number(Moghunter.parameters['TP Number X-Axis'] || 270);
-    Moghunter.ahud_tp_number_pos_y  = Number(Moghunter.parameters['TP Number Y-Axis'] || 130);
-    Moghunter.ahud_maxtp_number_visible  = String(Moghunter.parameters['MaxTP Number Visible'] || false);
-    Moghunter.ahud_maxtp_number_pos_x  = Number(Moghunter.parameters['MaxTP Number X-Axis'] || 185);
-    Moghunter.ahud_maxtp_number_pos_y  = Number(Moghunter.parameters['MaxTP Number Y-Axis'] || 116);	
-    
-    // Level NUMBER POSITION
-    Moghunter.ahud_level_number_visible  = String(Moghunter.parameters['Level Number Visible'] || true);
-    Moghunter.ahud_level_number_align  = Number(Moghunter.parameters['Level Number Align'] || 1);	
-    Moghunter.ahud_level_number_pos_x  = Number(Moghunter.parameters['Level Number X-Axis'] || 65);
-    Moghunter.ahud_level_number_pos_y  = Number(Moghunter.parameters['Level Number Y-Axis'] || 153);
-    
+	Moghunter.ahud_mp_number_pos_x  = Number(Moghunter.parameters['MP Number X-Axis'] || 287);
+	Moghunter.ahud_mp_number_pos_y  = Number(Moghunter.parameters['MP Number Y-Axis'] || 100);
+	Moghunter.ahud_maxmp_number_visible  = String(Moghunter.parameters['MaxMP Number Visible'] || false);
+	Moghunter.ahud_maxmp_number_pos_x  = Number(Moghunter.parameters['MaxMP Number X-Axis'] || 196);
+	Moghunter.ahud_maxmp_number_pos_y  = Number(Moghunter.parameters['MaxMP Number Y-Axis'] || 78);	
+
+	// TP METER POSITION
+	Moghunter.ahud_tp_meter_visible = String(Moghunter.parameters['TP Meter Visible'] || true);
+	Moghunter.ahud_tp_meter_pos_x = Number(Moghunter.parameters['TP Meter X-Axis'] || 143);
+	Moghunter.ahud_tp_meter_pos_y = Number(Moghunter.parameters['TP Meter Y-Axis'] || 145);	
+	Moghunter.ahud_tp_meter_rotation = Number(Moghunter.parameters['TP Meter Angle'] || 0);
+	Moghunter.ahud_tp_meter_flow = String(Moghunter.parameters['TP Meter Flow Anime'] || false);
+	
+	// TP NUMBER POSITION
+	Moghunter.ahud_tp_number_visible  = String(Moghunter.parameters['TP Number Visible'] || true);
+	Moghunter.ahud_tp_number_align  = Number(Moghunter.parameters['TP Number Align'] || 0);	
+	Moghunter.ahud_tp_number_pos_x  = Number(Moghunter.parameters['TP Number X-Axis'] || 270);
+	Moghunter.ahud_tp_number_pos_y  = Number(Moghunter.parameters['TP Number Y-Axis'] || 130);
+	Moghunter.ahud_maxtp_number_visible  = String(Moghunter.parameters['MaxTP Number Visible'] || false);
+	Moghunter.ahud_maxtp_number_pos_x  = Number(Moghunter.parameters['MaxTP Number X-Axis'] || 185);
+	Moghunter.ahud_maxtp_number_pos_y  = Number(Moghunter.parameters['MaxTP Number Y-Axis'] || 116);	
+
+	// Level NUMBER POSITION
+	Moghunter.ahud_level_number_visible  = String(Moghunter.parameters['Level Number Visible'] || true);
+	Moghunter.ahud_level_number_align  = Number(Moghunter.parameters['Level Number Align'] || 1);	
+	Moghunter.ahud_level_number_pos_x  = Number(Moghunter.parameters['Level Number X-Axis'] || 65);
+	Moghunter.ahud_level_number_pos_y  = Number(Moghunter.parameters['Level Number Y-Axis'] || 153);
+
     // EXP METER POSITION
-    Moghunter.ahud_exp_meter_visible = String(Moghunter.parameters['EXP Meter Visible'] || true);
-    Moghunter.ahud_exp_meter_pos_x = Number(Moghunter.parameters['EXP Meter X-Axis'] || 127);
-    Moghunter.ahud_exp_meter_pos_y = Number(Moghunter.parameters['EXP Meter Y-Axis'] || 173);	
-    Moghunter.ahud_exp_meter_rotation = Number(Moghunter.parameters['EXP Meter Angle'] || 0);
-    
-    // STATES POSITION
-    Moghunter.ahud_states_visible = String(Moghunter.parameters['States Visible'] || true);
-    Moghunter.ahud_states_pos_x = Number(Moghunter.parameters['States X-Axis'] || 5);
-    Moghunter.ahud_states_pos_y = Number(Moghunter.parameters['States Y-Axis'] || 64);	
-    
+	Moghunter.ahud_exp_meter_visible = String(Moghunter.parameters['EXP Meter Visible'] || true);
+	Moghunter.ahud_exp_meter_pos_x = Number(Moghunter.parameters['EXP Meter X-Axis'] || 127);
+	Moghunter.ahud_exp_meter_pos_y = Number(Moghunter.parameters['EXP Meter Y-Axis'] || 173);	
+	Moghunter.ahud_exp_meter_rotation = Number(Moghunter.parameters['EXP Meter Angle'] || 0);
+	
+	// STATES POSITION
+	Moghunter.ahud_states_visible = String(Moghunter.parameters['States Visible'] || true);
+	Moghunter.ahud_states_pos_x = Number(Moghunter.parameters['States X-Axis'] || 5);
+	Moghunter.ahud_states_pos_y = Number(Moghunter.parameters['States Y-Axis'] || 64);	
+
     Moghunter.ahud_hudvisible = String(Moghunter.parameters['Initial Visible'] || "false");	
     Moghunter.ahud_smartFade = String(Moghunter.parameters['Smart Fade'] || "true");	
-    Moghunter.ahud_autoFade = String(Moghunter.parameters['Auto Fade'] || "true");
-
+	Moghunter.ahud_autoFade = String(Moghunter.parameters['Auto Fade'] || "true");
+		
 //=============================================================================
 // ** ImageManager
 //=============================================================================
@@ -1505,7 +1506,7 @@ Actor_Hud.prototype.refreshIconHalfMode = function(sprites,image,par,par_max,mod
 				var hp = (icon.colorMax - 1) * cw;
 				if (mode === 1) {icon.opacity = 0};
 			} else {
-	          if (mode === 0 && lines > 0) {lines--};
+              if (mode === 0 && lines > 0) {lines--};
 			  var hp = lines * cw;	
 			};
 		} else {

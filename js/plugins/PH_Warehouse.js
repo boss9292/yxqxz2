@@ -1,46 +1,46 @@
 /*:
 
  PH - Warehouse/Storage
- @plugindesc 该插件允许创建仓库，在游戏中存储物品。
+ @plugindesc This plugin allows the creation of warehouses where you can store items in the game.
  @author PrimeHover
  @version 1.2.1
  @date 05/30/2016
 
----------------------------------------------------------------------------------------
+ ---------------------------------------------------------------------------------------
  This work is licensed under the Creative Commons Attribution 4.0 International License.
  To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/
  ---------------------------------------------------------------------------------------
 
  @param ---Options---
- @desc 使用下面的空间来定制插件的选项。
+ @desc Use the spaces below to customize the options of the plugin
  @default
 
  @param All Together
- @desc 定义是否希望将物品显示在不同的类别中（0：否，1：是）。
+ @desc Defines whether or not you want to show the items in separated categories (0: false, 1: true)
  @default 0
 
  @param Stack Item Quantity
- @desc 定义是否希望将堆叠物品视为容量中的一个单独空间（0：否，1：是）。
+ @desc Defines whether or not you want to consider stacked items as a single space in the capacity (0: false, 1: true)
  @default 0
 
  @param ---Vocabulary---
- @desc 使用下面的空间来个性化插件的词汇。显示在“提取”选项中的文本。
+ @desc Use the spaces below to personalize the vocabulary of the plugin
  @default
 
  @param Withdraw Text
- @desc 显示在“提取”选项中的文本。
+ @desc Text shown in option "Withdraw"
  @default Withdraw
 
  @param Deposit Text
- @desc 显示在“存入”选项中的文本。
+ @desc Text shown in option "Deposit"
  @default Deposit
 
  @param All Text
- @desc 如果“全部合并”参数设置为真，显示在“全部”选项中的文本。
+ @desc Text shown in option "All" if the parameter "All Together" is set as true.
  @default All
 
  @param Available Space Text
- @desc 显示在信息窗口中的文本。
+ @desc Text shown in the information window
  @default Available Space:
 
  @help
@@ -52,82 +52,82 @@
  Check out an illustrative example of using the commands and rules at: http://forums.rpgmakerweb.com/index.php?/topic/50503-ph-warehousestorage/
  Check out the portuguese example at: http://www.mundorpgmaker.com.br/topic/114053-ph-warehousestorage/
 
-----------------------------------------------------------------------------------------------------------------------------------
+ ----------------------------------------------------------------------------------------------------------------------------------
 
  Plugin Commands:
 
- - PHWarehouse create <Title of the Warehouse>                      # 创建一个仓库
- - PHWarehouse create <Title of the Warehouse:50>                   # 创建一个仓库并将其最大容量设置为50，
- - PHWarehouse create <Title of the Warehouse:50:rule>              # 创建一个仓库，设置其最大容量为50并设置规则，
+ - PHWarehouse create <Title of the Warehouse>                      # Creates a warehouse
+ - PHWarehouse create <Title of the Warehouse:50>                   # Creates a warehouse and sets its maximum capacity to 50
+ - PHWarehouse create <Title of the Warehouse:50:rule>              # Creates a warehouse, sets its maximum capacity to 50 and sets a rule
 
- - PHWarehouse show <Title of the Warehouse>                        # 显示一个仓库
- - PHWarehouse remove <Title of the Warehouse>                      # 删除一个仓库
+ - PHWarehouse show <Title of the Warehouse>                        # Shows a warehouse
+ - PHWarehouse remove <Title of the Warehouse>                      # Removes a warehouse
 
- - PHWarehouse loot item <Title of the Warehouse:id:quantity>       # 在创建的仓库中添加一个战利品加成物品
- - PHWarehouse loot weapon <Title of the Warehouse:id:quantity>     # 在创建的仓库中添加一个武器作为战利品加成
- - PHWarehouse loot armor <Title of the Warehouse:id:quantity>      # 在创建的仓库中添加一件盔甲作为战利品加成
- - PHWarehouse loot keyItem <Title of the Warehouse:id:quantity>    # 在创建的仓库中添加一个关键物品作为战利品加成
+ - PHWarehouse loot item <Title of the Warehouse:id:quantity>       # Add an item for loot bonus inside a created warehouse
+ - PHWarehouse loot weapon <Title of the Warehouse:id:quantity>     # Add a weapon for loot bonus inside a created warehouse
+ - PHWarehouse loot armor <Title of the Warehouse:id:quantity>      # Add an armor for loot bonus inside a created warehouse
+ - PHWarehouse loot keyItem <Title of the Warehouse:id:quantity>    # Add a key item for loot bonus inside a created warehouse
 
- - PHWarehouse add item <Title of the Warehouse:id:quantity>        # 立即在创建的仓库中添加一个物品
- - PHWarehouse add weapon <Title of the Warehouse:id:quantity>      # 立即在创建的仓库中添加一把武器
- - PHWarehouse add armor <Title of the Warehouse:id:quantity>       # 立即在创建的仓库中添加一件盔甲
- - PHWarehouse add keyItem <Title of the Warehouse:id:quantity>     # 立即在创建的仓库中添加一个关键物品
+ - PHWarehouse add item <Title of the Warehouse:id:quantity>        # Add an item immediately inside a created warehouse
+ - PHWarehouse add weapon <Title of the Warehouse:id:quantity>      # Add a weapon immediately inside a created warehouse
+ - PHWarehouse add armor <Title of the Warehouse:id:quantity>       # Add an armor immediately inside a created warehouse
+ - PHWarehouse add keyItem <Title of the Warehouse:id:quantity>     # Add a key item immediately inside a created warehouse
 
- - PHWarehouse capacity set <Title of the Warehouse:quantity>       # 为已创建的仓库设置新的最大容量
- - PHWarehouse capacity increase <Title of the Warehouse:quantity>  # 增加已创建仓库的最大容量
- - PHWarehouse capacity decrease <Title of the Warehouse:quantity>  # 减少已创建仓库的最大容量
+ - PHWarehouse capacity set <Title of the Warehouse:quantity>       # Set a new maximum capacity for a warehouse already created
+ - PHWarehouse capacity increase <Title of the Warehouse:quantity>  # Increase the maximum capacity for a warehouse already created
+ - PHWarehouse capacity decrease <Title of the Warehouse:quantity>  # Decrease the maximum capacity for a warehouse already created
 
 ----------------------------------------------------------------------------------------------------------------------------------
 
 Script Commands:
 
- - PHPlugins.PHWarehouse.prototype.exist("Title of the Warehouse");                                # 验证仓库是否存在
+ - PHPlugins.PHWarehouse.prototype.exist("Title of the Warehouse");                                # Verifies if a warehouse exists
 
- - PHPlugins.PHWarehouse.prototype.getMaxCapacity("Title of the Warehouse");                       # 获取仓库的最大容量
- - PHPlugins.PHWarehouse.prototype.getCurrentCapacity("Title of the Warehouse");                   # 获取仓库的当前容量
+ - PHPlugins.PHWarehouse.prototype.getMaxCapacity("Title of the Warehouse");                       # Gets the maximum capacity of a warehouse
+ - PHPlugins.PHWarehouse.prototype.getCurrentCapacity("Title of the Warehouse");                   # Gets the current capacity of a warehouse
 
- - PHPlugins.PHWarehouse.prototype.hasItem("Title of the Warehouse", id);                          # 验证仓库是否有某个物品并返回该物品在仓库中的数量
- - PHPlugins.PHWarehouse.prototype.hasWeapon("Title of the Warehouse", id);                        # 验证仓库是否有某个武器并返回该武器在仓库中的数量
- - PHPlugins.PHWarehouse.prototype.hasArmor("Title of the Warehouse", id);                         # 验证仓库是否有某个盔甲并返回该盔甲在仓库中的数量
- - PHPlugins.PHWarehouse.prototype.hasKeyItem("Title of the Warehouse", id);                       # 验证仓库是否有某个关键物品并返回该物品在仓库中的数量
+ - PHPlugins.PHWarehouse.prototype.hasItem("Title of the Warehouse", id);                          # Verifies if a warehouse has a particular item and returns the quantity of this item inside the warehouse
+ - PHPlugins.PHWarehouse.prototype.hasWeapon("Title of the Warehouse", id);                        # Verifies if a warehouse has a particular weapon and returns the quantity of this item inside the warehouse
+ - PHPlugins.PHWarehouse.prototype.hasArmor("Title of the Warehouse", id);                         # Verifies if a warehouse has a particular armor and returns the quantity of this item inside the warehouse
+ - PHPlugins.PHWarehouse.prototype.hasKeyItem("Title of the Warehouse", id);                       # Verifies if a warehouse has a particular key item and returns the quantity of this item inside the warehouse
 
-----------------------------------------------------------------------------------------------------------------------------------
+ ----------------------------------------------------------------------------------------------------------------------------------
 
 Rule Commands:
 
-    规则是管理你可以在特定仓库存储哪些物品的简单方式。
-    为了为你的仓库创建规则，你必须在数据库中创建一个名为“PHWarehouse”的公共事件。
-    在这个公共事件中，你将创建一些注释来填充仓库的规则。
-    这些注释必须遵循以下格式:
-    
+    Rules are a simple way to manage which items you can store in a specific warehouse.
+    In order to create a rule for your warehouse, you have to create a Common Event in the database called "PHWarehouse".
+    Inside of that Common Event, you will create some comments in order to populate the rules for warehouses.
+    These comments must have the following format:
+
     {Title of the Rule}
     [commands]
-    
+
     The [commands] you can specify are as follow:
-    
-    item: 1 (仅允许存储ID为1的物品)
-    item: 1, 2, 3, 4 (允许存储ID为1、2、3和4的物品)
-    item: no (不允许存储任何物品)
-    item-n: 1 (允许存储除ID为1的物品之外的任何物品)
-    (如果你在规则中不指定“item”命令，则允许存储所有物品)
-    
-    weapon: 1 (仅允许存储ID为1的武器)
-    weapon: 1, 2, 3, 4 (允许存储ID为1、2、3和4的武器)
-    weapon: no (不允许存储任何武器)
-    weapon-n: 1 (允许存储除ID为1的武器之外的任何武器)
-    (如果你在规则中不指定“weapon”命令，则允许存储所有武器。)
-    
-    armor: 1 (仅允许存储ID为1的盔甲)
-    armor: 1, 2, 3, 4 (允许存储ID为1、2、3和4的盔甲)
-    armor: no (不允许存储任何盔甲)
-    armor-n: 1 (允许存储除ID为1的盔甲之外的任何盔甲)
-    (如果你在规则中不指定“armor”命令，则允许存储所有盔甲)
-    
-    keyItem: 1 (仅允许存储ID为1的钥匙物品)
-    keyItem: 1, 2, 3, 4 (允许存储ID为1、2、3和4的钥匙物品)
-    keyItem: no (不允许存储任何钥匙物品)
-    keyItem-n: 1 (允许存储除ID为1的钥匙物品之外的任何钥匙物品)
-    (如果你在规则中不指定“keyItem”命令，则允许存储所有钥匙物品)
+
+    item: 1 (Just allow the storage of the item with id 1)
+    item: 1, 2, 3, 4 (Allows the storage of items with id 1, 2, 3 and 4)
+    item: no (Does not allow the storage of items)
+    item-n: 1 (Allows the storage of any item except the one with id 1)
+    (If you don't specify the command "item" in the rule, all items will be allowed to be stored)
+
+    weapon: 1 (Just allow the storage of the weapon with id 1)
+    weapon: 1, 2, 3, 4 (Allows the storage of weapons with id 1, 2, 3 and 4)
+    weapon: no (Does not allow the storage of weapons)
+    weapon-n: 1 (Allows the storage of any weapon except the one with id 1)
+    (If you don't specify the command "weapon" in the rule, all weapons will be allowed to be stored)
+
+    armor: 1 (Just allow the storage of the armor with id 1)
+    armor: 1, 2, 3, 4 (Allows the storage of armors with id 1, 2, 3 and 4)
+    armor: no (Does not allow the storage of armors)
+    armor-n: 1 (Allows the storage of any armor except the one with id 1)
+    (If you don't specify the command "armor" in the rule, all armors will be allowed to be stored)
+
+    keyItem: 1 (Just allow the storage of the key item with id 1)
+    keyItem: 1, 2, 3, 4 (Allows the storage of key items with id 1, 2, 3 and 4)
+    keyItem: no (Does not allow the storage of key items)
+    keyItem-n: 1 (Allows the storage of any key item except the one with id 1)
+    (If you don't specify the command "keyItem" in the rule, all key items will be allowed to be stored)
 
  */
 
@@ -154,7 +154,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
     /* ---------------------------------------------------------- *
      *                      WAREHOUSE MANAGER                     *
      * ---------------------------------------------------------- */
-    
+
     function PHWarehouseManager() {
         this._rules = {};
         this._warehouses = {};
@@ -162,24 +162,24 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         this._lastOption = 0; // 0 = Withdraw, 1 = Deposit
         this._lastCategory = "item";
     }
-    
+
     /* ---- BASIC OPERATIONS ---- */
-    
+
     /* Creates a warehouse if it does not exist */
     PHWarehouseManager.prototype.createWarehouse = function(_sentence) {
-    
+
         var matches = this.checkSentence(_sentence);
         var results;
         var title;
         var rule = null;
         var capacity = 50;
-    
+
         if (matches != null) {
             results = matches.split(":");
             title = results[0];
-    
+
             if (!this._warehouses.hasOwnProperty(title)) {
-    
+
                 if (results.length >= 2) {
                     capacity = parseInt(results[1]);
                     if (isNaN(capacity) || capacity <= 0) {
@@ -189,7 +189,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                         rule = results[2];
                     }
                 }
-    
+
                 this._warehouses[title] = {
                     title: title,
                     maxCapacity: capacity,
@@ -210,12 +210,12 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                     }
                 };
             }
-    
+
             this._lastActive = title;
         }
-    
+
     };
-    
+
     /* Opens a warehouse */
     PHWarehouseManager.prototype.openWarehouse = function(_sentence) {
         var matches = this.checkSentence(_sentence);
@@ -224,26 +224,26 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             this._warehouses[this._lastActive].lootBonus = false;
         }
     };
-    
+
     /* Remove a warehouse */
     PHWarehouseManager.prototype.removeWarehouse = function(_sentence) {
-    
+
         var matches = this.checkSentence(_sentence);
-    
+
         if (matches != null) {
             if (this._warehouses.hasOwnProperty(matches)) {
                 delete this._warehouses[matches];
             }
         }
-    
+
     };
-    
+
     /* Add a loot bonus */
     PHWarehouseManager.prototype.addLoot = function(_sentence, category) {
-    
+
         var matches = this.checkSentence(_sentence);
         var results;
-    
+
         if (matches != null) {
             results = matches.split(":");
             if (this._warehouses.hasOwnProperty(results[0]) && this._warehouses[results[0]].lootBonus && typeof results[1] !== "undefined" && typeof results[2] !== "undefined") {
@@ -252,7 +252,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 if (results[2] > this._warehouses[results[0]].maxCapacity - this._warehouses[results[0]].currentCapacity) {
                     results[2] = this._warehouses[results[0]].maxCapacity - this._warehouses[results[0]].currentCapacity;
                 }
-    
+
                 if (this._warehouses[results[0]].items[category].indexOf(results[1]) > -1) {
                     this._warehouses[results[0]].qtty[category][results[1]] += results[2];
                 } else {
@@ -262,25 +262,25 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 this._warehouses[results[0]].currentCapacity += results[2];
             }
         }
-    
+
     };
-    
+
     /* Add item to a warehouse */
     PHWarehouseManager.prototype.addItems = function(_sentence, category) {
-    
+
         var matches = this.checkSentence(_sentence);
         var results;
-    
+
         if (matches != null) {
             results = matches.split(":");
             if (this._warehouses.hasOwnProperty(results[0]) && typeof results[1] !== "undefined" && typeof results[2] !== "undefined") {
                 results[1] = parseInt(results[1]);
                 results[2] = parseInt(results[2]);
-    
+
                 if (results[2] > this._warehouses[results[0]].maxCapacity - this._warehouses[results[0]].currentCapacity) {
                     results[2] = this._warehouses[results[0]].maxCapacity - this._warehouses[results[0]].currentCapacity;
                 }
-    
+
                 if (this._warehouses[results[0]].items[category].indexOf(results[1]) > -1) {
                     this._warehouses[results[0]].qtty[category][results[1]] += results[2];
                 } else {
@@ -290,17 +290,17 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 this._warehouses[results[0]].currentCapacity += results[2];
             }
         }
-    
+
     };
 
 
 
     /* ---- RULE METHODS ---- */
-    
+
     /* Load rules */
     PHWarehouseManager.prototype.loadRules = function() {
         var warehouseVar = null;
-    
+
         if ($dataCommonEvents) {
             for (var i = 0; i < $dataCommonEvents.length; i++) {
                 if ($dataCommonEvents[i] instanceof Object && $dataCommonEvents[i].name == "PHWarehouse") {
@@ -309,18 +309,18 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 }
             }
         }
-    
+
         if (warehouseVar != null) {
             this.populateRules(warehouseVar);
         }
     };
-    
+
     /* Populate rules */
     PHWarehouseManager.prototype.populateRules = function(warehouseVar) {
         var str = '';
         var index = -1;
         var rule;
-    
+
         for (var i = 0; i < warehouseVar.length; i++) {
             if (warehouseVar[i].parameters[0]) {
                 str = warehouseVar[i].parameters[0].trim();
@@ -345,7 +345,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                     rule = str.split(":");
                     rule[0] = rule[0].trim();
                     rule[1] = rule[1].trim();
-    
+
                     if (rule[0].indexOf('-n') > -1) {
                         rule[0] = rule[0].replace("-n", "");
                         if (this._rules[index].disabledItems.hasOwnProperty(rule[0])) {
@@ -364,7 +364,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             }
         }
     };
-    
+
     /* Checks if the string is a title or a description */
     PHWarehouseManager.prototype.checkTitle = function(str) {
         if (str.charAt(0) == "{" && str.charAt(str.length - 1) == "}") {
@@ -372,7 +372,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return false;
     };
-    
+
     /* Separate ids and make it an array */
     PHWarehouseManager.prototype.getItemsId = function(str) {
         var arr = str.split(",");
@@ -381,7 +381,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return arr;
     };
-    
+
     /* Checks if items are enabled */
     PHWarehouseManager.prototype.isItemEnabled = function() {
         if (this._warehouses[this._lastActive].rule == null || (this._rules.hasOwnProperty(this._warehouses[this._lastActive].rule) && Array.isArray(this._rules[this._warehouses[this._lastActive].rule].enabledItems.item))) {
@@ -389,7 +389,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return false;
     };
-    
+
     /* Checks if weapons are enabled */
     PHWarehouseManager.prototype.isWeaponEnabled = function() {
         if (this._warehouses[this._lastActive].rule == null || (this._rules.hasOwnProperty(this._warehouses[this._lastActive].rule) && Array.isArray(this._rules[this._warehouses[this._lastActive].rule].enabledItems.weapon))) {
@@ -397,7 +397,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return false;
     };
-    
+
     /* Checks if armors are enabled */
     PHWarehouseManager.prototype.isArmorEnabled = function() {
         if (this._warehouses[this._lastActive].rule == null || (this._rules.hasOwnProperty(this._warehouses[this._lastActive].rule) && Array.isArray(this._rules[this._warehouses[this._lastActive].rule].enabledItems.armor))) {
@@ -405,7 +405,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return false;
     };
-    
+
     /* Checks if key items are enabled */
     PHWarehouseManager.prototype.isKeyItemEnabled = function() {
         if (this._warehouses[this._lastActive].rule == null || (this._rules.hasOwnProperty(this._warehouses[this._lastActive].rule) && Array.isArray(this._rules[this._warehouses[this._lastActive].rule].enabledItems.keyItem))) {
@@ -413,7 +413,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return false;
     };
-    
+
     /* Verifies if an item is allowed to be withdrawn or deposited */
     PHWarehouseManager.prototype.verifyItem = function(item) {
         if (item == undefined) return false;
@@ -423,7 +423,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 Array.isArray(this._rules[this._warehouses[this._lastActive].rule].enabledItems[this._lastCategory]) &&
                     (this._rules[this._warehouses[this._lastActive].rule].enabledItems[this._lastCategory].indexOf(item.id) > -1) ||
                     this._rules[this._warehouses[this._lastActive].rule].enabledItems[this._lastCategory].length == 0)) {
-    
+
             /* Makes a second checking to see if this item is disabled */
             if (this._warehouses[this._lastActive].rule !== null &&
                 Array.isArray(this._rules[this._warehouses[this._lastActive].rule].disabledItems[this._lastCategory]) &&
@@ -434,7 +434,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return false;
     };
-    
+
     /* Changes the last category if "all together" are set as true */
     PHWarehouseManager.prototype.verifyAllTogether = function(item) {
         if (PHPlugins.Params.PHWarehouseAllTogether == true) {
@@ -449,14 +449,14 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             }
         }
     };
-    
+
     /* Undo what the previous function has done */
     PHWarehouseManager.prototype.undoAllTogetherVerification = function() {
         if (PHPlugins.Params.PHWarehouseAllTogether == true) {
             this._lastCategory = 'all';
         }
     };
-    
+
     /* Changes the maximum capacity of the warehouse for the given title */
     PHWarehouseManager.prototype.setMaxCapacity = function(_sentence) {
         var matches = this.checkSentence(_sentence);
@@ -474,7 +474,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             }
         }
     };
-    
+
     /* Increases the maximum capacity of the warehouse for the given title */
     PHWarehouseManager.prototype.increaseMaxCapacity = function(_sentence) {
         var matches = this.checkSentence(_sentence);
@@ -492,7 +492,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             }
         }
     };
-    
+
     /* Decreases the maximum capacity of the warehouse for the given title */
     PHWarehouseManager.prototype.decreaseMaxCapacity = function(_sentence) {
         var matches = this.checkSentence(_sentence);
@@ -514,7 +514,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
 
 
     /* ---- MANAGEMENT METHODS ---- */
-    
+
     /* Get all the items from the current warehouse */
     PHWarehouseManager.prototype.getItems = function() {
         var totalItems = this.getCommonItems();
@@ -523,7 +523,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         totalItems = totalItems.concat(this.getWeapons());
         return totalItems;
     };
-    
+
     /* Get weapon items */
     PHWarehouseManager.prototype.getWeapons = function() {
         var totalItems = [];
@@ -536,7 +536,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return totalItems;
     };
-    
+
     /* Get common items */
     PHWarehouseManager.prototype.getCommonItems = function() {
         var totalItems = [];
@@ -549,7 +549,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return totalItems;
     };
-    
+
     /* Get armor items */
     PHWarehouseManager.prototype.getArmors = function() {
         var totalItems = [];
@@ -562,7 +562,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return totalItems;
     };
-    
+
     /* Get key items */
     PHWarehouseManager.prototype.getKeyItems = function() {
         var totalItems = [];
@@ -575,7 +575,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return totalItems;
     };
-    
+
     /* Get the quantity for the corresponding item */
     PHWarehouseManager.prototype.getQuantity = function(item) {
         this.verifyAllTogether(item);
@@ -583,7 +583,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         this.undoAllTogetherVerification();
         return qtty;
     };
-    
+
     /* Checks whether or not the warehouse is already full */
     PHWarehouseManager.prototype.checkCapacity = function() {
         var capacity = this.getCurrentCapacity(this._lastActive);
@@ -596,18 +596,18 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
 
 
     /* ---- OPERATION METHODS ---- */
-    
+
     /* Deposit on warehouse */
     PHWarehouseManager.prototype.deposit = function(item) {
         if (this.checkCapacity()) {
-    
+
             this.verifyAllTogether(item);
             if (this._lastCategory != 'all') {
                 var hasItem = false;
                 if (this._warehouses[this._lastActive].items[this._lastCategory].indexOf(item.id) > -1) {
                     hasItem = true;
                 }
-    
+
                 if (hasItem) {
                     this._warehouses[this._lastActive].qtty[this._lastCategory][item.id]++;
                 } else {
@@ -617,23 +617,23 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 this._warehouses[this._lastActive].currentCapacity++;
             }
             this.undoAllTogetherVerification();
-    
+
         }
-    
+
     };
-    
+
     /* Withdraw from a warehouse */
     PHWarehouseManager.prototype.withdraw = function(item) {
-    
+
         this.verifyAllTogether(item);
-    
+
         if (this._lastCategory != 'all') {
             var hasItem = false;
             var index = this._warehouses[this._lastActive].items[this._lastCategory].indexOf(item.id);
             if (index > -1) {
                 hasItem = true;
             }
-    
+
             if (hasItem) {
                 this._warehouses[this._lastActive].qtty[this._lastCategory][item.id]--;
                 if (this._warehouses[this._lastActive].qtty[this._lastCategory][item.id] == 0) {
@@ -643,15 +643,15 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 this._warehouses[this._lastActive].currentCapacity--;
             }
         }
-    
+
         this.undoAllTogetherVerification();
-    
+
     };
 
 
 
     /* ---- INTERNAL METHODS ---- */
-    
+
     /* Check sentences coming from the arguments */
     PHWarehouseManager.prototype.checkSentence = function(_sentence) {
         var regExp = /\<([^)]+)\>/;
@@ -662,7 +662,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             return null;
         }
     };
-    
+
     /* Main method for checking items inside warehouses */
     PHWarehouseManager.prototype.hasItems = function(title, id, category) {
         if (this._warehouses.hasOwnProperty(title) && this._warehouses[title].items[category].indexOf(id) > -1) {
@@ -674,7 +674,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
 
 
     /* ---- ACCESSOR METHODS ---- */
-    
+
     /* Return the value of the maximum capacity of the warehouse for the given title */
     PHWarehouseManager.prototype.getMaxCapacity = function(title) {
         if (this._warehouses.hasOwnProperty(title)) {
@@ -682,7 +682,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return 0;
     };
-    
+
     /* Return the value of the quantity of items in the warehouse for the given title */
     PHWarehouseManager.prototype.getCurrentCapacity = function(title) {
         if (this._warehouses.hasOwnProperty(title)) {
@@ -694,7 +694,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return 0;
     };
-    
+
     /* Return whether or not the warehouse for the given title exists */
     PHWarehouseManager.prototype.exist = function(title) {
         if (this._warehouses.hasOwnProperty(title) && this._warehouses[title] !== undefined) {
@@ -702,22 +702,22 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return false;
     };
-    
+
     /* Checks if the given warehouse has an item */
     PHWarehouseManager.prototype.hasItem = function(title, id) {
         return this.hasItems(title, id, 'item');
     };
-    
+
     /* Checks if the given warehouse has a weapon */
     PHWarehouseManager.prototype.hasWeapon = function(title, id) {
         return this.hasItems(title, id, 'weapon');
     };
-    
+
     /* Checks if the given warehouse has an armor */
     PHWarehouseManager.prototype.hasArmor = function(title, id) {
         return this.hasItems(title, id, 'armor');
     };
-    
+
     /* Checks if the given warehouse has a key item */
     PHWarehouseManager.prototype.hasKeyItem = function(title, id) {
         return this.hasItems(title, id, 'keyItem');
@@ -728,7 +728,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
     /* ---------------------------------------------------------- *
      *                      LOADING PROCESS                       *
      * ---------------------------------------------------------- */
-    
+
     /* Creating PHWarehouse variable after loading the whole database */
     var _DataManager_createGameObjects_ = DataManager.createGameObjects;
     DataManager.createGameObjects = function() {
@@ -736,7 +736,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         PHPlugins.PHWarehouse = new PHWarehouseManager();
         PHPlugins.PHWarehouse.loadRules();
     };
-    
+
     /* Saves the warehouses when the player saves the game */
     var _DataManager_makeSaveContents_ = DataManager.makeSaveContents;
     DataManager.makeSaveContents = function() {
@@ -744,7 +744,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         contents.phwarehouse = PHPlugins.PHWarehouse._warehouses;
         return contents;
     };
-    
+
     /* Retrieve the warehouses from the save content */
     var _DataManager_extractSaveContents_ = DataManager.extractSaveContents;
     DataManager.extractSaveContents = function(contents) {
@@ -753,7 +753,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         PHPlugins.PHWarehouse._warehouses = contents.phwarehouse;
         PHPlugins.PHWarehouse.loadRules();
     };
-    
+
     var getAllArguments = function(args, startIndex) {
         var str = args[startIndex].toString();
         for (var i = (startIndex+1); i < args.length; i++) {
@@ -761,7 +761,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return str;
     };
-    
+
     var _Game_Interpreter_pluginCommand = Game_Interpreter.prototype.pluginCommand;
     Game_Interpreter.prototype.pluginCommand = function(command, args) {
         _Game_Interpreter_pluginCommand.call(this, command, args);
@@ -831,18 +831,18 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
     /* ---------------------------------------------------------- *
      *                       WINDOW PROCESS                       *
      * ---------------------------------------------------------- */
-    
+
     function Window_WarehouseTitle() {
         this.initialize.apply(this, arguments);
     }
     Window_WarehouseTitle.prototype = Object.create(Window_Base.prototype);
     Window_WarehouseTitle.prototype.constructor = Window_WarehouseTitle;
-    
+
     Window_WarehouseTitle.prototype.initialize = function() {
         Window_Base.prototype.initialize.call(this, 0, 0, Graphics.boxWidth, this.fittingHeight(1));
         this.refresh();
     };
-    
+
     Window_WarehouseTitle.prototype.refresh = function() {
         this.contents.clear();
         this.changeTextColor(this.crisisColor());
@@ -856,7 +856,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
     }
     Window_WarehouseOption.prototype = Object.create(Window_Selectable.prototype);
     Window_WarehouseOption.prototype.constructor = Window_WarehouseOption;
-    
+
     Window_WarehouseOption.prototype.initialize = function() {
         Window_Selectable.prototype.initialize.call(this, 0, this.fittingHeight(1), Graphics.boxWidth, this.fittingHeight(1));
         this.withdrawText = PHPlugins.Params.PHWarehouseWithdrawText;
@@ -865,19 +865,19 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         this.select(0);
         this.activate();
     };
-    
+
     Window_WarehouseOption.prototype.maxItems = function() {
         return 2;
     };
-    
+
     Window_WarehouseOption.prototype.maxCols = function() {
         return 2;
     };
-    
+
     Window_WarehouseOption.prototype.changeOption = function() {
         PHPlugins.PHWarehouse._lastOption = this._index;
     };
-    
+
     Window_WarehouseOption.prototype.refresh = function() {
         var rectWithdraw = this.itemRectForText(0);
         var rectDeposit = this.itemRectForText(1);
@@ -892,18 +892,18 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
     }
     Window_WarehouseCategory.prototype = Object.create(Window_ItemCategory.prototype);
     Window_WarehouseCategory.prototype.constructor = Window_WarehouseCategory;
-    
+
     Window_WarehouseCategory.prototype.initialize = function() {
         Window_ItemCategory.prototype.initialize.call(this);
         this.y = this.fittingHeight(3);
         this.deselect();
         this.deactivate();
     };
-    
+
     Window_WarehouseCategory.prototype.changeCategory = function() {
         PHPlugins.PHWarehouse._lastCategory = this.currentSymbol() || "item";
     };
-    
+
     Window_WarehouseCategory.prototype.maxCols = function() {
         if (PHPlugins.Params.PHWarehouseAllTogether == true) {
             return 1;
@@ -923,7 +923,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return cols;
     };
-    
+
     Window_WarehouseCategory.prototype.makeCommandList = function() {
         if (PHPlugins.Params.PHWarehouseAllTogether == true) {
             this.addCommand(PHPlugins.Params.PHWarehouseAllText, 'all');
@@ -942,12 +942,12 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             }
         }
     };
-    
+
     Window_WarehouseCategory.prototype.setItemWindow = function(itemWindow) {
         this._itemWindow = itemWindow;
         this.update();
     };
-    
+
     Window_WarehouseCategory.prototype.update = function() {
         Window_ItemCategory.prototype.update.call(this);
         this.changeCategory();
@@ -961,11 +961,11 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
     }
     Window_WarehouseItemList.prototype = Object.create(Window_ItemList.prototype);
     Window_WarehouseItemList.prototype.constructor = Window_WarehouseItemList;
-    
+
     Window_WarehouseItemList.prototype.initialize = function() {
         Window_ItemList.prototype.initialize.call(this, 0, this.fittingHeight(5), Graphics.boxWidth, Graphics.boxHeight - this.fittingHeight(7));
     };
-    
+
     Window_WarehouseItemList.prototype.isCurrentItemEnabled = function() {
         if (this._data.length > 0) {
             if (PHPlugins.PHWarehouse._lastOption == 1 && PHPlugins.PHWarehouse.checkCapacity()) {
@@ -978,7 +978,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         return false;
     };
-    
+
     Window_WarehouseItemList.prototype.makeWarehouseItemList = function() {
         var data = PHPlugins.PHWarehouse.getItems();
         this._data = data.filter(function(item) {
@@ -992,17 +992,17 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             this._data.push(null);
         }
     };
-    
+
     Window_WarehouseItemList.prototype.includesWarehouseAll = function(item) {
         return ( (DataManager.isItem(item) && item.itypeId === 1) || (DataManager.isWeapon(item)) || (DataManager.isArmor(item)) || (DataManager.isItem(item) && item.itypeId === 2) );
     };
-    
+
     Window_WarehouseItemList.prototype.makeDepositAllItemList = function() {
         this._data = $gameParty.allItems();
     };
-    
+
     Window_WarehouseItemList.prototype.loadItems = function() {
-    
+
         // Deposit
         if (PHPlugins.PHWarehouse._lastOption == 1) {
             if (PHPlugins.Params.PHWarehouseAllTogether == true) {
@@ -1011,34 +1011,34 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 this.makeItemList();
             }
         }
-    
+
         // Withdraw
         else if (PHPlugins.PHWarehouse._lastOption == 0) {
             this.makeWarehouseItemList();
         }
-    
+
     };
-    
+
     Window_WarehouseItemList.prototype.drawItem = function(index) {
         var item = this._data[index];
         if (item) {
             var numberWidth = this.numberWidth();
             var rect = this.itemRect(index);
             rect.width -= this.textPadding();
-    
+
             this.changePaintOpacity(PHPlugins.PHWarehouse.verifyItem(item));
             this.drawItemName(item, rect.x, rect.y, rect.width - numberWidth);
-    
+
             if (PHPlugins.PHWarehouse._lastOption == 1) {
                 this.drawItemNumber(item, rect.x, rect.y, rect.width);
             } else if (PHPlugins.PHWarehouse._lastOption == 0) {
                 this.drawWarehouseItemNumber(item, rect.x, rect.y, rect.width);
             }
-    
+
             this.changePaintOpacity(1);
         }
     };
-    
+
     Window_WarehouseItemList.prototype.drawWarehouseItemNumber = function(item, x, y, width) {
         var qtty = PHPlugins.PHWarehouse.getQuantity(item);
         if (typeof Yanfly !== "undefined") {
@@ -1050,17 +1050,17 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
             this.drawText(qtty, x, y, width, 'right');
         }
     };
-    
+
     Window_WarehouseItemList.prototype.refresh = function() {
         this.contents.clear();
         this.loadItems();
         this.drawAllItems();
     };
-    
+
     Window_WarehouseItemList.prototype.moveItem = function() {
-    
+
         var item = this.item();
-    
+
         // Deposit
         if (PHPlugins.PHWarehouse._lastOption == 1) {
             if (PHPlugins.PHWarehouse.checkCapacity() && PHPlugins.PHWarehouse.verifyItem(item)) {
@@ -1071,7 +1071,7 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 SoundManager.playBuzzer();
             }
         }
-    
+
         // Withdraw
         else if (PHPlugins.PHWarehouse._lastOption == 0) {
             if (PHPlugins.PHWarehouse.verifyItem(item)) {
@@ -1087,9 +1087,9 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
                 SoundManager.playBuzzer();
             }
         }
-    
+
     };
-    
+
     Window_WarehouseItemList.prototype.playOkSound = function() { };
 
 
@@ -1099,13 +1099,13 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
     }
     Window_WarehouseInfo.prototype = Object.create(Window_Base.prototype);
     Window_WarehouseInfo.prototype.constructor = Window_WarehouseInfo;
-    
+
     Window_WarehouseInfo.prototype.initialize = function() {
         Window_Base.prototype.initialize.call(this, 0, Graphics.boxHeight - this.fittingHeight(1), Graphics.boxWidth, this.fittingHeight(1));
         this.availableSpaceText = PHPlugins.Params.PHWarehouseAvailableSpaceText + " ";
         this.refresh();
     };
-    
+
     Window_WarehouseInfo.prototype.refresh = function() {
         this.contents.clear();
         this.availableSpaceValue = (PHPlugins.PHWarehouse._warehouses[PHPlugins.PHWarehouse._lastActive].maxCapacity - PHPlugins.PHWarehouse.getCurrentCapacity(PHPlugins.PHWarehouse._lastActive)) + " / " + PHPlugins.PHWarehouse._warehouses[PHPlugins.PHWarehouse._lastActive].maxCapacity;
@@ -1118,48 +1118,48 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
     /* ---------------------------------------------------------- *
      *                        SCENE PROCESS                       *
      * ---------------------------------------------------------- */
-    
+
     function Scene_Warehouse() {
         this.initialize.apply(this, arguments);
     }
-    
+
     Scene_Warehouse.prototype = Object.create(Scene_MenuBase.prototype);
     Scene_Warehouse.prototype.constructor = Scene_Warehouse;
-    
+
     Scene_Warehouse.prototype.initialize = function() {
         Scene_MenuBase.prototype.initialize.call(this);
     };
-    
+
     Scene_Warehouse.prototype.create = function() {
         Scene_MenuBase.prototype.create.call(this);
-    
+
         this.createTitle();
         this.createOptions();
         this.createCategory();
         this.createItemList();
         this.createInfoLocation();
-    
+
     };
-    
+
     Scene_Warehouse.prototype.createTitle = function() {
         this._titleWindow = new Window_WarehouseTitle();
         this.addWindow(this._titleWindow);
     };
-    
+
     Scene_Warehouse.prototype.createOptions = function() {
         this._optionWindow = new Window_WarehouseOption();
         this._optionWindow.setHandler('cancel', this.popScene.bind(this));
         this._optionWindow.setHandler('ok', this.onOptionOk.bind(this));
         this.addWindow(this._optionWindow);
     };
-    
+
     Scene_Warehouse.prototype.createCategory = function() {
         this._categoryWindow = new Window_WarehouseCategory();
         this._categoryWindow.setHandler('cancel', this.onCategoryCancel.bind(this));
         this._categoryWindow.setHandler('ok', this.onCategoryOk.bind(this));
         this.addWindow(this._categoryWindow);
     };
-    
+
     Scene_Warehouse.prototype.createItemList = function() {
         this._itemWindow = new Window_WarehouseItemList();
         this._itemWindow.setHandler('ok', this.onItemOk.bind(this));
@@ -1167,19 +1167,19 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         this.addWindow(this._itemWindow);
         this._categoryWindow.setItemWindow(this._itemWindow);
     };
-    
+
     Scene_Warehouse.prototype.createInfoLocation = function() {
         this._infoLocationWindow = new Window_WarehouseInfo();
         this.addWindow(this._infoLocationWindow);
     };
-    
+
     Scene_Warehouse.prototype.onOptionOk = function() {
         this._optionWindow.changeOption();
         this._categoryWindow.activate();
         this._categoryWindow.select(0);
         this._optionWindow.deactivate();
     };
-    
+
     Scene_Warehouse.prototype.onCategoryOk = function() {
         this._itemWindow.activate();
         if (this._itemWindow._data.length > 0) {
@@ -1187,17 +1187,17 @@ PHPlugins.Params.PHWarehouseStackItemQuantity = Boolean(PHPlugins.Params.PHWareh
         }
         this._categoryWindow.deactivate();
     };
-    
+
     Scene_Warehouse.prototype.onCategoryCancel = function() {
         this._categoryWindow.deselect();
         this._optionWindow.activate();
     };
-    
+
     Scene_Warehouse.prototype.onItemCancel = function() {
         this._itemWindow.deselect();
         this._categoryWindow.activate();
     };
-    
+
     Scene_Warehouse.prototype.onItemOk = function() {
         this._itemWindow.moveItem();
         this._infoLocationWindow.refresh();

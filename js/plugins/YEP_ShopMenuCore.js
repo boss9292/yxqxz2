@@ -18,15 +18,17 @@ Yanfly.Shop = Yanfly.Shop || {};
  * @default
  *
  * @param Command Order
- * @desc 这是命令菜单显示的顺序。使用空格分隔各个命令。
+ * @desc This is the order in which the command menu will appear. Use
+ * a space to separate the individual commands.
  * @default Buy Sell Equip Custom Cancel
  *
  * @param Shop List Width
- * @desc 这允许您调整公式，以确定主商店列表窗口的窗口宽度。
+ * @desc This allows you to adjust the formula to determine the window width
+ * for the main shop list windows.
  * @default Graphics.boxWidth / 2 + Graphics.boxWidth / 10
  *
  * @param Command Alignment
- * @desc 命令窗口使用的文本对齐方式。
+ * @desc Text alignment used for the command windows.
  * left     center     right
  * @default center
  *
@@ -34,26 +36,26 @@ Yanfly.Shop = Yanfly.Shop || {};
  * @default
  *
  * @param Default Mode
- * @desc 显示每个演员按统计数据或按演员的比较？
+ * @desc Display a comparison for all actors per stat or per actor?
  * default - All Actors     actor - Individual Actors
  * @default actor
  *
  * @param Stat Switching
- * @desc 通过按左/右键启用统计数据比较切换？
+ * @desc Enable stat comparison switching by pressing left/right?
  * NO - false     YES - true
  * @default true
  *
  * @param Cannot Equip
- * @desc 如果演员无法装备该物品，将显示此文本。
+ * @desc If an actor cannot equip an item, this text is shown.
  * @default Can't Equip
  *
  * @param Stat Font Size
- * @desc 用于属性比较的字体大小。
+ * @desc The font size used for stat comparisons.
  * Default: 28
  * @default 20
  *
  * @param Cannot Equip Font Size
- * @desc 用于“无法装备”文本的字体大小。
+ * @desc The font size used for cannot equip text.
  * Default: 28
  * @default 20
  *
@@ -61,42 +63,42 @@ Yanfly.Shop = Yanfly.Shop || {};
  * @default
  *
  * @param Show Icon
- * @desc 在信息窗口中显示图标吗？
+ * @desc Show the icon in the info window?
  * NO - false     YES - true
  * @default true
  *
  * @param Icon Size
- * @desc 这将是绘制图标的宽度和高度。
-    通常是默认图标宽度和高度的4倍。
+ * @desc This will be the width and height of the icon to be drawn.
+ * This is normally 4x the default Icon Width and Icon Height.
  * @default 128
  *
  * @param Font Size
- * @desc 这会更改描述项的字体大小。
+ * @desc This changes the font size for description items.
  * Default: 28
  * @default 20
  *
  * @param Recovery Format
- * @desc 这是HP/MP恢复的文本格式。
+ * @desc This is the text format for HP/MP Recovery.
  * @default %1 Heal
  *
  * @param Add State
- * @desc 这是添加状态的文本。
+ * @desc This is the text for adding states.
  * @default +State
  *
  * @param Add Buff
- * @desc 这是添加增益的文本。
+ * @desc This is the text for adding buffs.
  * @default +Buff
  *
  * @param Remove State
- * @desc 这是移除状态的文本。
+ * @desc This is the text for remove states.
  * @default -State
-    *
+ *
  * @param Remove Buff
- * @desc 这是移除增益的文本。
+ * @desc This is the text for remove buffs.
  * @default -Buff
  *
  * @param Maximum Icons
- * @desc 状态和增益的最大图标数量。
+ * @desc Maximum number of icons drawn for states and buffs.
  * @default 4
  *
  * @help
@@ -104,51 +106,61 @@ Yanfly.Shop = Yanfly.Shop || {};
  * Introduction
  * ============================================================================
  *
- * RPG Maker MV中的商店菜单与RPG Maker VX和RPG Maker VX Ace中的一样。它相对简单，提供了足够的信息，但并不足以让玩家真正了解他们在购买或销售的内容。
-    这个插件使商店能够显示比RPG Maker MV中显示的基本信息更多的内容，甚至允许在命令窗口中插入自定义命令。
- * *
- * 这个插件还为玩家提供了在参数比较模式之间切换的选项，玩家可以一次显示整个队伍的单独属性，或者一次显示单个角色的所有属性。玩家可以通过按键盘上的“Tab”键或通过触摸演员名称或参数来在这两种模式之间切换。
-    *
+ * The shop menu in RPG Maker MV is the same as it was in RPG Maker VX and RPG
+ * Maker VX Ace. It's relatively basic and provides adequate information, but
+ * not really enough to let the player know what they're actually buying or
+ * even selling. This plugin enables shops to show more than just the basic
+ * information displayed in RPG Maker MV and even allows for custom commands to
+ * be inserted into the command window.
+ *
+ * This plugin also gives the player the option to tab between a parameter
+ * comparison mode with the whole party displaying individual stats at a time
+ * or individual actors displaying all stats at a time. The player can switch
+ * between the two modes by pressing the 'tab' button on the keyboard or with
+ * touch input on the name of the actor or parameter.
+ *
  * ============================================================================
  * Instructions
  * ============================================================================
  *
- * 你可以通过更改“命令顺序”参数来添加和移除命令窗口中的命令。以下是你可以使用的命令列表：
-    *
+ * You can add and remove commands from the Command Window by changing the
+ * 'Command Order' parameter. Here is a list of commands you may use:
+ *
  *   Buy
- *   - 购买物品命令.
+ *   - This is the buy item command.
  *
  *   Sell
- *   - 卖出物品命令.
+ *   - This is the sell item command.
  *
  *   Equip
- *   - 这是直接访问演员装备的装备命令。
+ *   - This is the equip command to directly access an actor's equipment.
  *
  *   Custom
- *   - 如果您有任何自定义商店菜单项，它们将显示在这里。
+ *   - If you have any custom shop menu items, they will be displayed here.
  *
  *   Cancel
- *   - 这将退出商店。
+ *   - This exits the shop.
  *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 您可以使用以下标记来更改商店的各个方面。
+ * You can use the following notetag to alter various shop aspects
  *
  * Item, Weapon, and Armor Notetag:
  *
  *   <Price: x>
- * 此标记允许您超出默认编辑器对物品价格的限制，最高可达到999,999金币。
-   *
+ *   This notetag allows you to exceed the default editor limit for item prices
+ *   of 999,999 gold.
+ *
  *   <Sell Price: x>
- *   这将物品的售价设置为x。
+ *   This sets the selling price of the item to x.
  *
  *   <Cannot Sell>
- *   这使得物品无法被出售。
+ *   This makes it so that the item cannot be sold.
  *
  *   <Can Sell>
- *   这使得物品即使价格为0金币，也可以被出售。
+ *   This makes it so that the item can be sold even if it is at 0 gold.
  *
  * ============================================================================
  * Changelog
@@ -169,7 +181,7 @@ Yanfly.Shop = Yanfly.Shop || {};
  * Version 1.00:
  * - Finished Plugin!
  */
-  //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -225,7 +237,7 @@ DataManager.processShopNotetags = function(group) {
     obj.cannotSell = false;
     obj.canSell = false;
     obj.sellPrice = undefined;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:PRICE):[ ](\d+)>/i)) {

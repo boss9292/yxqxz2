@@ -16,38 +16,41 @@ Yanfly.IUS = Yanfly.IUS || {};
  * @author Yanfly Engine Plugins
  *
  * @param Default Slots
- * @desc 物品可以升级的默认插槽数量。
+ * @desc The default amount of slots items can be upgraded.
  * @default 3
  *
  * @param Slot Variance
- * @desc 具有插槽的物品的默认插槽变化量。
+ * @desc The default slot variance for items with slots.
  * @default 1
  *
  * @param Upgrade Command
- * @desc 用于升级选定物品的命令文本。如果您不希望它出现，请保持空白。    %1 - Item Name
+ * @desc Command text for upgrading the selected item. If you don't
+ * wish for this to appear, keep this blank.    %1 - Item Name
  * @default Upgrade %1
  *
  * @param Show Only
- * @desc 只有当物品可升级时，升级命令才会显示。
+ * @desc The Upgrade Command will only show if item is upgradeable.
  * NO - false     YES - true
  * @default true
  *
  * @param Slots Available
- * @desc 用于显示可用升级槽数量的文本。要隐藏此信息窗口中的内容，请留空。
+ * @desc Text used for amount of upgrade slots available. To hide
+ * this from the info window, leave this blank.
  * @default Slots Available
  *
  * @param Show Slot Upgrades
- * @desc 显示已应用于槽位的升级信息。
+ * @desc Shows what upgrades applied to slots in info window.
  * NO - false     YES - true
  * @default true
  *
  * @param Slot Upgrade Format
- * @desc 这是在显示槽位升级之前使用的文本格式。
+ * @desc This is the text format used before a shown slot upgrade.
  * %1 - Slot Number    %2 - Item Icon and Name
  * @default \}Slot%1: %2\{
  *
  * @param Default Sound
- * @desc 这是在使用物品升级时播放的默认声音。
+ * @desc This is the default sound played when using an
+ * item upgrade.
  * @default Heal2
  *
  * @help
@@ -55,34 +58,40 @@ Yanfly.IUS = Yanfly.IUS || {};
  * Introduction
  * ============================================================================
  *
- * 这个插件需要 YEP_ItemCore。
-  请确保该插件位于插件列表中的 YEP_ItemCore 下方。
- * *
- * 这个插件添加了物品升级器，您可以选择基础物品，然后
-  将相应的物品升级器应用于其上，以提升其属性。
- * *
+ * This plugin requires YEP_ItemCore.
+ * Make sure this plugin is located under YEP_ItemCore in the plugin list.
+ *
+ * This plugin adds Item Upgraders, where you can select the base item and then
+ * apply the appropriate Item Upgraders onto it to boost its parameters.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 以下的备注标签可以用于修改物品升级。
+ * The following notetags can be used to modify item upgrades.
  *
  * Weapon, and Armor Notetags
  *   <Upgrade Slots: x>
- * 这将设置物品可升级的次数，而不是数据库中定义的默认次数。
-   *
+ *   This sets the number of times an item can be upgraded instead of the
+ *   default amount defined in the database.
+ *
  *   <Slot Variance: x>
- * 这样就会为物品提供的槽位数量引入一个随机波动。如果没有使用这个标签，将按照参数中的设置进行。
-   *
+ *   This makes it so that there is a random variance for the number of slots
+ *   provided through the item. If this notetag isn't used, it will go by the
+ *   setting in the parameters.
+ *
  *   <Upgrade Sound: filename>
- * 将升级时播放的声音更改为“filename”。如果没有使用这个标签，将使用“默认声音”参数中的声音。
-   *
+ *   Changes the upgrade sound played to 'filename'. If this notetag isn't
+ *   used, the 'Default Sound' parameter sound will be used instead.
+ *
  *   <Upgrade Effect>
  *    effect
  *    effect
  *   </Upgrade Effect>
- * 这些是应用的效果（按照列出的顺序）。请参考下一节中的“升级效果列表”，以将这些效果应用到升级后的物品。
-   *
+ *   These are the effects applied (in the order they're listed). Refer to the
+ *   'Upgrade Effects List' in the next section to have those effects applied
+ *   to the upgraded item.
+ *
  *   <Upgrade Item Type: All>
  *   <Upgrade Item Type: Regular>
  *   <Upgrade Item Type: Key>
@@ -93,76 +102,90 @@ Yanfly.IUS = Yanfly.IUS || {};
  *   <Upgrade Item Type: Menu>
  *   <Upgrade Item Type: Never>
  *   <Upgrade Item Type: string>
- * 这使得该物品可以用来升级与其匹配的物品类型或物品场合。如果这些都不适合你，你可以使用以下标签，并将‘string’实例放入物品升级类型中。
-   *
+ *   This makes it so this item can be used to upgrade the item that matches
+ *   either the item type or the item occassion. If none of those work for you,
+ *   you can use the following notetag and place an instance for 'string'
+ *   inside of the item upgrade types.
+ *
  *   <Type: string>
- * 将此类型放入物品的备注框中（不是武器或盔甲），它将把‘string’作为其类型。你可以插入多个此标签的副本，使物品具有更多类型。这里的任何类型，如果与前一个标签中的类型匹配，将使物品能够通过该升级物品类型进行升级。
-   *
+ *   Puts this type into the notebox for items (not weapons nor armors) and it
+ *   will add 'string' as its type. You can insert multiple copies of this
+ *   notetag to enable the item to have more types. Any types in here that
+ *   match the types for the previous notetag will enable the item to be
+ *   upgradeable by that upgrade item type.
+ *
  *   <Upgrade Weapon Type: x>
  *   <Upgrade Weapon Type: x, x, x>
  *   <Upgrade Weapon Type: x through x>
- * 这使得只有武器类型 x 的武器可以使用此物品进行升级。
-  如果使用武器类型 0，则所有武器都可以使用此物品进行升级。
- *    *
+ *   This makes it so that only weapon types x can use this item for upgrade.
+ *   If you use weapon type 0, all weapons can be upgraded using this item.
+ *
  *   <Upgrade Armor Type: x>
  *   <Upgrade Armor Type: x, x, x>
  *   <Upgrade Armor Type: x through x>
- * 这使得只有盔甲类型 x 的盔甲可以使用此物品进行升级。
-  如果使用盔甲类型 0，则所有盔甲都可以使用此物品进行升级。
- *    *
+ *   This makes it so that only armor types x can use this item for upgrade.
+ *   If you use armor type 0, all armor can be upgraded using this item.
+ *
  * ============================================================================
  * Upgrade Effects List
  * ============================================================================
  *
- * 以下是您可以使用的效果列表，用于  标签，以便将所需效果应用于升级后的物品。
-  *
- * Effect Text             Upgrade Effect:
- *   Base Name: x          - 将物品的基础名称更改为 x。 *Note2
- *   Boost Count: +x       - 将加速计数增加 x。 *Note2
- *   Boost Count: -x       - 将加速计数减少 x。 *Note2
- *   Eval: x               - 将 x 作为一段代码执行。 *Note2
- *   Name: x               - 将项目的名称更改为 x。 *Note2
- *   Icon: x               - 将项目的图标更改为 x。 *Note2
- *   Prefix: x             - 将项目的前缀更改为 x。 *Note2
- *   Priority Name: x      - 将优先级名称设置为 x。 *Note2
- *   Random Stat: x        - 将“Stat”增加或减少0到x。 *Note1
- *   Random Stat: +x       - 将“Stat”增加0到x。 *Note1
- *   Random Stat: -x       - 将“Stat”减少0到x。 *Note1
- *   Reset Base Name       - 将基础名称重置为默认。
- *   Reset Boost Count     - 将Boost计数重置为0。
- *   Reset Icon            - 将图标重置为默认图标。
- *   Reset Prefix          - 将名称前缀重置为默认。
- *   Reset Stat            - 将“Stat”重置为基础属性值。 *Note1
- *   Reset Suffix          - 将名称后缀重置为默认值。
- *   Reset Full            - 重置关于该项目的所有方面。 *Note3
- *   Slots: x              - 将插槽消耗成本更改为x。 *Note1
- *   Stat: +x              - 将“Stat”增加x。 *Note1
- *   Stat: +x%             - 将“Stat”增加基础属性的x%。 *Note1
- *   Stat: -x              - 将“Stat”减少x。 *Note1
- *   Stat: -x%             - 将“Stat”减少基准属性的x%。 *Note1
- *   Suffix: x             - 将物品的后缀更改为x。 *Note2
- *   Text Color: x         - 将物品的文本颜色更改为x。
+ * The following is a list of effects you can use for the <Upgrade Effects>
+ * notetag to have it apply the desired effects to the upgraded item.
  *
- * Note1: 'Stat' 需要被替换为 'MaxHP', 'MaxMP', 'ATK', 'DEF', 'MAT', 'MDF', 'AGI', 'LUK', 'SLOTS', 'ALL' 或 'CURRENT'。'ALL' 会影响所有属性。
-  'CURRENT' 仅会影响非零的属性。这个效果还会使提升计数 (+x) 增加 1，并更新物品名称。
- * *
- * Note2: 除非通过效果进行更改，否则这不会改变提升计数，也不会更新物品名称。
-  *
- * Note3: 因为这个效果会重置物品的所有内容，它会将玩家从升级菜单中移开，以重置物品的状态。
-  *
+ * Effect Text             Upgrade Effect:
+ *   Base Name: x          - Changes item's base name to x. *Note2
+ *   Boost Count: +x       - Increases Boost Count by x. *Note2
+ *   Boost Count: -x       - Decreases Boost Count by x. *Note2
+ *   Eval: x               - Runs x as a piece of code. *Note2
+ *   Name: x               - Changes item's name to x. *Note2
+ *   Icon: x               - Changes item's icon to x. *Note2
+ *   Prefix: x             - Changes item's prefix to x. *Note2
+ *   Priority Name: x      - Sets priority name to x. *Note2
+ *   Random Stat: x        - Increases or decreases 'Stat' by 0 to x. *Note1
+ *   Random Stat: +x       - Increases 'Stat' by 0 to x. *Note1
+ *   Random Stat: -x       - Decreases 'Stat' by 0 to x. *Note1
+ *   Reset Base Name       - Resets the base name to default.
+ *   Reset Boost Count     - Resets the Boost Count to 0.
+ *   Reset Icon            - Resets the icon back to the default icon.
+ *   Reset Prefix          - Resets name prefix to default.
+ *   Reset Stat            - Resets 'Stat' back to base stat values. *Note1
+ *   Reset Suffix          - Resets name suffix to default.
+ *   Reset Full            - Resets every single aspect about item. *Note3
+ *   Slots: x              - Changes the slot consumption cost to x. *Note1
+ *   Stat: +x              - Increases 'Stat' by x. *Note1
+ *   Stat: +x%             - Increases 'Stat' by x% of base stat. *Note1
+ *   Stat: -x              - Decreases 'Stat' by x. *Note1
+ *   Stat: -x%             - Decreases 'Stat' by x% of base stat. *Note1
+ *   Suffix: x             - Changes item's suffix to x. *Note2
+ *   Text Color: x         - Changes item's text color to x.
+ *
+ * Note1: 'Stat' is to be replaced by 'MaxHP', 'MaxMP', 'ATK', 'DEF', 'MAT',
+ * 'MDF', 'AGI', 'LUK', 'SLOTS', 'ALL' or 'CURRENT'. 'ALL' affects all stats.
+ * 'CURRENT' affects only non-zero stats. This effect will also increase the
+ * boost count (+x) by 1 and update the item's name.
+ *
+ * Note2: This does not alter boost count nor update the item's name unless
+ * it is altered by the effect.
+ *
+ * Note3: Because this effect resets absolutely everything about an item, it
+ * will send the player away from the upgrade menu to reset the standings of
+ * the item.
+ *
  * ============================================================================
  * Plugin Commands
  * ============================================================================
  *
- * 以下是一些你可以在游戏中使用的插件命令，涉及物品菜单中的升级选项：
-  *
- * Plugin Command:
- *   ShowItemUpgrade    - 在物品菜单中显示升级选项。
- *   HideItemUpgrade    - 隐藏物品菜单中的升级选项。
- *   DisableItemUpgrade - 禁用物品菜单中的升级选项。
- *   EnableItemUpgrade  - 启用物品菜单中的升级选项。
+ * The following are some Plugin Commands you can use for your game regarding
+ * the upgrade option in the item menu:
  *
- * 您可以随时使用这些插件命令来调整升级选项。
+ * Plugin Command:
+ *   ShowItemUpgrade    - Shows the upgrade option in the item menu.
+ *   HideItemUpgrade    - Hides the upgrade option in the item menu.
+ *   DisableItemUpgrade - Disables the upgrade option in the item menu.
+ *   EnableItemUpgrade  - Enables the upgrade option in the item menu.
+ *
+ * You can use those Plugin Commands at any time to adjust the upgrade option.
  *
  * ============================================================================
  * Changelog
@@ -193,7 +216,7 @@ Yanfly.IUS = Yanfly.IUS || {};
  * Version 1.00:
  * - Finished plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_ItemCore) {
 
@@ -250,7 +273,7 @@ DataManager.processUpgradeNotetags = function(item) {
     var notedata = item.note.split(/[\r\n]+/);
 
     item.types = item.types || ['ALL'];
-    
+
     if (item.itypeId === 1) item.types.push('REGULAR');
     if (item.itypeId === 2) item.types.push('KEY');
     if (item.itypeId === 3) item.types.push('HIDDEN A');
@@ -259,7 +282,7 @@ DataManager.processUpgradeNotetags = function(item) {
     if (item.occasion === 1) item.types.push('BATTLE');
     if (item.occasion === 2) item.types.push('MENU');
     if (item.occasion === 3) item.types.push('NEVER');
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -300,7 +323,7 @@ ItemManager.initSlotUpgradeNotes = function(item) {
     item.upgradeItemType = [];
     item.upgradeWeaponType = [];
     item.upgradeArmorType = [];
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(note1)) {
@@ -330,11 +353,11 @@ ItemManager.initSlotUpgradeNotes = function(item) {
         item.upgradeArmorType = item.upgradeArmorType.concat(array);
       } else if (line.match(note10)) {
         var range = Yanfly.Util.getRange(parseInt(RegExp.$1),
-    				parseInt(RegExp.$2));
+					parseInt(RegExp.$2));
         item.upgradeWeaponType = item.upgradeWeaponType.concat(range);
       } else if (line.match(note11)) {
         var range = Yanfly.Util.getRange(parseInt(RegExp.$1),
-    				parseInt(RegExp.$2));
+					parseInt(RegExp.$2));
         item.upgradeArmorType = item.upgradeArmorType.concat(range);
       } else if (line.match(note12)) {
         item.upgradeSlotsVariance = parseInt(RegExp.$1);

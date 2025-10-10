@@ -3,24 +3,24 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.0) 显示敌人死亡后宝藏的图标。
+ * @plugindesc (v1.0) Apresenta os ícones dos tesouros após o inimigo morrer.
  * @author Moghunter
  *
  * @param Drop Item Real Time
- * @desc 实时获得物品。
+ * @desc Ganhar o item em tempo real.
  * @default true 
  *
  * @param Animation Type
- * @desc 动画类型。
+ * @desc Tipo de animação.
  * 0 - Bouncing     1 - Floating
  * @default 0
  *
  * @param Fade Duration
- * @desc 物品消失的时间。
+ * @desc Tempo para fazer o item desaparecer.
  * @default 20
  *
  * @param Scale
- * @desc 宝藏图标的大小。
+ * @desc Tamanho do ícone do tesouro.
  * @default 0.8
  *
  * @help  
@@ -29,9 +29,9 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 显示敌人死亡后宝藏的图标。
+ * Apresenta os ícones dos tesouros após o inimigo morrer.
  *
-  */
+ */
 
 //=============================================================================
 // ** PLUGIN PARAMETERS

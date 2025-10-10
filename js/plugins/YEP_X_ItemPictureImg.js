@@ -12,96 +12,78 @@ Yanfly.IPI.version = 1.01;
 
 //=============================================================================
  /*:
- * @plugindesc v1.01 (Requires YEP_ItemCore.js) 允许你在物品菜单中使用图像
-  来替代大图标。
-
+ * @plugindesc v1.01 (Requires YEP_ItemCore.js) Allows you to use images
+ * for items inside of the item menu instead of large icons.
  * @author Yanfly Engine Plugins
  *
- 
  * @param Max Image Width
-
  * @type number
-
  * @min 1
-
- * @desc 如果使用图片，最大图片宽度。
-  不建议超过144。
-
+ * @desc Maximum image width for picture if used.
+ * Not suggested to go above 144.
  * @default 128
  *
- 
  * @param Max Image Height
-
  * @type number
-
  * @min 1
-
- * @desc 如果使用图片，最大图片高度。
-  不建议超过144。
-
+ * @desc Maximum image height for picture if used.
+ * Not suggested to go above 144.
  * @default 128
  *
- 
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
- 
- * 该插件需要 YEPItemCore。请确保该插件在插件列表中位于 YEPItemCore 之下。
-  *
-
- * 对于那些使用 YEP_ItemCore 并启用了“更新场景物品”插件参数的用户，您可能注意到屏幕中央有一个大图标。您是否曾想过，如果它使用一张图片会是什么样子？这个插件将为您提供使用来自游戏“Pictures”文件夹中的图片来表示物品，而不仅仅是图标的功能。现在，您可以为您的游戏增添更多生动的表现方式！
-  *
-
+ * This plugin requires YEP_ItemCore. Make sure this plugin is located under
+ * YEP_ItemCore in the plugin list.
+ *
+ * For those using the YEP_ItemCore and enabled the 'Updated Scene Item' plugin
+ * parameter, you may have noticed the large icon towards the center of the
+ * screen. Ever wondered how it'd be if it were using an image instead? This
+ * plugin will add the functionality to use images from your game's 'Pictures'
+ * folder to represent the item instead of just the icon. Now, you can add more
+ * ways to breathe life into your games!
+ *
  * ============================================================================
-
  * Notetags
-
  * ============================================================================
  *
- 
- * 将以下备注标签插入到您的物品、武器和/或盔甲中，以便在物品菜单中为它们赋予独特的图像。
-  *
-
+ * Insert the following notetags into your items, weapons, and/or armors to
+ * give them unique images in the item menu.
+ *
  * Item, Weapon, and Armor Notetags:
  *
- 
- * <Picture: filename>
-
- * - 这将设置物品使用游戏项目文件夹中“Pictures”文件夹中的“filename”图像。对于“filename”，请不要包含文件扩展名。如果您使用的是名为“Potion.png”的图像，只需将备注标签中的文件名替换为“Potion”。所有内容都区分大小写。此备注标签将默认色相为0。
-     *
-
- * <Picture Image: filename>
-
- * - 这将设置物品使用游戏项目文件夹中“Pictures”文件夹中的“filename”图像。对于“filename”，请不要包含文件扩展名。如果您使用的是名为“Potion.png”的图像，只需将备注标签中的文件名替换为“Potion”。所有内容都区分大小写。此备注标签不会更改色相。
-     *
-
- * <Picture Hue: x>
-
- * - 这将设置物品的图片图像为使用色相x。更改色相将调整所使用图片图像的颜色色相。使用0到360之间的值来设置色相。
-     *
-
+ *   <Picture: filename>
+ *   - This will set the item to use 'filename' image from the 'Pictures'
+ *   folder in your game's project folder. For the 'filename', do not include
+ *   the file extension. If you are using an image named 'Potion.png', simply
+ *   replace the filename in the notetag with 'Potion'. Everything is case
+ *   sensitive. This notetag will default the hue to 0.
+ *
+ *   <Picture Image: filename>
+ *   - This will set the item to use 'filename' image from the 'Pictures'
+ *   folder in your game's project folder. For the 'filename', do not include
+ *   the file extension. If you are using an image named 'Potion.png', simply
+ *   replace the filename in the notetag with 'Potion'. Everything is case
+ *   sensitive. This notetag will not alter the hue.
+ *
+ *   <Picture Hue: x>
+ *   - This will set the item's picture image to use hue x. Altering the hue
+ *   will adjust the color hue for the picture image used. Use a value between
+ *   0 and 360 for the hue.
+ *
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.01:
-
  * - Updated for RPG Maker MV version 1.5.0.
-   *
-
+ *
  * Version 1.00:
-
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_ItemCore) {
 if (Yanfly.Item.version && Yanfly.Item.version >= 1.26) {
@@ -130,7 +112,7 @@ DataManager.isDatabaseLoaded = function() {
     this.processItemImageNotetags1($dataArmors);
     Yanfly._loaded_YEP_X_ItemPictureImg = true;
   }
-
+  
   return true;
 };
 
@@ -141,7 +123,7 @@ DataManager.processItemImageNotetags1 = function(group) {
 
     obj.pictureImg = '';
     obj.pictureHue = 0;
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:PICTURE):[ ](.*)>/i)) {

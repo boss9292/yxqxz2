@@ -3,27 +3,27 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.2) 添加战斗镜头效果。
+ * @plugindesc (v1.2) Adiciona o efeito de camera de batalha.
  * @author Moghunter
  *
  * @param Cam Rate
- * @desc 摄像机范围设置。
+ * @desc Definição do alcance da camera.
  * @default 50
  *
  * @param Cam Speed
- * @desc 摄像机速度。
+ * @desc Velocidade da camera.
  * @default 30 
  *
  * @param Cam Focus Delay
- * @desc 定义激活目标焦点的时间。
+ * @desc Definição do tempo para ativar o foco no alvo.
  * @default 20  
  *
  * @param Cam X-Axis
- * @desc 定义相机的X轴。
+ * @desc Definição X-axis da camera.
  * @default 0
  *
  * @param Cam Y-Axis
- * @desc 定义相机的Y轴。
+ * @desc Definição Y-axis da camera.
  * @default 0
  *
  * @help  
@@ -32,17 +32,17 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 添加战斗摄像头效果。
+ * Adiciona o efeito de camera de batalha.
  *
  * =============================================================================
- * 插件命令
+ * COMANDOS DE PLUGIN
  * =============================================================================
  *
- * - 更改相机的范围。
+ * - Para mudar o alcance da camera.
  *
  * camera_range : X
  * 
- * - 更改相机的速度。
+ * - Para mudar a velocidade da camera.
  * 
  * camera_speed : X
  *
@@ -61,12 +61,12 @@
 　　var Moghunter = Moghunter || {}; 
 
     Moghunter.parameters = PluginManager.parameters('MOG_BattleCamera');
-    Moghunter.bcam_x = Number(Moghunter.parameters['Cam X-Axis'] || 0);
-    Moghunter.bcam_y = Number(Moghunter.parameters['Cam Y-Axis'] || 0);
-    Moghunter.bcam_range = Number(Moghunter.parameters['Cam Rate'] || 50);
+	Moghunter.bcam_x = Number(Moghunter.parameters['Cam X-Axis'] || 0);
+	Moghunter.bcam_y = Number(Moghunter.parameters['Cam Y-Axis'] || 0);
+	Moghunter.bcam_range = Number(Moghunter.parameters['Cam Rate'] || 50);
     Moghunter.bcam_speed = Number(Moghunter.parameters['Cam Speed'] || 30);
-    Moghunter.bcam_ftime = Number(Moghunter.parameters['Cam Focus Delay'] || 20);
-
+	Moghunter.bcam_ftime = Number(Moghunter.parameters['Cam Focus Delay'] || 20);
+	
 //=============================================================================
 // ** Game_Temp
 //=============================================================================

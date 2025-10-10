@@ -18,41 +18,41 @@ Yanfly.Message = Yanfly.Message || {};
  * @default
  *
  * @param Default Rows
- * @desc 这是消息框默认的行数。
+ * @desc This is default amount of rows the message box will have.
  * Default: 4
  * @default 4
  *
  * @param Default Width
- * @desc 这是消息框的默认宽度，以像素为单位。
+ * @desc This is default width for the message box in pixels.
  * Default: Graphics.boxWidth
  * @default Graphics.boxWidth
  *
  * @param Face Indent
- * @desc 如果使用面部图形，则这是文本缩进的距离。
+ * @desc If using a face graphic, this is how much text indents by.
  * Default: Window_Base._faceWidth + 24
  * @default Window_Base._faceWidth + 24
  *
  * @param Fast Forward Key
- * @desc 这是用于快进的按键。
+ * @desc This is the key used for fast forwarding.
  * @default pagedown
  *
  * @param Enable Fast Forward
- * @desc 默认启用快进按钮来加速我的消息吗？
+ * @desc Enable fast forward button for your messages by default?
  * NO - false     YES - true
  * @default true
  *
  * @param Word Wrapping
- * @desc 使用此功能可以默认启用或禁用自动换行。
+ * @desc Use this to enable or disable word wrapping by default.
  * OFF - false     ON - true
  * @default false
  *
  * @param Description Wrap
- * @desc 启用或禁用描述的自动换行。
+ * @desc Enable or disable word wrapping for descriptions.
  * OFF - false     ON - true
  * @default false
  *
  * @param Word Wrap Space
- * @desc 插入带手动换行的空格吗？
+ * @desc Insert a space with manual line breaks?
  * NO - false     YES - true
  * @default false
  *
@@ -60,72 +60,72 @@ Yanfly.Message = Yanfly.Message || {};
  * @default
  *
  * @param Font Name
- * @desc 这是消息窗口使用的默认字体。
+ * @desc This is the default font used for the Message Window.
  * Default: GameFont
  * @default GameFont
  *
  * @param Font Size
- * @desc 这是消息窗口使用的默认字体大小。
+ * @desc This is the default font size used for the Message Window.
  * Default: 28
  * @default 28
  *
  * @param Font Size Change
- * @desc 每当使用 { 和 } 时，它们会根据此值进行调整。
+ * @desc Whenever \{ and \} are used, they adjust by this value.
  * Default: 12
  * @default 12
  *
  * @param Font Changed Max
- * @desc 这是 { 达到的最大大小。
+ * @desc This is the maximum size achieved by \{.
  * Default: 96
  * @default 96
  *
  * @param Font Changed Min
- * @desc 这是 { 达到的最小大小。
+ * @desc This is the minimum size achieved by \{.
  * Default: 12
  * @default 12
  *
  * @param Font Outline
- * @desc 这是消息的默认字体轮廓宽度。
+ * @desc This is the default font outline width for messages.
  * Default: 4
  * @default 4
  *
  * @param Maintain Font
- * @desc 更改字体名称或大小时，保持以下消息一致。
- *  NO - false     YES - true
+ * @desc When changing the font name or size, maintain for following
+ * messages. NO - false     YES - true
  * @default false
  *
  * @param ---Name Box---
  * @default
  *
  * @param Name Box Buffer X
- * @desc 这是名称框的 x 位置的缓冲区。
+ * @desc This is the buffer for the x location of the Name Box.
  * @default -28
  *
  * @param Name Box Buffer Y
- * @desc 这是名称框的 y 位置的缓冲区。
+ * @desc This is the buffer for the y location of the Name Box.
  * @default 0
  *
  * @param Name Box Padding
- * @desc 这是名称框的填充值。
+ * @desc This is the value for the padding of the Name Box.
  * @default this.standardPadding() * 4
  *
  * @param Name Box Color
- * @desc 这是名称框使用的文本颜色。
+ * @desc This is the text color used for the Name Box.
  * @default 0
  *
  * @param Name Box Clear
- * @desc 你希望名称框窗口是透明的吗？
+ * @desc Do you wish for the Name Box window to be clear?
  * NO - false     YES - true
  * @default false
  *
  * @param Name Box Added Text
- * @desc 每当使用名称框时，都会自动添加这段文本。
- * 这可以用来自动设置颜色。
+ * @desc This text is always added whenever the name box is used.
+ * This can be used to automatically set up colors.
  * @default \c[6]
  *
  * @param Name Box Auto Close
- * @desc  每次名称框显示不同的名称时，是否关闭消息窗口？
- * YES - true     NO - false
+ * @desc Close the message window each time the namebox displays a
+ * different name? YES - true     NO - false
  * @default false
  *
  * @help
@@ -133,156 +133,173 @@ Yanfly.Message = Yanfly.Message || {};
  * Introduction
  * ============================================================================
  *
- * 虽然RPG Maker MV Ace确实大大改进了消息系统，但增加一些额外的功能也无妨，例如名称窗口、将文本代码转换为快速写出物品、武器、防具等图标和/或名称的功能。此脚本还为开发者提供了在游戏过程中调整消息窗口大小的能力，赋予其独立的字体，并提供给玩家文本快进功能。
-  *
+ * While RPG Maker MV Ace certainly improved the message system a whole lot, it
+ * wouldn't hurt to add in a few more features, such as name windows,
+ * converting textcodes to write out the icons and/or names of items, weapons,
+ * armours, and* more in quicker fashion. This script also gives the developer
+ * the ability to adjust the size of the message window during the game, give
+ * it a separate font, and to give the player a text fast-forward feature.
+ *
  * ============================================================================
  * Word Wrapping
  * ============================================================================
  *
- * 现在通过消息系统可以实现自动换行。你可以使用插件命令启用或禁用自动换行。使用自动换行时，如果单词超出消息窗口的区域，它将自动换行至下一行。需要注意的是，自动换行会禁用编辑器的换行符，并且要求你使用插件提供的换行符。
-  *
- * **<br> or <line break> 是用于插入换行符的文本代码。在你希望开始新的一行时，可以在相关部分前后使用此代码。**
-  *
- * 请记住，自动换行主要用于消息窗口。然而，在其他情况中，换行的处理方式可能不同。
- * **在您希望看到自动换行的地方，如物品描述，**
-  **请在文本开头插入以启用它。**
- * *
+ * Word wrapping is now possible through the message system. You can enable and
+ * disable Word wrap using Plugin Commands. While using word wrap, if the word
+ * is to extend past the message window's area, it will automatically go to the
+ * following line. That said, word wrap will disable the editor's line breaks
+ * and will require you to use the ones provided by the plugin:
+ *
+ * <br> or <line break> is text code to apply a line break. Use this before or
+ * after a part in which you wish to start a new line.
+ *
+ * Keep in mind word wrapping is mostly for message windows. However, in other
+ * places that you'd like to see word wrapping, such as item descriptions,
+ * insert <WordWrap> at the beginning of the text to enable it.
+ *
  * ============================================================================
  * Text Codes
  * ============================================================================
  *
- * 通过在消息中使用某些文本代码，您可以让游戏将它们替换为以下内容：
-  *
+ * By using certain text codes in your messages, you can have the game replace
+ * them with the following:
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
+ *
  * Text Code   Function
- * \V[n]       由第n个变量的值替换。
- * \N[n]       由第n个角色的名字替换。
- * \P[n]       由第n个队伍成员的名字替换。
- * \G          由货币单位替换。
- * \C[n]       用第n种颜色绘制后续文本。
- * \I[n]       绘制第n个图标。
- * \{          将文本大小增加一个单位。
- * \}          将文本大小减少一个单位。
- * \\          用反斜杠字符替换。
- * \$          打开金币窗口。
- * \.          等待四分之一秒。
- * \|          等待一秒钟。
- * \!          等待按钮输入。
- * \>          将剩余文本一次性显示在同一行上。
- * \<          取消一次性显示文本的效果。
- * \^         不要在显示文本后等待输入。
-   *
+ *   \V[n]       Replaced by the value of the nth variable.
+ *   \N[n]       Replaced by the name of the nth actor.
+ *   \P[n]       Replaced by the name of the nth party member.
+ *   \G          Replaced by the currency unit.
+ *   \C[n]       Draw the subsequent text in the nth color.
+ *   \I[n]       Draw the nth icon.
+ *   \{          Increases the text size by one step.
+ *   \}          Decreases the text size by one step.
+ *   \\          Replaced with the backslash character.
+ *   \$          Opens the gold window.
+ *   \.          Waits 1/4th seconds.
+ *   \|          Waits 1 second.
+ *   \!          Waits for button input.
+ *   \>          Display remaining text on same line all at once.
+ *   \<          Cancel the effect that displays text all at once.
+ *   \^          Do not wait for input after displaying text.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Wait:       Effect:
- * \w[x]     - 等待 x 帧（60 帧 = 1 秒）。仅消息窗口。
-   *
+ *
+ *  Wait:       Effect:
+ *    \w[x]     - Waits x frames (60 frames = 1 second). Message window only.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * NameWindow: Effect:
- * \n<x>     - 创建一个带有 x 字符串的名称框。左侧。 *Note
- * \nc<x>    - 创建一个带有 x 字符串的名称框。居中。 *Note
- * \nr<x>    - 创建一个带有 x 字符串的名称框。右对齐。 *Note
-   *
- * *Note: 仅适用于消息窗口。
-   *
+ *
+ *  NameWindow: Effect:
+ *    \n<x>     - Creates a name box with x string. Left side. *Note
+ *    \nc<x>    - Creates a name box with x string. Centered. *Note
+ *    \nr<x>    - Creates a name box with x string. Right side. *Note
+ *
+ *              *Note: Works for message window only.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Line Break  Effect:
- * <br>      - 如果使用自动换行模式，这将导致换行。
-   *
+ *
+ *  Line Break  Effect:
+ *    <br>      - If using word wrap mode, this will cause a line break.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Position:   Effect:
- * \px[x]    - 将文本的 x 位置设置为 x。
- * \py[x]    - 将文本的 y 位置设置为 y。
-   *
+ *
+ *  Position:   Effect:
+ *    \px[x]    - Sets x position of text to x.
+ *    \py[x]    - Sets y position of text to y.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Outline:    Effect:
- * \oc[x]    - 将轮廓颜色设置为 x。
- * \ow[x]    - 将轮廓宽度设置为 x。
-   *
+ *
+ *  Outline:    Effect:
+ *   \oc[x]    - Sets outline colour to x.
+ *   \ow[x]    - Sets outline width to x.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Font:       Effect:
- * \fr       - 重置所有字体更改。
- * \fs[x]    - 将字体大小更改为x。
- * \fn<x>    - 将字体名称更改为x。
- * \fb       - 切换字体的粗体。
- * \fi       - 切换字体的斜体。
-   *
+ *
+ *  Font:       Effect:
+ *    \fr       - Resets all font changes.
+ *    \fs[x]    - Changes font size to x.
+ *    \fn<x>    - Changes font name to x.
+ *    \fb       - Toggles font boldness.
+ *    \fi       - Toggles font italic.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Actor:      Effect:
- * \af[x]    - 显示角色X的头像。 *Note
- * \ac[x]    - 写出角色的等级名称。
- * \an[x]    - 写出角色的昵称。
-   *
- * *Note: 仅适用于消息窗口。
-   *
+ *
+ *  Actor:      Effect:
+ *    \af[x]    - Shows face of actor x. *Note
+ *    \ac[x]    - Writes out actor's class name.
+ *    \an[x]    - Writes out actor's nickname.
+ *
+ *              *Note: Works for message window only.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Party:      Effect:
- * \pf[x]    - 显示队员x的头像。. *Note
- * \pc[x]    - 写出队员x的等级名称.
- * \pn[x]    - 写出队员x的昵称。.
-   *
- * *Note: Works for message window only.
-   *
+ *
+ *  Party:      Effect:
+ *    \pf[x]    - Shows face of party member x. *Note
+ *    \pc[x]    - Writes out party member x's class name.
+ *    \pn[x]    - Writes out party member x's nickname.
+ *
+ *              *Note: Works for message window only.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Names:      Effect:
- * \nc[x]    - 写出等级X的名字。
- * \ni[x]    - 写出物品X的名字。
- * \nw[x]    - 写出武器X的名字。
- * \na[x]    - 写出盔甲X的名字。
- * \ns[x]    - 写出技能X的名字。
- * \nt[x]    - 写出状态X的名字。
-   *
+ *
+ *  Names:      Effect:
+ *    \nc[x]    - Writes out class x's name.
+ *    \ni[x]    - Writes out item x's name.
+ *    \nw[x]    - Writes out weapon x's name.
+ *    \na[x]    - Writes out armour x's name.
+ *    \ns[x]    - Writes out skill x's name.
+ *    \nt[x]    - Writes out state x's name.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * Icon Names: Effect:
- * \ii[x]    - 写出项目X的名称，包括图标。
- * \iw[x]    - 写出武器X的名称，包括图标。
- * \ia[x]    - 写出盔甲X的名称，包括图标。
- * \is[x]    - 写出技能X的名称，包括图标。
- * \it[x]    - 写出状态X的名称，包括图标。
-   *
+ *
+ *  Icon Names: Effect:
+ *    \ii[x]    - Writes out item x's name including icon.
+ *    \iw[x]    - Writes out weapon x's name including icon.
+ *    \ia[x]    - Writes out armour x's name including icon.
+ *    \is[x]    - Writes out skill x's name including icon.
+ *    \it[x]    - Writes out state x's name including icon.
+ *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-   *
- * 这些是通过此脚本添加的文本代码。请记住，有些文本代码仅适用于消息窗口。否则，它们将适用于帮助描述、演员传记等。
-  *
+ *
+ * And those are the text codes added with this script. Keep in mind that some
+ * of these text codes only work for the Message Window. Otherwise, they'll
+ * work for help descriptions, actor biographies, and others.
+ *
  * ============================================================================
  * Plugin Commands
  * ============================================================================
  *
- * 以下是一些插件命令，您可以通过事件编辑器使用它们来更改消息系统的各个方面。
-  *
+ * The following are some plugin commands you can use through the Event Editor
+ * to change various aspects about the Message system.
+ *
  * Plugin Comand
- * MessageRows 6
- * - 将显示的消息行数更改为6。如果您正在使用连续模式，
- * 显示文本事件，这将继续显示以下行的文本，直到达到行数限制。超过部分将被截断，直到下一条消息开始，以避免意外重叠。
-   *
- * MessageWidth 400
- * - 将消息窗口的宽度更改为400像素。这将截断任何超过此宽度的内容。
- * 将窗口宽度调整为400像素，这会导致一些文字被截断，调整时请注意！
-   *
- * EnableWordWrap
- * - 启用自动换行。如果一个单词超出了窗口大小，它将
- * 自动换行。请记住，你需要使用 \br 来进行换行。
-   *
- * DisableWordWrap
- * - 这将禁用自动换行。换行将会在编辑器中开始新的一行
-  - 时自动发生。
-     *
- * EnableFastForward
- * - 启用快进键以便与消息一起使用。
-   *
- * DisableFastForward
- * - 禁用快进键以便不与消息一起使用。
-   *
+ *   MessageRows 6
+ *   - Changes the Message Rows displayed to 6. If you are using continuous
+ *   Show Text events, this will continue displaying the following lines's
+ *   texts until it hits the row limit. Anything after that is cut off until
+ *   the next message starts to avoid accidental overlap.
+ *
+ *   MessageWidth 400
+ *   - Changes the Message Window Width to 400 pixels. This will cut off any
+ *   words that are shown too far to the right so adjust accordingly!
+ *
+ *   EnableWordWrap
+ *   - Enables wordwrapping. If a word extends past the window size, it will
+ *   automatically move onto the next line. Keep in mind, you will need to use
+ *   \br to perform line breaks.
+ *
+ *   DisableWordWrap
+ *   - This disables wordwrapping. Line breaks will be automatic at points
+ *   where a new line is started in the editor.
+ *
+ *   EnableFastForward
+ *   - Enables Fast Forward key from working with messages.
+ *
+ *   DisableFastForward
+ *   - Disables Fast Forward key from working with messages.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -332,18 +349,18 @@ Yanfly.Message = Yanfly.Message || {};
  *
  * Version 1.06:
  * - Fixed a bug that would cause masking problems with mobile devices.
-   *
+ *
  * Version 1.05:
  * - Fixed a bug that would cause the namebox window to appear distorted.
-   *
+ *
  * Version 1.04:
  * - Fixed a bug that captured too many text codes with the namebox window.
  * - Timed Name Window's closing speed with main window's closing speed.
-   *
+ *
  * Verison 1.03:
  * - Fixed a bug with textcodes that messed up wordwrapping.
  * - Fixed a bug with font reset, italic, and bold textcodes.
-   *
+ *
  * Version 1.02:
  * - Namebox Window's overlap feature that's in every MV window is now disabled
  * to allow for overlapping with main message window.
@@ -357,7 +374,7 @@ Yanfly.Message = Yanfly.Message || {};
  * Version 1.00:
  * - Finished plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables

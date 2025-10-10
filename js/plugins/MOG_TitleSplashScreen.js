@@ -3,26 +3,26 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.0) 在标题屏幕之前添加标志。
+ * @plugindesc (v1.0) Adiciona logos antes da tela de título.
  * @author Moghunter
  *
  * @param Splash Frames
- * @desc 徽标数量。
+ * @desc Quantidade de logos.
  * (Default = 1) 
  * @default 1
  *
  * @param Slash Duration
- * @desc 标志的持续时间。
+ * @desc Duração do logo.
  * (Default = 60)
  * @default 60
  *
  * @param Splash Fade Duration
- * @desc 渐变速度。
+ * @desc Velocidade do fade.
  * (Default = 2)
  * @default 2
  *
  * @param Full Screen Mode
- * @desc 启用全屏模式。 (真 / 假)
+ * @desc Ativar o modo em tela cheia. (true  / false)
  * (Default = false)
  * @default false
  * 
@@ -32,19 +32,19 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在标题屏幕前添加多个 logo。
-    需要提供文件。
- * *
+ * Adiciona multiplos logos antes da tela de título.
+ * Serâo necessários os arquivos.
+ *
  * Splash_INDEX.png
  *
- * 将 INDEX 替换为图片的编号。
+ * no lugar da INDEX coloque a numeração da imagem.
  *
  * Splash_0.png
  * Splash_1.png
  * Splash_2.png
  * ...
  *
- * 将图片放入文件夹：
+ * Coloque as imagens na pasta: 
  *
  * img/titles2/
  */
@@ -131,7 +131,7 @@ Scene_Splash_Screen.prototype.refresh_splash_screen = function() {
    this._splash_sprite.opacity = 0;
    this._splash_data[0] += 1;
    this._splash_data[1] = this._splash_data[2];
-
+   
 };
 
 //==============================

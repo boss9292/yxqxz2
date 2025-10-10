@@ -2677,7 +2677,7 @@ Window_Options.prototype.windowHeight = function() {
 
 Window_Options.prototype.updatePlacement = function() {
     this.x = (Graphics.boxWidth - this.width) / 2;
-    this.y = (Graphics.boxHeight - this.height) / 2 - 45;//设置[xiaorui]
+    this.y = (Graphics.boxHeight - this.height) / 2 - 80;//设置[xiaorui]
 };
 
 Window_Options.prototype.makeCommandList = function() {
@@ -2983,9 +2983,6 @@ Window_ShopBuy.prototype.refresh = function() {
 Window_ShopBuy.prototype.makeItemList = function() {
     this._data = [];
     this._price = [];
-    if(Utils.myGoods != undefined){
-        this._shopGoods = Utils.myGoods;
-    }
     this._shopGoods.forEach(function(goods) {
         var item = null;
         switch (goods[0]) {
@@ -3004,7 +3001,6 @@ Window_ShopBuy.prototype.makeItemList = function() {
             this._price.push(goods[2] === 0 ? item.price : goods[3]);
         }
     }, this);
-    Utils.myGoods = undefined;
 };
 
 Window_ShopBuy.prototype.drawItem = function(index) {
@@ -3048,8 +3044,7 @@ Window_ShopSell.prototype.initialize = function(x, y, width, height) {
 };
 
 Window_ShopSell.prototype.isEnabled = function(item) {
-    //return item && item.price > 0;
-	return item;
+    return item && item.price > 0;
 };
 
 //-----------------------------------------------------------------------------

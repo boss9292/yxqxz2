@@ -7,39 +7,39 @@
  * @author Moghunter
  *
  * @param Hud X-Axis
- * @desc 定义Hud的X轴位置。
+ * @desc Definição da posição X-Axis da Hud.
  * @default 555
  *
  * @param Hud Y-Axis
- * @desc 定义Hud的Y轴位置。
+ * @desc Definição da posição Y-Axis da Hud.
  * @default 500
  *
  * @param Name X-Axis
- * @desc 定义名称的X轴位置。
+ * @desc Definição da posição X-Axis do nome.
  * @default 78
  *
  * @param Name Y-Axis
- * @desc 定义名称的Y轴位置
+ * @desc Definição da posição Y-Axis do nome.
  * @default 24
  *
  * @param Icon X-Axis
- * @desc 定义图标的X轴位置。
+ * @desc Definição da posição X-Axis do ícone.
  * @default 42
  *
  * @param Icon Y-Axis
- * @desc 定义图标的Y轴位置。
+ * @desc Definição da posição Y-Axis do ícone.
  * @default 24  
  *
  * @param Duration
- * @desc 定义展示时间。
+ * @desc Definição do tempo de apresentação.
  * @default 90
  *
  * @param Gold Icon Index
- * @desc 定义表示钱的图标索引。
+ * @desc Definição da Index da ícone que representa o dinheiro.
  * @default 163
  *
  * @param Font Size
- * @desc 定义字体大小。
+ * @desc Definição do tamanho da fonte.
  * @default 20
  *	 
  * @help  
@@ -48,12 +48,13 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 显示游戏中获得的宝藏的Hud。
-* 需要以下文件。(img/system/)。
+ * Apresenta uma Hud com os tesouros adquiridos no jogo.
+ * Serão necessários os arquivos. (img/system/)
+ *
  * Treasure.png
  *
  * =============================================================================
- * 要隐藏或显示Hud，请通过以下代码使用。
+ * Para ocultar ou apresentar a hud use os códigos abaixo através do
  * PLUGIN COMMAND
  *
  * show_treasure_hud
@@ -65,7 +66,7 @@
  * (v1.2) - Correção de apresentar a hud em valores negativos. 
  * (v1.1) - Correção de apresentar a hud na função equip do personagem.
  *
-  */
+ */
 
 //=============================================================================
 // ** PLUGIN PARAMETERS
@@ -182,10 +183,7 @@ Game_Party.prototype.gainItem = function(item, amount, includeEquip) {
 var _alias_mog_thud_gainGold = Game_Party.prototype.gainGold;
 Game_Party.prototype.gainGold = function(amount) {
 	_alias_mog_thud_gainGold.call(this,amount);
-	// 检查是否正在处理Lagomoro_Mission任务奖励，如果是则不显示金钱HUD提示
-	if ($gameSystem._thud_visible && !this.inBattle() && amount > 0 && !($gameTemp._lagomoroMissionRewardActive)) {
-		$gameTemp._thud_data = [true,"gold",amount];
-	}
+	if ($gameSystem._thud_visible && !this.inBattle() && amount > 0) {$gameTemp._thud_data = [true,"gold",amount]};
     $gameTemp._thud_int = false;
 };
 

@@ -3,76 +3,76 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.3) 显示带有地图名称的Hud。
+ * @plugindesc (v1.3) Apresenta uma Hud com o nome do mapa.
  * @author Moghunter
  *
  * @param Hud X-Axis
- * @desc 定义Hud的X轴位置。
+ * @desc Definição da posição X-Axis da Hud.
  * @default 250
  *
  * @param Hud Y-Axis
- * @desc 定义Hud的Y轴位置。
+ * @desc Definição da posição Y-Axis da Hud.
  * @default 60
  *
  * @param Name X-Axis
- * @desc 定义名称的X轴位置。
+ * @desc Definição da posição X-Axis do nome.
  * @default 80
  *
  * @param Name Y-Axis
- * @desc 定义名称的Y轴位置。
+ * @desc Definição da posição Y-Axis do nome.
  * @default 15
  *
  * @param Duration
- * @desc 定义显示时间。
+ * @desc Definição do tempo de apresentação.
  * @default 160
  *
  * @param Font Size
- * @desc 定义字体大小。
+ * @desc Definição do tamanho da fonte.
  * @default 20
  *
  * @param Font Italic
- * @desc 启用斜体字体。
+ * @desc Ativar fonte em itálico.
  * @default false
  *
  * @param Slide Animation
- * @desc 启用滑动动画。
+ * @desc Ativar animação de deslize.
  * @default true
  *
  * @param Zoom Animation
- * @desc 启用缩放动画。
+ * @desc Ativar animação de zoom.
  * @default false
  *
  * @param Zoom Text Animation
- * @desc 仅对文本启用缩放动画。
+ * @desc Ativar animação de zoom apenas para o texto.
  * @default true
  * 
  * @param Particle Animation
- * @desc 启用粒子动画。
+ * @desc Ativar animação de partículas.
  * @default true
  *
  * @param Particles Number
- * @desc 粒子数量。
+ * @desc Numero partículas.
  * @default 15
  *
  * @param Circle Animation
- * @desc 启用圆形动画。
+ * @desc Ativar Animação de círculo.
  * @default true
  *
  * @param Circle X-Axis
- * @desc 定义圆形的X轴位置。
+ * @desc Definição X-axis do círculo.
  * @default -120
  *
  * @param Circle Y-Axis
- * @desc 定义圆形的Y轴位置。
+ * @desc Definição Y-axis do círculo.
  * @default 0
  *
  * @param Circle Z-Index
- * @desc 定义圆形的Z轴索引。
- * 0 - 在布局下方 / 1 在布局上方。
+ * @desc Definição Z-index do círculo.
+ * 0 - Abaixo do Layout  /  1 Acima do Layout.
  * @default 0
  *
  * @param Circle Rotation Speed
- * @desc 定义旋转速度。
+ * @desc Definição da velocidade de rotação.
  * @default 0.01
  *
  * @help  
@@ -81,9 +81,9 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 显示带有地图名称的HUD。
-    将需要文件。（img/system/）
- * *
+ * Apresenta uma Hud com o nome do mapa.
+ * Serão necessários os arquivos. (img/system/)
+ *
  * MapName.png
  * MapName_Circle.png
  * MapName_Particles.png 
@@ -402,7 +402,7 @@ Map_Name_Hud.prototype.createParticles = function() {
 		 if (this.data().cw != 0) {this.refreshParticles(this._particles[i],true)};
 	};
 };
-
+  
 //==============================
 // * update Particles
 //==============================

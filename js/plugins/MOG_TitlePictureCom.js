@@ -3,50 +3,50 @@
 //=============================================================================
 
 /*:
- * @plugindesc (v1.4) 在图像中添加命令，代替窗口。
+ * @plugindesc (v1.4) Adiciona comandos em imagens no lugar da janela.
  * @author Moghunter
  *
  * @param Title Sprite
- * @desc 激活精灵中的标题名称。
-    需要在 img/titles2/ 文件夹中有 Title.png 文件。
+ * @desc Ativar o nome do título em sprite.
+ * É necessário ter o arquivo Title.png na pasta img/titles2/
  * @default true
  * 
  * @param Title Sprite X-Axis
- * @desc 标题文本的X轴定义。
+ * @desc Definição X-axis do texto do título.
  * @default 0
  *
  * @param Title Sprite Y-Axis
- * @desc 标题文本的Y轴定义。
+ * @desc Definição Y-axis do texto do título.
  * @default 0 
  * 
  * @param Cursor Visible
- * @desc 启用光标。
+ * @desc Ativar cursor.
  * @default true
  *
  * @param Cursor Wave Animation
- * @desc 启用滑动动画。
+ * @desc Ativar animação de deslize.
  * @default true
  * 
  * @param Cursor X-Axis
- * @desc 光标的X轴定义。
+ * @desc Definição X-axis do cursor.
  * @default 8
  *
  * @param Cursor Y-Axis
- * @desc 光标的Y轴定义。
+ * @desc Definição Y-axis do cursor.
  * @default -10  
  *
  * @param Command Pos 1
- * @desc 命令 1 的位置定义。
+ * @desc Definição da posição do comando 1.
  * E.g -     32,32
  * @default 650,460
  *
  * @param Command Pos 2
- * @desc 命令 2 的位置定义。
+ * @desc Definição da posição do comando 2.
  * E.g -     32,32
  * @default 660,490
  *
  * @param Command Pos 3
- * @desc 命令 3 的位置定义。
+ * @desc Definição da posição do comando 3.
  * E.g -     32,32
  * @default 665,520
  *
@@ -91,16 +91,16 @@
  * By Moghunter 
  * https://atelierrgss.wordpress.com/
  * =============================================================================
- * 在图像中添加命令，代替窗口。
-    需要拥有以下文件：
- * *
+ * Adiciona comandos em imagens no lugar da janela.
+ * É necessário ter os arquivos:
+ *
  * Command_0.png, Command_1.png, Command_2.png , Command_3.png ... 
  *
- * 将图像保存在文件夹中：
+ * Grave as imagens na pasta:
  *
  * img/titles2/
  * ============================================================================= 
- * 还需要一张表示光标的图片。
+ * Será necessário também uma imagem representando o cursor.
  *
  * Cursor.png
  *
@@ -113,7 +113,7 @@
  *      - Correção do lag ao trocar de comandos.
  * v1.1 - Corrigido o glich de poder clicar no comando durante o fade.
  *
-  */
+ */
 
 //=============================================================================
 // ** PLUGIN PARAMETERS
@@ -287,7 +287,7 @@ Scene_Title.prototype.refresh_picture_command = function() {
 		this._com_pictures_data[i] = [this._com_sprites[i].x,this._com_pictures[i].width ,this._com_sprites[i].y,this._com_pictures[i].height / 2 ];
 	}; 
 };
-
+  
 //==============================
 // * Update Picture Commands
 //==============================

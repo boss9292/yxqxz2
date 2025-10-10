@@ -12,62 +12,64 @@ Yanfly.UCE.version = 1.00;
 
 //=============================================================================
  /*:
- * @plugindesc v1.00 在特定的游戏进程中触发常规事件，例如在加载时、战斗后等。
+ * @plugindesc v1.00 Make common events occur at specific gameplay points
+ * such as on loading, after battles, etc.
  * @author Yanfly Engine Plugins
  *
  * @param ---General---
  * @default
  *
  * @param Load Game Event
- * @desc 每次玩家加载游戏时运行此常规事件。
-    如果不希望运行常规事件，请设置为0。
+ * @desc Run this common event each time the player loads a game.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @param Battle Won Event
- * @desc 每次玩家赢得战斗时运行此常规事件。
-    如果不希望运行常规事件，请设置为0。
+ * @desc Run this common event each time the player wins a battle.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @param Escape Battle Event
- * @desc 每次玩家赢得战斗时运行此常规事件。
-    如果不希望运行常规事件，请设置为0。
+ * @desc Run this common event each time the player wins a battle.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @param Close Menu Event
- * @desc 每次玩家进入船只时运行此常规事件。
-    如果不希望运行常规事件，请设置为0。
+ * @desc Run this common event each time the player closes main menu.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
+
  * @param ---Vehicles---
  * @default
  *
  * @param Boat Enter Event
- * @desc 每次玩家退出船只时运行此常规事件。
-    如果不希望运行常规事件，请设置为0。
+ * @desc Run this common event each time the player enters a boat.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @param Boat Exit Event
- * @desc 每次玩家进入船只时运行此常规事件。
-    如果不希望运行常规事件，请设置为0。
+ * @desc Run this common event each time the player exits a boat.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @param Ship Enter Event
- * @desc 每次玩家进入船只时运行此常规事件。
-    如果不希望运行常规事件，请设置为0。
+ * @desc Run this common event each time the player enters a ship.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @param Ship Exit Event
- * @desc 每次玩家离开船只时运行此公共事件。
-    如果不希望运行公共事件，请设置为0。
+ * @desc Run this common event each time the player exits a ship.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @param Airship Enter Event
- * @desc 每次玩家进入飞空艇时运行此公共事件。
-    如果不希望运行公共事件，请设置为0。
+ * @desc Run this common event each time the player enters airship.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @param Airship Exit Event
- * @desc 每次玩家离开飞空艇时运行此公共事件。
-    如果不希望运行公共事件，请设置为0。
+ * @desc Run this common event each time the player exits airship.
+ * Set as 0 if you do not wish to run a common event.
  * @default 0
  *
  * @help
@@ -75,31 +77,46 @@ Yanfly.UCE.version = 1.00;
  * Introduction
  * ============================================================================
  *
- * 有时，我们希望在RPG Maker项目的某些环节中对发生的事情有更多控制。原本可以通过公共事件轻松完成的任务，因为没有合适的触发器来激活这些公共事件变得更加困难。这个插件使得某些触发器可以在加载游戏、赢得战斗、逃脱战斗等情况下发生。
-    *
+ * Sometimes, we'd like a little bit more control over the kinds of things that
+ * occur during certain aspects of our RPG Maker projects. What could have been
+ * easily done through common events is made more difficult because there are
+ * no proper triggers to activate those common events. This plugin enables
+ * certain triggers to occur from loading a game, winning a battle, escaping a
+ * battle, and more.
+ *
  * ============================================================================
  * Instructions
  * ============================================================================
  *
- * 更改插件参数，为每个你希望与公共事件关联的触发器设置相应的公共事件ID。触发器如下，并附有一些使用示例：
-    *
+ * Change the plugin parameters for each of the triggers you want tied to a
+ * common event to reflect the ID of that common event. The triggers will be
+ * the following along with some examples of how they can be used:
+ *
  * - Load Game -
- * 每当游戏加载时发生。这可以用于诸如故事回顾、调整游戏内计时器或检查更新等操作。
-    *
+ * Will occur whenever the game is loaded. This can be used for things like
+ * story recaps, adjusting in-game timers, or checking for updates.
+ *
  * - Battle Won -
- * 每当战斗胜利且玩家返回地图时触发。可以用于战斗后更新某些变量或统计数据。
-    *
+ * Will proc whenever a battle is won and the player returns to the map. Can be
+ * used for things like updating certain variables or statistics after battle.
+ *
  * - Escape Battle -
- * 与之前类似，但将在玩家逃脱战斗时发生。可以用于例如玩家需要执行潜行任务或其他任务的事件，逃脱战斗可以将他们带回特定地点。
-    *
+ * Like the previous but will occur whenever the player escapes battle instead.
+ * This can be used for things such as events where the player would have to be
+ * on a stealth mission or whatever and escaping can bring them back into a
+ * certain spot.
+ *
  * - Close Menu -
- * 当玩家退出主菜单并返回地图场景时发生。可以用于重新校准装备、进行检查、触发自定义事件等。
-    *
+ * Occurs when the player exits the main menu and returns to the map scene. Can
+ * be used for recalibrating equipment, making checks, custom events, and more.
+ *
  * - Vehicle Enter -
  * - Vehicle Exit -
- * 当玩家进入/退出特定的车辆时，这些事件将会发生。可以用来在特定车辆中启用/禁用某些HUD，增强沉浸感。
-    */
-    //=============================================================================
+ * These events will occur whenever the player will enter/exit the specific
+ * vehicle. This can be used to enable/disable certain HUD's while in specific
+ * vehicles to give a more immersive feeling.
+ */
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables

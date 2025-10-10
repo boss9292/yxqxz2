@@ -12,593 +12,420 @@ Yanfly.Augment = Yanfly.Augment || {};
 //=============================================================================
  /*:
  * @plugindesc v1.08 宝石镶嵌系统，放在Requires YEP_ItemCore.js之后
-
  * @author Yanfly Engine Plugins
  *
- 
  * @param ---Default---
-
  * @default
  *
- 
  * @param Weapon Slots
-
- * @desc 您的武器使用的默认增强槽位。
-  用逗号分隔每个槽位。
-
+ * @desc The default augment slots your weapon uses.
+ * Separate each slot with a comma.
  * @default Glyph, Mark, Orb, Orb
  *
- 
  * @param Armor Slots
-
- * @desc 您的武器使用的默认增强槽位。
-  用逗号分隔每个槽位。
-
+ * @desc The default augment slots your weapon uses.
+ * Separate each slot with a comma.
  * @default Sphere, Orb, Orb, Orb
  *
- 
  * @param Enable Augments
-
- * @desc 在游戏开始时在动作窗口中默认启用增强功能吗？
-
+ * @desc Enable augments by default at game start in action window?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param Show Augments
-
- * @desc 在信息窗口中默认显示增强功能在游戏开始时吗？
-
+ * @desc Show augments by default at game start in info window?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param ---Command Window---
-
  * @default
  *
- 
  * @param Augment Slot Format
-
- * @desc 这就是增强槽位将出现的方式：
-
+ * @desc This is how the augment slots will appear:
  * %1 - Slot Name     %2 - Equipment Name
-
  * @default \c[16]%1:\c[0] %2
  *
- 
  * @param No Augment Text
-
- * @desc 如果一个槽位没有增强项，它将呈现如下：
-
+ * @desc This is how a slot appears if it has no augments.
  * @default \c[7]- None -
  *
- 
  * @param Remove Augment
-
- * @desc 用于从物品中移除增强项的文本。
-
+ * @desc Text used to remove augments from item.
  * @default \i[16]Detach Augment
  *
- 
  * @param ---Info Window---
-
  * @default
  *
- 
  * @param Show Augment Info
-
- * @desc 在信息窗口中显示增强项吗？
-
+ * @desc Show Augments in the info window?
  * NO - false     YES - true
-
  * @default true
  *
- 
  * @param Info Title
-
- * @desc 显示增强项的文本。
-
+ * @desc Text used to display augments.
  * @default Augments
  *
- 
  * @param Title Alignment
-
- * @desc 你希望标题使用什么对齐方式？
-
+ * @desc What alignment do you want to use for the title?
  * left     center     right
-
  * @default center
  *
- 
  * @help
-
  * ============================================================================
-
  * Introduction
-
  * ============================================================================
  *
- 
- * 此插件需要 YEP_ItemCore。
-  确保此插件在插件列表中位于 YEP_ItemCore 之下。
-
- * *
-
- * 附加增强插件是为物品核心插件制作的扩展插件。
-  它允许装备能够将增强组件附加到各种槽位，这些槽位可以为每个物品单独定义。槽位可以是特定类别的，唯一属于该物品，或者是全局共享的，适用于所有物品。增强效果可以涉及参数变化、添加技能、调整状态抗性、设置攻击元素等！
-
- * *
-
+ * This plugin requires YEP_ItemCore.
+ * Make sure this plugin is located under YEP_ItemCore in the plugin list.
+ *
+ * Attachable Augments is an extension plugin made for the Item Core plugin. It
+ * allows equipment to be able to attach augment components to various slots,
+ * that you can define individually per item. These slots can be of a certain
+ * category unique to that item or global across all items. The effects used
+ * with the augment can involve parameter changes, adding skills, adjust state
+ * resistances, place attack elements, and more!
+ *
  * ============================================================================
-
  * Notetags
-
  * ============================================================================
  *
- 
- * 你可以使用以下注释标签来设置增强效果在你的游戏中如何工作，并影响你的装备。
-  *
-
+ * You can use the following notetags to setup how augments work in your game
+ * and affect your equipment.
+ *
  * Weapon and Armor Notetags:
  *
- 
- * <Augment Slots>
-
- * Rune
-
- * Glyph
-
- * Orb
-
- * Mark
-
- * </Augment Slots>
-
- * 这允许你设置该物品使用的增益类型。
-  增益槽使用的名称是该物品所使用的增益类型。
-
- *  *
-
- * <No Augment Slots>
-
- * 这使得该物品没有增益槽。
-   *
-
+ *   <Augment Slots>
+ *    Rune
+ *    Glyph
+ *    Orb
+ *    Mark
+ *   </Augment Slots>
+ *   This allows you to set what kind of augments are used for the item. The
+ *   names used for the augment slots are the augment types used for that item.
+ *
+ *   <No Augment Slots>
+ *   This makes the item have no augment slots.
+ *
  * Item, Weapon, Armor Notetags
  *
- 
- * <Augment: type>
-
- * augment effect
-
- * augment effect
-
- * </Augment: type>
-
- * 这将把物品变成非独立物品。该物品可以用来增强包含适当增强“类型”的装备。
-  这个特定的标签将决定附加增强组件时的增强效果，以及拆卸组件时的反向效果。
-  插入多组这些标签，以便在不同的增强槽类型上使用时产生不同的增强效果。
-
- *  *
-
- * <Augment Attach: type>
-
- * augment effect
-
- * augment effect
-
- * </Augment Attach: type>
-
- * 这将把物品变成非独立物品。该物品可以用来增强包含适当增强“类型”的装备。
-  这个标签只会决定在增强组件附加到装备时应用的增强效果，而不会影响拆卸时的效果。
-  插入多组这些标签，以便在不同的增强槽类型上使用时产生不同的增强效果。
-
- *  *
-
- * <Augment Detach: type>
-
- * augment effect
-
- * augment effect
-
- * </Augment Detach: type>
-
- * 这将把物品变成非独立物品。该物品可以用来增强包含适当增强“类型”的装备。
-  这个标签只会决定在增强组件从装备中拆卸时应用的增强效果，而不是在附加时。
-  插入多组这些标签，以便在不同的增强槽类型上使用时产生不同的增强效果。
-
- *  *
-
+ *   <Augment: type>
+ *    augment effect
+ *    augment effect
+ *   </Augment: type>
+ *   This will change the item into a non-Independent item. This item can be
+ *   used to augment equipment that contain the appropriate augment 'type'.
+ *   This particular notetag will decide the augment effect for attaching the
+ *   augment component and the reverse effect for detaching the component.
+ *   Insert multiple sets of these notetags to allow different augment effects
+ *   when used on different augment slot types.
+ *
+ *   <Augment Attach: type>
+ *    augment effect
+ *    augment effect
+ *   </Augment Attach: type>
+ *   This will change the item into a non-Independent item. This item can be
+ *   used to augment equipment that contain the appropriate augment 'type'.
+ *   This notetag will decide only the augment effects that are applied when
+ *   the augment component is attached to the equipment and not when detached.
+ *   Insert multiple sets of these notetags to allow different augment effects
+ *   when used on different augment slot types.
+ *
+ *   <Augment Detach: type>
+ *    augment effect
+ *    augment effect
+ *   </Augment Detach: type>
+ *   This will change the item into a non-Independent item. This item can be
+ *   used to augment equipment that contain the appropriate augment 'type'.
+ *   This notetag will decide only the augment effects that are applied when
+ *   the augment component is detached from the equipment and not attached.
+ *   Insert multiple sets of these notetags to allow different augment effects
+ *   when used on different augment slot types.
+ *
  * ============================================================================
-
  * Augment Effect List
-
  * ============================================================================
  *
- 
- * 以下是您可以在 <Augment: type>,<Augment Attach: type>, 
-
- * <Augment Detatch: type>标签中使用的效果列表，用于将所需效果应用于升级后的物品。
-  *
-
+ * The following is a list of effects you can use for the <Augment: type>,
+ * <Augment Attach: type>, <Augment Detatch: type> notetags to have it apply
+ * the desired effects to the upgraded item.
+ *
  * --- Effects ---
  *
- 
  * Param: +x
-
  * Param: -x
-
- * - 将 'Param' 替换'MaxHP'、'MaxMP'、'ATK'、'DEF'、'MAT'、'MDF'、'AGI' 或 'LUK'。这将使物品的对应参数增加/减少 x。
-    *
-
+ * - Replace 'Param' with 'MaxHP', 'MaxMP', 'ATK', 'DEF', 'MAT', 'MDF', 'AGI',
+ * or 'LUK'. This will increase/decrease the parameter for the item by x.
+ *
  * ---
  *
- 
  * Param: +x%
-
  * Param: -x%
-
- * - 将 'Param' 替换为 'MaxHP'、'MaxMP'、'ATK'、'DEF'、'MAT'、'MDF'、'AGI'。
-
- * 将'LUK'、'HIT'、'EVA'、'CRI'、'CEV'、'MEV'、'MRF'、'CNT'、'HRG'、'MRG'、'TRG'、'TGR'、'GRD'、'REC'、'PHA'、'MCR'、'TCR'、'PDR'、'MDR'、'FDR' 或 'EXR' 替换为相应的参数。这将增加/减少该项物品在该参数上的比率，增加或减少 x%。有关这些统计数据的更多信息，请参阅基础参数控制、额外参数公式和特殊参数公式插件。
-
- * *
-
+ * - Replace 'Param'  with 'MaxHP', 'MaxMP', 'ATK', 'DEF', 'MAT', 'MDF', 'AGI',
+ * 'LUK', 'HIT', 'EVA', 'CRI', 'CEV', 'MEV', 'MRF', 'CNT', 'HRG', 'MRG', 'TRG',
+ * 'TGR', 'GRD', 'REC', 'PHA', 'MCR', 'TCR', 'PDR', 'MDR', 'FDR', or 'EXR'.
+ * This will increase/decrease the rate for that parameter for the item by x%.
+ * Refer to the Base Parameter Control, Extra Parameter Formula, and Special
+ * Parameter Formula plugins for more information regarding these stats.
+ *
  * ---
  *
- 
  * Boost: +x
-
  * Boost: -x
-
- * - 这将增加或减少物品的增益次数 x。
-   *
-
+ * - This will increase or decrease the boost count of the item by x.
+ *
  * ---
  *
- 
  * Price: +x
-
  * Price: -x
-
- * - 这将增加或减少物品的价格 x。
-   *
-
+ * - This will increase or decrease the price of the item by x.
+ *
  * ---
  *
- 
  * Cannot Detach
-
- * - 这使得一旦应用，增益无法被拆卸。
-   *
-
+ * - This makes the augment unable to be detached once applied.
+ *
  * ---
  *
- 
  * Add Attack Element: x
-
  * Remove Attack Element: x
-
- * - 向物品添加/移除攻击元素'x'。你可以使用元素的名称或ID。如果使用名称，并且数据库中有多个相同名称的元素，则优先选择ID最高的元素。
-    *
-
+ * - Add/Remove Attack Element 'x' to item. You can use either the name or the
+ * ID of the element. If the name is used and you have multiple elements in
+ * your database with the same name, priority will be given to the element with
+ * the highest ID.
+ *
  * ---
  *
- 
  * Add Attack State: x
-
  * Add Attack State: x, y%
-
  * Remove Attack State: x
-
  * Remove Attack State: x, y%
-
- * - 向物品添加/移除攻击状态'x'。你可以使用状态的名称或ID。如果使用名称，并且数据库中有多个相同名称的状态，则优先选择ID最高的状态。如果使用'y'，则该状态的成功触发率为y%。如果未使用'y'，则该状态的成功触发率为100%。
-    *
-
+ * - Add/Remove Attack State 'x' to item. You can use either the name of the ID
+ * of the state. If the name is used and you have multiple states in your
+ * database with the same name, priority will be given to the state with the
+ * highest ID. If 'y' is used, then the success rate of landing the state will
+ * be y%. If 'y' is not used, the success rate of landing the state is 100%.
+ *
  * ---
  *
- 
  * Add Debuff Rate: param, x%
-
  * Add Debuff Rate: param, +x%
-
  * Add Debuff Rate: param, -x%
-
  * Remove Debuff Rate: param, x%
-
  * Remove Debuff Rate: param, +x%
-
  * Remove Debuff Rate: param, -x%
-
- * - 将'param'替换为'MaxHP'、'MaxMP'、'ATK'、'DEF'、'MAT'、'MDF'、'AGI'或'LUK'。为物品添加/移除该参数的 debuff 影响率，设置为'x%'的比例。
-    *
-
+ * - Replace 'param' with 'MaxHP', 'MaxMP', 'ATK', 'DEF', 'MAT', 'MDF', 'AGI',
+ * or LUK. Add/remove the debuff affliction rate of the parameter for the item
+ * to 'x%' rate.
+ *
  * ---
  *
- 
  * Add Element Rate: x, y%
-
  * Add Element Rate: x, +y%
-
  * Add Element Rate: x, -y%
-
  * Remove Element Rate: x, y%
-
  * Remove Element Rate: x, +y%
-
  * Remove Element Rate: x, -y%
-
- * - 向物品添加/移除元素率'x'。您可以使用元素的名称或ID。如果使用名称，并且数据库中有多个元素具有相同的名称，则优先选择ID最高的元素。物品的元素率将设置为'y%'的比例。
-    *
-
+ * - Add/Remove element rate 'x' to item. You can use either the name or the
+ * ID of the element. If the name is used and you have multiple elements in
+ * your database with the same name, priority will be given to the element with
+ * the highest ID. The item's element rate for 'x' will be 'y%' rate.
+ *
  * ---
  *
- 
  * Add Passive State: x
-
  * Remove Passive State: x
-
- * - 需要安装YEP_AutoPassiveStates.js。向物品添加/移除被动状态'x'。您可以使用状态的名称或ID。如果使用名称，并且数据库中有多个状态具有相同的名称，则优先选择ID最高的状态。
-    *
-
+ * - Requires YEP_AutoPassiveStates.js installed. Add/Remove passive state 'x'
+ * to item. You can use either the name or the ID of the state. If the name is
+ * used and you have multiple states in your database with the same name,
+ * priority will be given to the state with the highest ID.
+ *
  * ---
  *
- 
  * Add Skill: x
-
  * Remove Skill: x
-
- * - 向物品添加/移除技能'x'。您可以使用技能的名称或ID。如果使用名称，并且数据库中有多个技能具有相同的名称，则优先选择ID最高的技能。这将使得只要物品装备了此增强，演员就能临时使用该技能。
-    *
-
+ * - Add/Remove skill 'x' to item. You can use either the name or the ID of the
+ * skill. If the name is used and you have multiple skills in your database
+ * with the same name, priority will be given to the skill with the highest ID.
+ * This will make the skill temporarily usable by the actor as long as the item
+ * is equipped with the augment on it.
+ *
  * ---
  *
- 
  * Add Skill Type: x
-
  * Add SType: x
-
  * Remove Skill Type: x
-
  * Remove SType: x
-
- * - 向物品添加/移除技能类型'x'。您可以使用技能类型的名称或ID。如果使用名称，并且数据库中有多个技能类型具有相同的名称，则优先选择ID最高的技能类型。这将使得只要物品装备了此增强，演员就能临时使用该技能类型。
-    *
-
+ * - Add/Remove skill type 'x' to item. You can use either the name or the ID
+ * of the skill type. If the name is used and you have multiple skills in your
+ * database with the same name, priority will be given to the skill type with
+ * the highest ID. This will make the skill type temporarily usable by the
+ * actor as long as the item is equipped with the augment on it.
+ *
  * ---
  *
- 
  * Add State Rate: x, y%
-
  * Add State Rate: x, +y%
-
  * Add State Rate: x, -y%
-
  * Remove State Rate: x, y%
-
  * Remove State Rate: x, +y%
-
  * Remove State Rate: x, -y%
-
- * - 向物品添加/移除状态率，用于状态'x'。您可以使用状态的名称或ID。如果使用名称，并且数据库中有多个状态具有相同的名称，则优先选择ID最高的状态。物品的状态'x'的状态率将为'y%'。
-    *
-
+ * - Add/Remove state rate for state 'x' to item. You can use either the name
+ * or the ID of the state. If the name is used and you have multiple states in
+ * your database with the same name, priority will be given to the state with
+ * the highest ID. The item's state rate for 'x' will be 'y%' rate.
+ *
  * ---
  *
- 
  * Add State Resist: x
-
  * Remove State Resist: x
-
- * - 向物品添加/移除状态抗性，用于状态'x'。您可以使用状态的名称或ID。如果使用名称，并且数据库中有多个状态具有相同的名称，则优先选择ID最高的状态。
-    *
-
+ * - Add/Remove state resist for state 'x' to item. You can use either the name
+ * or the ID of the state. If the name is used and you have multiple states in
+ * your database with the same name, priority will be given to the state with
+ * the highest ID.
+ *
  * ---
  *
- 
  * Change Base Name: x
-
  * Cancel Base Name: x
-
  * - Changes/Cancels the base name of the item to 'x' while the augment is on
-
  * the item. If an item has multiple augments that alter the base name, then
-
  * priority is given to the first augment that alters the base name.
  *
- 
  * ---
  *
- 
  * Change Icon: x
-
  * Cancel Icon: x
-
- * - 在物品上附加时，将物品的基础名称更改/取消为'x'。如果物品有多个附加物品会改变基础名称，则优先选择第一个更改基础名称的附加物品。
-    *
-
+ * - Changes/cancels the icon of the item to 'x' while the augment is on the
+ * item. If an item has multiple augments that alter the icon, then priority is
+ * given to the first augment that alters the icon.
+ *
  * ---
  *
- 
  * Change Prefix: x
-
  * Cancel Prefix: x
-
- * - 在物品上附加时，将物品的图标更改/取消为'x'。如果物品有多个附加物品会改变图标，则优先选择第一个更改图标的附加物品。
-    *
-
+ * - Changes/Cancels the prefix of the item to 'x' while the augment is on the
+ * item. If an item has multiple augments that alter the prefix, then priority
+ * is given to the first augment that alters the priority.
+ *
  * ---
  *
- 
  * Change Priority Name: x
-
  * Cancel Priority Name: x
-
- * - 在物品上附加时，将物品的优先级名称更改/取消为'x'。如果物品有多个附加物品会改变优先级名称，则优先选择第一个更改优先级名称的附加物品。
-    *
-
+ * - Changes/Cancels the priority name of the item to 'x' while the augment is
+ * on the item. If an item has multiple augments that alter the priority name,
+ * then priority is given to the first augment that alters the priority name.
+ *
  * ---
  *
- 
  * Change Suffix: x
-
  * Cancel Suffix: x
-
- * - 在物品上附加时，将物品的后缀更改/取消为'x'。如果物品有多个附加物品会改变后缀，则优先选择第一个更改后缀的附加物品。
-    *
-
+ * - Changes/Cancels the suffix of the item to 'x' while the augment is on the
+ * item. If an item has multiple augments that alter the suffix, then priority
+ * is given to the first augment that alters the suffix.
+ *
  * ---
  *
- 
  * Change Text Color: x
-
  * Cancel Text Color: x
-
- * - 在物品上附加时，将物品的文本颜色更改/取消为'x'。如果物品有多个附加物品会改变文本颜色，则优先选择第一个更改文本颜色的附加物品。*
-
+ * - Changes/Cancels the text color used for the item to 'x' while the augment
+ * is on the item. If an item has multiple augments that alter the text color,
+ * then priority is given to the first augment that alters text color.
+ *
  * ============================================================================
-
  * Lunatic Mode - Attach and Detach Evals
-
  * ============================================================================
  *
- 
- * 对于有JavaScript经验的用户，您可以使用以下 Lunatic Mode 注释标签来制作自定义效果，用于附加和卸下某些附加物品。
-  *
-
+ * For those with JavaScript experience, you can use the following Lunatic Mode
+ * notetags to make custom effects regarding the attaching and detaching of
+ * certain augments.
+ *
  * --- Attach ---
  *
- 
  * <Augment Attach Eval: type>
-
- * item.price += $gameParty.highestLevel();
-
- * item.params[0] += $gameParty.highestLevel();
-
+ *  item.price += $gameParty.highestLevel();
+ *  item.params[0] += $gameParty.highestLevel();
  * </Augment Attach Eval: type>
-
- * “type”指的是用于附加的槽位类型。“item”变量指的是正在被增强的主物品。“effectItem”变量指的是作为附加组件使用的物品。当附加物品时，此 eval 代码才会运行。
-  *
-
+ * The 'type' refers to the slot type used for the augment. The 'item' variable
+ * refers to the main item being augmented. The 'effectItem' variable refers to
+ * the item being used as an augment component. This eval will only run when
+ * the augment is being attached.
+ *
  * --- Detach ---
  *
- 
  * <Augment Detach Eval: type>
-
- * item.price -= $gameParty.highestLevel();
-
- * item.params[0] -= $gameParty.highestLevel();
-
+ *  item.price -= $gameParty.highestLevel();
+ *  item.params[0] -= $gameParty.highestLevel();
  * </Augment Detach Eval: type>
-
- * “type”指的是用于增强的槽位类型。“item”变量指的是被增强的主要物品。“effectItem”变量指的是作为增强组件使用的物品。这个评估仅在增强被附加时运行。
-  *
-
+ * The 'type' refers to the slot type used for the augment. The 'item' variable
+ * refers to the main item being augmented. The 'effectItem' variable refers to
+ * the item being used as an augment component. This eval will only run when
+ * the augment is being attached.
+ *
  * ============================================================================
-
  * Plugin Commands
-
  * ============================================================================
  *
- 
- * 有几个插件命令可以与这个插件一起使用。
+ * There's a couple of pluging commands you can use with this plugin.
  *
- 
  * Plugin Command:
  *
- 
- * EnableAugments
-
- * - 这将启用物品操作菜单中的增强功能。启用后，玩家现在可以将增强器附加到物品上或从物品上卸下增强器。
-     *
-
- * DisableAugments
-
- * - 这将禁用物品操作菜单中的增强功能，并隐藏相关选项，玩家将无法将增强器附加到物品上或从物品上卸下增强器。
-     *
-
- * ShowAugments
-
- * - 这将在查看物品详情时，在物品信息窗口中显示增强功能。
-     *
-
- * HideAugments
-
- * - 这将在查看物品详情时，隐藏物品信息窗口中的增强功能。
-     *
-
+ *   EnableAugments
+ *   - This will enable augments in the item action menu. With them enabled,
+ *   the player can now attach and detach augments to their items.
+ *
+ *   DisableAugments
+ *   - This will disable augments in the item action menu and hide their
+ *   options so that the player will be unable to attach or detach augments
+ *   from their items.
+ *
+ *   ShowAugments
+ *   - This will show the augments in the item info window when looking at
+ *   item details.
+ *
+ *   HideAugments
+ *   - This will hide the augments in the item info window when looking at
+ *   item details.
+ *
  * ============================================================================
-
  * Changelog
-
  * ============================================================================
  *
- 
  * Version 1.08:
-
  * - Fixed a typo within the code. Please update Item Core, Item Disassemble,
-
  * Attachable Augments, and More Currencies if you are using those plugins.
  *
- 
  * Version 1.07:
-
  * - Fixed a bug that caused adding attack state augments without a rate to not
-
  * work properly.
  *
- 
  * Version 1.06:
-
  * - Fixed a bug that caused certain named augment settings to not work
-
  * work properly upon reloading a game.
  *
- 
  * Version 1.05:
-
  * - Fixed a bug that specifically made the LUK: +x% and LUK: -x% augments not
-
  * work properly.
  *
- 
  * Version 1.04:
-
  * - Added +y% and -y% versions of attachments for various augment effects.
-   *
-
+ *
  * Version 1.03:
-
  * - Bug fixed for Add Element Rate: x, y% not working properly.
-   *
-
+ *
  * Verison 1.02a:
-
  * - Fixed a bug that caused Independent Item-types to crash the game when used
-
  * within the menu.
-
  * - Fixed a bug that caused custom Lunatic Mode effects to not operate unless
-
  * there existed basic augment effects.
-
  * - Fixed a bug that caused param% changes to not function correctly.
-   *
-
+ *
  * Version 1.01:
-
  * - Fixed a bug that caused a crash when equipping "empty" augments.
-   *
-
+ *
  * Version 1.00:
-
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 if (Imported.YEP_ItemCore) {
 
@@ -655,7 +482,7 @@ DataManager.isDatabaseLoaded = function() {
     this.processAugmentNotetags2($dataArmors);
     Yanfly.YEP_X_AttachAugments = true;
   }
-
+  
   return true;
 };
 
@@ -706,7 +533,7 @@ DataManager.processAugmentNotetags1 = function(group, isWeapon) {
     }
     
     var evalMode = 'none';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:AUGMENT SLOT|AUGMENT SLOTS)>/i)) {
@@ -735,7 +562,7 @@ DataManager.processAugmentNotetags2 = function(group, isWeapon) {
     var evalType = 'none';
     obj.augmentEvalAttach = {};
     obj.augmentEvalDetach = {};
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<AUGMENT:[ ](.*)>/i)) {

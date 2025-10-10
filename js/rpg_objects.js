@@ -26,56 +26,6 @@ Game_Temp.prototype.reserveCommonEvent = function(commonEventId) {
     this._commonEventId = commonEventId;
 };
 
-Game_Temp.prototype.runCommonEvent = function(commonEventId) {
-    // 检查公共事件是否存在
-    var ce = $dataCommonEvents[commonEventId];
-    if (!ce) {
-        console.warn('Common Event ' + commonEventId + ' does not exist!');
-        return;
-    }
-    // 在战斗中：交给战斗解释器执行（逐帧执行，尊重等待与并发）
-    if (SceneManager._scene && SceneManager._scene instanceof Scene_Battle) {
-        // 战斗中：强制排队，避免同帧与动作序列解释器竞争导致丢失
-        this.enqueueBattleCommonEvent(commonEventId, 2); // 默认延迟2帧，避免同帧拥堵
-    } else {
-        // 在地图/非战斗场景：按标准流程预约，由场景解释器逐帧驱动
-        this.reserveCommonEvent(commonEventId);
-    }
-};
-
-// 入队战斗公共事件（带最小延迟与去重）
-Game_Temp.prototype.enqueueBattleCommonEvent = function(commonEventId, minDelayFrames) {
-    this._pendingBattleCEs = this._pendingBattleCEs || [];
-    var delay = Math.max(0, Number(minDelayFrames) || 0);
-    // 去重：若队列中已有相同id且冷却未到，则不再重复加入
-    var exists = this._pendingBattleCEs.some(function(e){ return e && e.id === commonEventId; });
-    if (!exists) {
-        this._pendingBattleCEs.push({ id: commonEventId, cd: delay });
-    }
-};
-
-Game_Temp.prototype.runCommonEventWithDelay = function(commonEventId, delayTime) {
-    // 检查公共事件是否存在
-    if ($dataCommonEvents[commonEventId]) {
-        // 创建一个新的 Game_Interpreter 实例
-        const interpreter = new Game_Interpreter();
-        
-
-        // 延迟执行公共事件
-        setTimeout(() => {
-            // 设置公共事件
-            interpreter.setup($dataCommonEvents[commonEventId].list, 0);
-            
-            // 执行事件命令
-            while (interpreter.isRunning()) {
-                interpreter.update();
-            }
-        }, delayTime);  // 延迟时间，单位为毫秒
-    } else {
-        console.warn(`Common Event ${commonEventId} does not exist!`);
-    }
-};
-
 Game_Temp.prototype.clearCommonEvent = function() {
     this._commonEventId = 0;
 };
@@ -7331,7 +7281,7 @@ Game_Character.prototype.findDirectionTo = function(goalX, goalY) {
     if (this.x === goalX && this.y === goalY) {
         return 0;
     }
-    
+
     start.parent = null;
     start.x = this.x;
     start.y = this.y;
@@ -7339,7 +7289,7 @@ Game_Character.prototype.findDirectionTo = function(goalX, goalY) {
     start.f = $gameMap.distance(start.x, start.y, goalX, goalY);
     nodeList.push(start);
     openList.push(start.y * mapWidth + start.x);
-    
+
     while (nodeList.length > 0) {
         var bestIndex = 0;
         for (var i = 0; i < nodeList.length; i++) {
@@ -7347,42 +7297,42 @@ Game_Character.prototype.findDirectionTo = function(goalX, goalY) {
                 bestIndex = i;
             }
         }
-    
+
         var current = nodeList[bestIndex];
         var x1 = current.x;
         var y1 = current.y;
         var pos1 = y1 * mapWidth + x1;
         var g1 = current.g;
-    
+
         nodeList.splice(bestIndex, 1);
         openList.splice(openList.indexOf(pos1), 1);
         closedList.push(pos1);
-    
+
         if (current.x === goalX && current.y === goalY) {
             best = current;
             break;
         }
-    
+
         if (g1 >= searchLimit) {
             continue;
         }
-    
+
         for (var j = 0; j < 4; j++) {
             var direction = 2 + j * 2;
             var x2 = $gameMap.roundXWithDirection(x1, direction);
             var y2 = $gameMap.roundYWithDirection(y1, direction);
             var pos2 = y2 * mapWidth + x2;
-    
+
             if (closedList.contains(pos2)) {
                 continue;
             }
             if (!this.canPass(x1, y1, direction)) {
                 continue;
             }
-    
+
             var g2 = g1 + 1;
             var index2 = openList.indexOf(pos2);
-    
+
             if (index2 < 0 || g2 < nodeList[index2].g) {
                 var neighbor;
                 if (index2 >= 0) {
@@ -7403,12 +7353,12 @@ Game_Character.prototype.findDirectionTo = function(goalX, goalY) {
             }
         }
     }
-    
+
     var node = best;
     while (node.parent && node.parent !== start) {
         node = node.parent;
     }
-    
+
     var deltaX1 = $gameMap.deltaX(node.x, start.x);
     var deltaY1 = $gameMap.deltaY(node.y, start.y);
     if (deltaY1 > 0) {
@@ -7420,7 +7370,7 @@ Game_Character.prototype.findDirectionTo = function(goalX, goalY) {
     } else if (deltaY1 < 0) {
         return 8;
     }
-    
+
     var deltaX2 = this.deltaXFrom(goalX);
     var deltaY2 = this.deltaYFrom(goalY);
     if (Math.abs(deltaX2) > Math.abs(deltaY2)) {
@@ -7428,7 +7378,7 @@ Game_Character.prototype.findDirectionTo = function(goalX, goalY) {
     } else if (deltaY2 !== 0) {
         return deltaY2 > 0 ? 8 : 2;
     }
-    
+
     return 0;
 };
 
@@ -9397,7 +9347,7 @@ Game_Interpreter.prototype.command113 = function() {
 
         if (command.code === 112)
             depth++;
-    
+
         if (command.code === 413) {
             if (depth > 0)
                 depth--;
@@ -10120,12 +10070,12 @@ Game_Interpreter.prototype.command282 = function() {
     var allReady = tileset.tilesetNames.map(function(tilesetName) {
         return ImageManager.reserveTileset(tilesetName, 0, this._imageReservationId);
     }, this).every(function(bitmap) {return bitmap.isReady();});
-    
+
     if (allReady) {
         $gameMap.changeTileset(this._params[0]);
         ImageManager.releaseReservation(this._imageReservationId);
         this._imageReservationId = null;
-    
+
         return true;
     } else {
         return false;
@@ -10573,7 +10523,7 @@ Game_Interpreter.requestImages = function(list, commonList){
             case 101:
                 ImageManager.requestFace(params[0]);
                 break;
-    
+
             // Common Event
             case 117:
                 var commonEvent = $dataCommonEvents[params[0]];
@@ -10587,7 +10537,7 @@ Game_Interpreter.requestImages = function(list, commonList){
                     }
                 }
                 break;
-    
+
             // Change Party Member
             case 129:
                 var actor = $gameActors.actor(params[0]);
@@ -10596,7 +10546,7 @@ Game_Interpreter.requestImages = function(list, commonList){
                     ImageManager.requestCharacter(name);
                 }
                 break;
-    
+
             // Set Movement Route
             case 205:
                 if(params[1]){
@@ -10608,7 +10558,7 @@ Game_Interpreter.requestImages = function(list, commonList){
                     });
                 }
                 break;
-    
+
             // Show Animation, Show Battle Animation
             case 212: case 337:
                 if(params[1]) {
@@ -10621,7 +10571,7 @@ Game_Interpreter.requestImages = function(list, commonList){
                     ImageManager.requestAnimation(name2, hue2);
                 }
                 break;
-    
+
             // Change Player Followers
             case 216:
                 if (params[0] === 0) {
@@ -10631,12 +10581,12 @@ Game_Interpreter.requestImages = function(list, commonList){
                     });
                 }
                 break;
-    
+
             // Show Picture
             case 231:
                 ImageManager.requestPicture(params[1]);
                 break;
-    
+
             // Change Tileset
             case 282:
                 var tileset = $dataTilesets[params[0]];
@@ -10644,7 +10594,7 @@ Game_Interpreter.requestImages = function(list, commonList){
                     ImageManager.requestTileset(tilesetName);
                 });
                 break;
-    
+
             // Change Battle Back
             case 283:
                 if ($gameParty.inBattle()) {
@@ -10652,21 +10602,21 @@ Game_Interpreter.requestImages = function(list, commonList){
                     ImageManager.requestBattleback2(params[1]);
                 }
                 break;
-    
+
             // Change Parallax
             case 284:
                 if (!$gameParty.inBattle()) {
                     ImageManager.requestParallax(params[0]);
                 }
                 break;
-    
+
             // Change Actor Images
             case 322:
                 ImageManager.requestCharacter(params[1]);
                 ImageManager.requestFace(params[3]);
                 ImageManager.requestSvActor(params[5]);
                 break;
-    
+
             // Change Vehicle Image
             case 323:
                 var vehicle = $gameMap.vehicle(params[0]);
@@ -10674,7 +10624,7 @@ Game_Interpreter.requestImages = function(list, commonList){
                     ImageManager.requestCharacter(params[1]);
                 }
                 break;
-    
+
             // Enemy Transform
             case 336:
                 var enemy = $dataEnemies[params[1]];

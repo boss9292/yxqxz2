@@ -15,7 +15,7 @@ Yanfly.EDoT.version = 1.02;
 //=============================================================================
  /*:
  * @plugindesc v1.02 (Req YEP_BattleEngineCore & YEP_BuffsStatesCore)
- * 轻松创建自定义的持续伤害（DoT）公式和效果。
+ * Create custom DoT formulas and effects with ease.
  * @author Yanfly Engine Plugins + Tigress Collaboration
  *
  * @param ---Defaults---
@@ -24,25 +24,25 @@ Yanfly.EDoT.version = 1.02;
  * @param Regen Animation
  * @parent ---Defaults---
  * @type animation
- * @desc 当创建一个再生状态时，这将是默认的动画。
+ * @desc When creating a regen state, this will be the default animation.
  * Leave at 0 to play no animation.
  * @default 46
  *
  * @param DoT Animation
  * @type animation
- * @desc 当创建一个DoT状态时，这将是默认的动画。
+ * @desc When creating a DoT state, this will be the default animation.
  * Leave at 0 to play no animation.
  * @default 59
  *
  * @param Default Variance
  * @type number
- * @desc 这是扩展DoT公式的默认方差值。
+ * @desc This is the default variance value for Extended DoT formulas.
  * Leave at 0 for no variance.
  * @default 20
  *
  * @param Default Element
  * @type number
- * @desc 这是扩展DoT公式中使用的默认元素。
+ * @desc This is the default element used for Extended DoT formulas.
  * Leave at 0 for no element.
  * @default 0
  *
@@ -51,37 +51,49 @@ Yanfly.EDoT.version = 1.02;
  * Introduction
  * ============================================================================
  *
- * 此插件需要同时使用YEPBattleEngineCore和YEPBuffsStatesCore。请确保此插件在插件列表中位于YEPBattleEngineCore和YEPBuffsStatesCore下方。
-  *
- * RPG Maker MV 不提供使用自定义公式来处理任何伤害或持续治疗状态效果的功能。通过使用 Yanfly 的 Buffs &amp; States Core 插件，此插件将允许使用公式来创建自定义的持续伤害或治疗值，并为其配备动画、控制波动，以及元素属性方面的设置。
-  *
- * 这是由Tigress和Yanfly合作开发的插件，旨在确保与Yanfly引擎插件库的兼容性。
-  *
+ * This plugin requires both YEP_BattleEngineCore && YEP_BuffsStatesCore. Make
+ * sure this plugin is located under both YEP_BattleEngineCore and
+ * YEP_BuffsStatesCore in the plugin list.
+ *
+ * RPG Maker MV does not provide the ability to utilize custom formulas for any
+ * damage or healing over time state effects. This plugin, through aid of
+ * Yanfly's Buffs & States Core, will allow usage for formulas to create custom
+ * damage or healing over time values, animations to go with them, variance
+ * control, and elemental rate aspects.
+ *
+ * This is a collaboration plugin by Tigress and Yanfly to ensure compatibility
+ * with the Yanfly Engine Plugins library.
+ *
  * ============================================================================
  * Notetags
  * ============================================================================
  *
- * 将以下注释标签插入到你的状态中，以实现相应的持续伤害效果。
-  *
+ * Insert the following notetags into your states to achieve their respective
+ * damage over time effects.
+ *
  * State Notetags:
  *
  *    ---
  *
  *   <Regen Animation: x>
  *   <DoT Animation: x>
- * - 这将使状态在通过下面使用的扩展持续伤害公式造成任何治疗或伤害时，播放动画 x。
-     *
+ *   - This will make the state play animation x for regen/damage over time if
+ *   there is any healing or damage dealt through the extended damage over time
+ *   formulas used below.
+ *
  *   Examples:
  *     <Regen Animation: 41>  // Play animation 41 when regen occurs
  *     <DoT Animation: 59>    // Play animation 59 when DoT occurs
  *
- * * 注意：只有当它与下面的某个公式一起使用，并且该公式不返回 0 值时，才会发生动画。
-     *
+ *   * NOTE: Animations will only occur if it is used with one of the below
+ *   formulas and the formula does not yield a 0 value.
+ *
  *   ---
  *
  *   <Regen Formula: x>
- * - 这将使受影响的战斗单位每回合恢复 x 点生命值。您可以使用公式或数字值代替 'x'。
-     *
+ *   - This will make the affected battler regenerate x HP each turn. You can
+ *   use either a formula or a numeric value in place of 'x'.
+ *
  *   Examples:
  *     <Regen Formula: 100>        // Regen 100 HP exactly each turn
  *     <Regen Formula: a.mdf * 2>  // Regen HP equal to the origin's MDF
@@ -89,8 +101,9 @@ Yanfly.EDoT.version = 1.02;
  *   ---
  *
  *   <DoT Formula: x>
- * - 这将使受影响的战斗单位每回合受到 x 点生命值伤害。您可以使用公式或数字值代替 'x'。
-     *
+ *   - This will make the affected battler take x HP damage each turn. You can
+ *   use either a formula or a numeric value in place of 'x'.
+ *
  *   Examples:
  *     <DoT Formula: 100>        // Damage 100 HP exactly each turn
  *     <DoT Formula: a.mat * 2>  // Damage HP equal to the origin's MAT
@@ -99,9 +112,10 @@ Yanfly.EDoT.version = 1.02;
  *
  *   <Regen Element: x>
  *   <DoT Element: x>
- * - 这将使该状态所造成的治疗/伤害为元素 'x'。
-  - 这将考虑目标对该元素的元素抗性。如果此项为空，则不会有元素修正。
-  -  *
+ *   - This will make the healing/damage done by this state to be element 'x'.
+ *   This will take into consideration the target's elemental rates towards
+ *   that element. If this is left blank, there will be no element modifiers.
+ *
  *   Examples:
  *     <Regen Element: 4>   // Healing done will be affected by element 4.
  *     <DoT Element: 5>     // Damage done will be affected by element 5.
@@ -110,8 +124,10 @@ Yanfly.EDoT.version = 1.02;
  *
  *   <Regen Variance: x%>
  *   <DoT Variance: x%>
- * - 你希望该持续伤害效果有多少变化量。将 x 替换为百分比值。如果此项为空，则会默认使用插件参数中的设置。
-     *
+ *   - The amount of variance you want the DoT effect to have. Replace x with
+ *   a percentage value. If this is left blank, the settings in the plugin
+ *   parameters will be used by default.
+ *
  *   Examples:
  *     <Regen Variance: 10%>   // Regen will have 10% healing variance
  *     <DoT Variance: 20%>     // DoT will have 20% damage variance
@@ -120,8 +136,10 @@ Yanfly.EDoT.version = 1.02;
  * Lunatic Mode - Custom DoT Formula
  * ============================================================================
  *
- * 对于有 JavaScript 经验并希望为自定义的持续伤害/治疗状态创建更复杂公式的用户，可以使用以下的标签。
-  *
+ * For those with JavaScript experience and would like to create more complex
+ * formulas for custom damage/healing over time states, you can use these
+ * following notetags below.
+ *
  * State Notetags:
  *
  *   ---
@@ -137,8 +155,13 @@ Yanfly.EDoT.version = 1.02;
  *      element = 2;
  *    }
  *   </Custom DoT Formula>
- * - 伤害将等于“数值”。这是主要由公式单独决定的基础伤害。最终伤害将受到“波动”和值和“元素”值的影响，这些值也可以在此公式中进行更改。如果公式中未包含“波动”或“元素”，它们将使用默认值。如果您要制作治疗效果，请使用下面的标签。
-     *
+ *   - The damage to be dealt will be equal to the 'value'. This is the base
+ *   damage dealt primarily by the formula alone. The finalized damage to be
+ *   dealt will be affected by the 'variance' and 'element' values, which can
+ *   be changed within this formula, too. If 'variance' or 'element' are left
+ *   out of the formula, they will take on their default values. If you are
+ *   going to make a healing effect, use the notetag below this one.
+ *
  *   ---
  *
  *   <Custom Regen Formula>
@@ -152,8 +175,13 @@ Yanfly.EDoT.version = 1.02;
  *      element = 4;
  *    }
  *   </Custom Regen Formula>
- * - 治疗效果将等于“数值”。这是主要由公式单独决定的基础治疗效果。最终的治疗效果将受到“波动”和值和“元素”值的影响，这些值也可以在此公式中进行更改。如果公式中未包含“波动”或“元素”，它们将使用默认值。如果您要制作伤害效果，请使用上面的标签。
-     *
+ *   - The healing to be dealt will be equal to the 'value'. This is the base
+ *   heal dealt primarily by the formula alone. The finalized healing to be
+ *   dealt will be affected by the 'variance' and 'element' values, which can
+ *   be changed within this formula, too. If 'variance' or 'element' are left
+ *   out of the formula, they will take on their default values. If you are
+ *   going to make a damaging effect, use the notetag above this one.
+ *
  * ============================================================================
  * Changelog
  * ============================================================================
@@ -167,7 +195,7 @@ Yanfly.EDoT.version = 1.02;
  * Version 1.00:
  * - Finished Plugin!
  */
- //=============================================================================
+//=============================================================================
 
 //=============================================================================
 // Parameter Variables
@@ -195,7 +223,7 @@ DataManager.isDatabaseLoaded = function() {
     this.processEDoTNotetags1($dataStates);
     Yanfly._loaded_YEP_X_ExtDoT = true;
   }
-
+  
   return true;
 };
 
@@ -209,7 +237,7 @@ DataManager.processEDoTNotetags1 = function(group) {
     obj.dotVariance = Yanfly.Param.EDoTDefVariance;
     var evalMode = 'none';
     obj.dotFormula = '';
-    
+
     for (var i = 0; i < notedata.length; i++) {
       var line = notedata[i];
       if (line.match(/<(?:REGEN|DOT) ANIMATION:[ ](\d+)>/i)) {
