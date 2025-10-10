@@ -2,7 +2,7 @@
 null,
 {"id":1,"expanded":true,"name":"芦溪村","order":138,"parentId":169,"scrollX":822.5,"scrollY":634},
 {"id":2,"expanded":false,"name":"家","order":139,"parentId":1,"scrollX":830.5,"scrollY":478},
-{"id":3,"expanded":false,"name":"村长家","order":140,"parentId":1,"scrollX":809.7777777777778,"scrollY":408},
+{"id":3,"expanded":false,"name":"村长家","order":140,"parentId":1,"scrollX":830.5,"scrollY":478},
 {"id":4,"expanded":false,"name":"猎户家","order":141,"parentId":1,"scrollX":728.8,"scrollY":367.2},
 {"id":5,"expanded":true,"name":"游戏开始","order":7,"parentId":0,"scrollX":809.7777777777778,"scrollY":408},
 {"id":6,"expanded":false,"name":"测试地图","order":1,"parentId":0,"scrollX":802.6666666666666,"scrollY":696},
